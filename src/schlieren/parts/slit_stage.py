@@ -577,7 +577,9 @@ def build_slit_stage_assembly(p=None, rotation=0.0, include_support=True, side_s
     bar = build_toe_bar(p)
     pad = _toe_pad(p)
     for side, name, turn in ((1, "Movable", 0), (-1, "Stationary", 180)):
-        local = Pos(0, 0, side * p.toe_z) * Rot(Y=turn)  # Head frame -> bar frame, without the head's placement.
+        local = Pos(0, 0, side * p.toe_z) * Rot(
+            Y=turn
+        )  # Head frame -> bar frame, without the head's placement.
         placed = loc * local
         children.append(labeled(bar, f"{name} toe bar", PRINTED_GREEN, placed))
         # The pad is compressed by the plate: shown with the blade's volume taken out of it.
