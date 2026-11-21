@@ -29,6 +29,7 @@ adjuster axes are parallel to y.
 
 from dataclasses import dataclass
 from math import cos, pi, radians, sin, sqrt
+from typing import NamedTuple
 
 from build123d import (
     Compound,
@@ -57,6 +58,7 @@ from schlieren.cad import (
     intersect,
     labeled,
     leaves,
+    mass_and_center,
     y_cylinder,
     z_cone,
     z_cylinder,
@@ -690,3 +692,60 @@ def adjuster_section(cell: Compound, p: MirrorCellParameters, name: str) -> Comp
             if piece.solids():
                 kept.append(labeled(piece, leaf.label, leaf.color))
     return assembly(f"Adjuster section {name}", kept)
+
+
+# Mass estimate. Densities in g/cm³ by label prefix (the longest matching prefix wins); every leaf of the
+# assembly must match one.
+PLYWOOD_DENSITY = 0.485  # Calibrated on the measured 318 g of the 11.5 × 7.0 × 1/2 in base plate.
+MIRROR_MASS = 1560.0  # g, measured; the mirror's glass and its envelope's volume are not known well.
+DENSITIES = {
+    "Base plate": PLYWOOD_DENSITY,
+    "Stationary plate": PLYWOOD_DENSITY,
+    "Mirror plate": PLYWOOD_DENSITY,
+    "Quick-release plate": 2.70,  # Aluminum.
+    "Bracket screw": 8.00,  # McMaster 98164A527, 316 stainless.
+    "Bracket washer": 7.93,  # McMaster 96659A134, 18-8 stainless.
+    "Bracket": 2.70,  # McMaster 8681N11, 6061 aluminum.
+    "Locknut insert": 1.14,  # Nylon.
+    "Locknut": 7.93,  # McMaster 90099A030, 18-8 stainless.
+    "RTV pad": 1.04,  # Silicone.
+    "Quick-release screw": 7.93,  # McMaster 92125A196, 18-8 stainless.
+    "Adjuster screw": 7.93,  # Kozak TS250-80-2500, 303 stainless (sibling TS250-80-2000-AA's listing).
+    "Adjuster ball": 7.81,  # 52100 steel (same listing).
+    "Bushing": 8.50,  # Kozak TB250-80-625, brass (material assumed from sibling TB250-80-313).
+    "Knob": 7.93,  # Kozak KB250-80, 303 stainless.
+    "Spherical washer": 7.85,  # McMaster 91131A028, black-oxide steel.
+    "Compression spring": 7.85,  # McMaster 2022N186, spring steel (assumed).
+    "Spring seat washer": 7.93,  # McMaster 98017A199, 18-8 stainless.
+}
+MEASURED_MASSES = {"Mirror": MIRROR_MASS}  # g, by exact label.
+
+
+class MassProperties(NamedTuple):
+    """Mass in g and center of mass in cell coordinates in mm, and the center's offset from the geometric
+    center of the quick-release plate (in plan) in mm: lateral positive right (+x), fore/aft positive
+    forward (-y)."""
+
+    mass: float
+    center: tuple[float, float, float]
+    lateral_offset: float
+    forward_offset: float
+
+
+def part_mass(part: Compound) -> float:
+    """Mass of one leaf of the assembly, in g: measured where known, otherwise volume times density."""
+    if part.label in MEASURED_MASSES:
+        return MEASURED_MASSES[part.label]
+    prefixes = [prefix for prefix in DENSITIES if part.label.startswith(prefix)]
+    if not prefixes:
+        raise ValueError(f"No density for assembly part {part.label!r}")
+    return part.volume / 1000 * DENSITIES[max(prefixes, key=len)]
+
+
+def mass_properties(cell: Compound, p: MirrorCellParameters | None = None) -> MassProperties:
+    """Mass and center of mass of the whole mirror-cell assembly, from CAD volumes and handbook densities
+    (plywood calibrated on a measured plate, the mirror measured), and where it sits relative to the
+    quick-release plate's center. The tripod balance depends on the plan offsets."""
+    p = p or MirrorCellParameters()
+    mass, c = mass_and_center((part, part_mass(part)) for part in leaves(cell))
+    return MassProperties(mass, (c.X, c.Y, c.Z), c.X, p.qr_plate_length / 2 - c.Y)

@@ -11,8 +11,14 @@ from schlieren.cli._common import (
     with_suffix_name,
     write_text,
 )
-from schlieren.parts.mirror_cell import MirrorCellParameters, adjuster_section, build_mirror_cell_assembly
+from schlieren.parts.mirror_cell import (
+    MirrorCellParameters,
+    adjuster_section,
+    build_mirror_cell_assembly,
+    mass_properties,
+)
 from schlieren.parts.mirror_cell_drawing import base_plate_drawing_svg, mirror_plate_drawing_svg
+from schlieren.standards import INCH
 
 DEFAULT_FIGURE = Path("docs/design/figures/mirror-cell.png")
 DEFAULT_DRAWING = Path("docs/design/figures/mirror-cell-base-plate.svg")
@@ -48,6 +54,12 @@ def main() -> None:
             mirror_plate_drawing_svg(p),
         )
     cell = build_mirror_cell_assembly(p)
+    props = mass_properties(cell, p)
+    print(f"Estimated mass: {props.mass:.0f} g")
+    print(
+        "Center of gravity relative to the quick-release plate center: "
+        f"{props.forward_offset / INCH:+.2f} in forward, {props.lateral_offset / INCH:+.2f} in right"
+    )
     if args.figure:
         render(cell, args.figure, FIGURE_VIEW_DIRECTION)
         views = (

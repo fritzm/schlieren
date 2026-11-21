@@ -6,12 +6,14 @@ are always fresh wrappers made by `labeled`; never re-parent a shape taken from 
 child with `labeled` before exporting it (STEP export of an attached child fails).
 """
 
+from collections.abc import Iterable
 from math import cos, pi
 from typing import cast
 
 from build123d import (
     Align,
     Box,
+    CenterOf,
     Color,
     Compound,
     Cone,
@@ -25,6 +27,7 @@ from build123d import (
     RegularPolygon,
     Shape,
     Solid,
+    Vector,
     Wire,
     export_step,
     export_stl,
@@ -123,6 +126,20 @@ def compression_spring(outer_diameter: float, wire_diameter: float, length: floa
     )
     coil = Part([Solid.sweep(section, path=path, is_frenet=True)])
     return Pos(0, 0, wire_diameter / 2) * coil
+
+
+def mass_and_center(weighted: Iterable[tuple[Compound, float]]) -> tuple[float, Vector]:
+    """Total mass and center of mass of shapes given with their masses, each taken as uniformly dense.
+
+    build123d's own center of mass treats a compound as one uniform material, so parts of different
+    materials are weighted here by mass. Masses in any one unit (the total comes back in it).
+    """
+    total = 0.0
+    moment = Vector(0, 0, 0)
+    for shape, mass in weighted:
+        total += mass
+        moment += shape.center(CenterOf.MASS) * mass
+    return total, moment / total
 
 
 def intersect(a: Shape, b: Shape) -> Compound:

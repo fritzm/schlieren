@@ -16,7 +16,9 @@ from schlieren.parts.mirror_cell import (
     build_mirror_plate,
     build_quick_release_plate,
     build_stationary_plate,
+    mass_properties,
     mirror_plate_outline,
+    part_mass,
 )
 from schlieren.parts.mirror_cell_drawing import (
     base_plate_drawing_svg,
@@ -59,6 +61,21 @@ class MirrorCellTests(unittest.TestCase):
         cls.p = MirrorCellParameters()
         cls.assembly = build_mirror_cell_assembly(cls.p)
         cls.parts = {part.label: part for part in leaves(cls.assembly)}
+
+    def test_mass_estimate_covers_every_part_and_matches_measured_plate(self):
+        # part_mass raises for a part with no density, so a new part must be given one.
+        props = mass_properties(self.assembly, self.p)
+        self.assertAlmostEqual(
+            part_mass(self.parts["Base plate"]), 318.0, delta=3.0
+        )  # The calibration weighing.
+        self.assertGreater(props.mass, 2500.0)
+        self.assertLess(props.mass, 4000.0)
+
+    def test_center_of_gravity_is_on_the_quick_release_plate_centerline_and_near_its_center(self):
+        props = mass_properties(self.assembly, self.p)
+        self.assertAlmostEqual(props.lateral_offset, 0.0, delta=0.5)  # The cell is symmetric left-right.
+        self.assertGreater(props.forward_offset, 0.0)  # Forward of the plate's center: mirror side.
+        self.assertLess(props.forward_offset, 1.0 * INCH)
 
     def box(self, label):
         return self.parts[label].bounding_box()
