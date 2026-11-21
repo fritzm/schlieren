@@ -11,8 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import vtk
-from build123d import Shape, Vector
-from OCP.TopLoc import TopLoc_Location  # ty: ignore[import-not-found]  # missing from the OCP stubs
+from build123d import Location, Shape, Vector
 from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
 
 from schlieren.cad import leaves
@@ -56,7 +55,7 @@ class _MeshCache:
         tshape = solid.wrapped.TShape()
         key = hash(tshape)
         if key not in self._meshes:
-            unlocated = Shape.cast(solid.wrapped.Located(TopLoc_Location()))
+            unlocated = Shape.cast(solid.wrapped.Located(Location().wrapped))
             vertices, triangles = unlocated.tessellate(MESH_TOLERANCE, MESH_ANGULAR_TOLERANCE)
             points = np.array([(v.X, v.Y, v.Z) for v in vertices], dtype=float).reshape(-1, 3)
             self._meshes[key] = (tshape, points, np.array(triangles, dtype=np.int64).reshape(-1, 3))

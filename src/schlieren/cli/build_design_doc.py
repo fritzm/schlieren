@@ -108,7 +108,7 @@ def build_print_html(design_doc: str, title: str) -> str:
     body = converter.convert(design_doc)
     # Linked contents list after the title; the toc extension also gives every heading the id that the
     # in-document section links point at.
-    toc = converter.toc  # ty: ignore[unresolved-attribute]
+    toc = converter.toc  # ty: ignore[missing-attribute]
     contents = f'<nav><p class="contents-title">Contents</p>{toc}</nav>'
     body = body.replace("</h1>", f"</h1>\n{contents}", 1)
     head = f'<meta charset="utf-8"><title>{title}</title><style>{PDF_STYLE}</style>{KATEX_HEAD}'
