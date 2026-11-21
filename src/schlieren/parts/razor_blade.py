@@ -1,4 +1,5 @@
-"""Stanley 11-515 backed single-edge razor blade, as clamped in the slit head, slit stage, and cutoff cassette.
+"""Stanley 11-515 backed single-edge razor blade, as clamped in the slit head, slit stage, and cutoff
+cassette.
 
 The blade is a flat 0.010 in steel plate with a double-ground cutting edge along one long side. The opposite
 long side is the back: a folded strip wraps the back edge and lies over both faces, so the plate is 0.040 in
@@ -188,9 +189,9 @@ def flat_seated_blade_location(p):
     """Blade frame -> seat frame for a blade lying on its fold, flat on a seat plane (y = 0).
 
     The fold's outer layer is on the seat, so the plate stands `fold_standoff` above it, parallel to it and
-    clear of the seat's edge; the plate's mid-plane, and so the cutting edge, is half the fold's thickness above
-    the seat. Seat frame as `seated_blade_location`: z across the blade from the cutting edge (z = 0) toward
-    the fold. A blade on the opposite side of a slit is this placed with `Rot(Y=180)`.
+    clear of the seat's edge; the plate's mid-plane, and so the cutting edge, is half the fold's thickness
+    above the seat. Seat frame as `seated_blade_location`: z across the blade from the cutting edge (z = 0)
+    toward the fold. A blade on the opposite side of a slit is this placed with `Rot(Y=180)`.
     """
     return Pos(0, p.fold_thickness / 2, 0)
 

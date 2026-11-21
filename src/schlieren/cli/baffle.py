@@ -24,8 +24,8 @@ FIGURE_VIEW_DIRECTION = (-0.9, -1.0, 0.7)
 
 
 def viewer_assembly(p: BaffleParameters, foil: bool = True) -> Shape:
-    """The baffle on the end of the plate's spigot, with the SM1RC/M ring it butts; foil leaves the wrap off the
-    net, to show its windows."""
+    """The baffle on the end of the plate's spigot, with the SM1RC/M ring it butts; foil leaves the wrap off
+    the net, to show its windows."""
     spigot = y_cylinder(p.spigot_diameter, 0, 0, p.spigot_end_y, SM1RC_M_THICKNESS) - y_cylinder(
         p.spigot_bore, 0, 0, p.spigot_end_y - 1, SM1RC_M_THICKNESS + 1
     )
@@ -51,7 +51,8 @@ def main() -> None:
     p = BaffleParameters()
     p.validate()
     print(
-        f"Clamp {p.clamp_length:.1f} mm on the spigot's last {p.spigot_extension} mm; net {p.net_length:.1f} mm, "
+        f"Clamp {p.clamp_length:.1f} mm on the spigot's last {p.spigot_extension} mm; net {p.net_length:.1f} "
+        "mm, "
         f"{p.vanes_per_hand} + {p.vanes_per_hand} helical vanes, bore Ø{p.net_bore:.1f} mm"
     )
     export_models({"baffle": build_baffle(p)}, args.output)

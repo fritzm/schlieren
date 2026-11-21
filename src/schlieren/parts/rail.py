@@ -1,6 +1,7 @@
 """Generic 2020 T-slot rail for viewer assemblies and figures.
 
-Visualization only: the slot is a nominal slot-6 profile, not the measured geometry of the project's extrusion, so do not take fits or clearances from it.
+Visualization only: the slot is a nominal slot-6 profile, not the measured geometry of the project's
+extrusion, so do not take fits or clearances from it.
 
 Rail-assembly frame, as the rail shoe (a rail frame): +x across the rail, +y along it toward the mirror,
 z up; the rail top is z=0 and the rail is centered on x=y=0.

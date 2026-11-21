@@ -58,14 +58,14 @@ Measured sections, from the aft end forward:
 | main barrel                | 4.285 in / 108.8 mm | about 37.0 mm     |
 
 The overall length is 4.785 in / 121.5 mm, the sum of the sections; a direct end-to-end measurement agrees
-within 0.3 mm. The boss threads into the lens mount on the phone case, and the shoulder seats against the mount; the model takes the aft end of the
-boss to be on the camera cover, at the back plane of the cased phone. The main barrel is 1.457 in / 37.01 mm
-in diameter at its rear end and 1.459 in / 37.06 mm further forward. The focus ring, 0.455 in / 11.6 mm long,
-ends 0.175 in / 4.4 mm behind the front of the barrel, so it starts 105.5 mm from the aft end. The barrel is
-clampable from 12.7 mm to the focus ring, about 93 mm, and the focus ring must stay clear. The front glass is
-a clear aperture of 0.845 in / 21.5 mm at the bottom of a stepped recess. The focus ring moves the glass, and
-at the working focus of about 3.2 m the ring is fully forward and the glass is 0.5 in / 12.7 mm behind the
-front of the barrel, 108.8 mm from the aft end.
+within 0.3 mm. The boss threads into the lens mount on the phone case, and the shoulder seats against the
+mount; the model takes the aft end of the boss to be on the camera cover, at the back plane of the cased
+phone. The main barrel is 1.457 in / 37.01 mm in diameter at its rear end and 1.459 in / 37.06 mm further
+forward. The focus ring, 0.455 in / 11.6 mm long, ends 0.175 in / 4.4 mm behind the front of the barrel, so it
+starts 105.5 mm from the aft end. The barrel is clampable from 12.7 mm to the focus ring, about 93 mm, and the
+focus ring must stay clear. The front glass is a clear aperture of 0.845 in / 21.5 mm at the bottom of a
+stepped recess. The focus ring moves the glass, and at the working focus of about 3.2 m the ring is fully
+forward and the glass is 0.5 in / 12.7 mm behind the front of the barrel, 108.8 mm from the aft end.
 
 The lens's optics are described in the telephoto and camera optics section of the optical layout. With the
 lens seated in its clamp, the center of the rear glass is 0.125 in / 3.18 mm from the camera cover.
@@ -77,8 +77,9 @@ centering minimizes vignetting.
 
 ### 9.3 Alignment requirements
 
-The beam geometry at the telephoto, and the vignetting limit set by its rear glass, are in the telephoto and camera optics section of the optical layout. The resulting tolerances on the camera and lens
-as one body are calculated from it. **Provisional:** they rest on the assumed values listed there.
+The beam geometry at the telephoto, and the vignetting limit set by its rear glass, are in the telephoto and
+camera optics section of the optical layout. The resulting tolerances on the camera and lens as one body are
+calculated from it. **Provisional:** they rest on the assumed values listed there.
 
 - centering on the beam: about ±3.5 mm along the slit direction and ±7 mm across it, before the beam footprint
   reaches the edge of the front aperture (calculated from the 21.5 mm clear aperture). The phone pupil
@@ -89,16 +90,19 @@ as one body are calculated from it. **Provisional:** they rest on the assumed va
 Pointing is therefore the governing adjustment, and centering is moderately forgiving. Image quality still
 favors centering well inside the vignetting limit.
 
-The rear glass also limits the field, which adds a further, smaller allowance for decentering between the phone
-and the lens axis.
+The rear glass also limits the field, which adds a further, smaller allowance for decentering between the
+phone and the lens axis.
 
 ### 9.4 Support
 
-The phone and the lens threaded onto its case are one rigid body. The lens barrel is its datum: the lens is held at two stations along its barrel, and the phone hangs from its lens
-mount. Two separate rail fixtures carry them:
+The phone and the lens threaded onto its case are one rigid body. The lens barrel is its datum: the lens is
+held at two stations along its barrel, and the phone hangs from its lens mount. Two separate rail fixtures
+carry them:
 
-- the lens cradle, specific to the lens, holds the barrel at both stations on four adjusting screws, with two retaining bands holding the collars down on them;
-- the phone rest, specific to the phone, supports the phone's lower edge at one point, so a different phone needs only this part redesigned.
+- the lens cradle, specific to the lens, holds the barrel at both stations on four adjusting screws, with two
+  retaining bands holding the collars down on them;
+- the phone rest, specific to the phone, supports the phone's lower edge at one point, so a different phone
+  needs only this part redesigned.
 
 <p align="center">
   <img src="figures/camera-support.png" width="500" style="max-width: 90%"
@@ -111,8 +115,8 @@ mount. Two separate rail fixtures carry them:
 
 The body is located by six contacts and no more, so adjusting one station does not strain the lens mount:
 
-- four screw tips, two at each station, fix the lens axis in $x$ and $z$ at both stations, and so its position,
-  pitch, and yaw;
+- four screw tips, two at each station, fix the lens axis in $x$ and $z$ at both stations, and so its
+  position, pitch, and yaw;
 - one of those tips sits in a groove, fixing the lens fore/aft;
 - the phone rest fixes roll.
 
@@ -142,13 +146,12 @@ Each collar is a thin ring on the barrel with a clamp ear on top and a flat pad 
 - 12 mm wide, with a 3 mm wall around a bore of 37.3 mm, the measured 37.0 mm barrel plus a 0.3 mm diametral
   allowance, so a collar is 43.3 mm across; the wall is thin because the pad platforms carry the local
   thickness; the pad loads are a few newtons, so stiffness is not limiting;
-- the ear takes the common M3 split-clamp hardware with the
-  rail shoe's split and ear thicknesses: the screw passes through the thin ear, and the hex nut is captured in
-  a pocket in the thicker ear across the split, open to the outside, with a roof of at least 1.5 mm over it; the
-  screw axis stands 4.25 mm above the ring top, so the screw head clears the ear's root fillet; the printed
-  collar has the thin ear on its left, seen from the aft end looking forward; each collar is installed turned
-  half a turn about the vertical axis, which puts the screw ear and head on the outboard (right) side, facing
-  away from the source rail for the hex key;
+- the ear takes the common M3 split-clamp hardware with the rail shoe's split and ear thicknesses: the screw
+  passes through the thin ear, and the hex nut is captured in a pocket in the thicker ear across the split,
+  open to the outside, with a roof of at least 1.5 mm over it; the screw axis stands 4.25 mm above the ring
+  top, so the screw head clears the ear's root fillet; the printed collar has the thin ear on its left, seen
+  from the aft end looking forward; each collar is installed turned half a turn about the vertical axis, which
+  puts the screw ear and head on the outboard (right) side, facing away from the source rail for the hex key;
 - inside corners, the ear and pad platform roots, are filleted at 2 mm for stress control; the outside
   corners and the outer edges of both ring ends at 1 mm, for the fingers; the faces of the split stay sharp so
   that the gap stays fixed.
@@ -163,14 +166,14 @@ bearing-insert thickness outside the ring, and the pocket floor is tangent to th
 sits in a pocket with a rim around it, so a ball end that wanders reaches a wall instead of the edge of the
 pad:
 
-- Three pads are flat bearing inserts, the 10 × 5 × 2 mm N52 bar magnets, set with the 10 mm side across the rail, bonded with
-  low-viscosity CA wicked in, into pockets 0.2 mm larger across each dimension (0.1 mm per side, the allowance
-  every printed bearing-insert pocket in the design uses).
-- The fourth, at the aft right (outboard) screw, is a groove between two dowel pins of 3 mm diameter and 10 mm length,
-  lying across the rail on the pocket floor. The ball sits between them, free to slide across the rail but not
-  along it. A printed rib 1.0 mm high and about 1.7 mm wide runs between the pins along the pocket, and each
-  pin lies against its top corner: the rib sets the pins' spacing (4.5 mm between axes) and keeps them
-  parallel, so bonding them needs no spacer. The ball stays 1.0 mm clear of the rib.
+- Three pads are flat bearing inserts, the 10 × 5 × 2 mm N52 bar magnets, set with the 10 mm side across the
+  rail, bonded with low-viscosity CA wicked in, into pockets 0.2 mm larger across each dimension (0.1 mm per
+  side, the allowance every printed bearing-insert pocket in the design uses).
+- The fourth, at the aft right (outboard) screw, is a groove between two dowel pins of 3 mm diameter and 10 mm
+  length, lying across the rail on the pocket floor. The ball sits between them, free to slide across the rail
+  but not along it. A printed rib 1.0 mm high and about 1.7 mm wide runs between the pins along the pocket,
+  and each pin lies against its top corner: the rib sets the pins' spacing (4.5 mm between axes) and keeps
+  them parallel, so bonding them needs no spacer. The ball stays 1.0 mm clear of the rib.
 - The rim stands 0.8 mm above the pad face. The ball-tip screw's end face is 1.2 mm behind the ball apex, so
   the rim stays below it.
 - Above the pad face the pocket opens outward by 0.23 mm per side, so that the rim edge stops the ball apex 1
@@ -230,11 +233,11 @@ The fitting and removal sequence is set by the bands.
 
 ### 9.6 Phone rest
 
-The phone hangs from the lens with its body to the outboard side of the optical axis. Its weight, centered about 43 mm from the
-lens axis, would turn the lens in its collars. The phone rest stops that: the phone's lower long edge sits on
-one dowel pin lying along the rail, about 100 mm outboard of the axis, on the arm of a short printed shoe of
-its own. The shoe's lower section is that of the cradle shoe, with a single pair of
-M5 clearance holes for the side-channel screw.
+The phone hangs from the lens with its body to the outboard side of the optical axis. Its weight, centered
+about 43 mm from the lens axis, would turn the lens in its collars. The phone rest stops that: the phone's
+lower long edge sits on one dowel pin lying along the rail, about 100 mm outboard of the axis, on the arm of a
+short printed shoe of its own. The shoe's lower section is that of the cradle shoe, with a single pair of M5
+clearance holes for the side-channel screw.
 
 - The shoe is 22 mm long and centered under the rod. The arm runs across the rail from the shoe's outboard
   wall to 8 mm beyond the rod, 10 mm deep and as long as the shoe. The rod lies half sunk in a half-round seat
@@ -249,8 +252,8 @@ M5 clearance holes for the side-channel screw.
   root fillet stays at least 1 mm above the side-channel screw head on the outside of the skirt.
 
 - With the measured 60.6 mm camera-axis height, the phone's lower edge is about 11.75 mm above the rail top.
-- The rest carries about 1.0 N (calculated, same assumptions as the contact loads on the retaining bands). It matters to the cradle, because it keeps the fore pad load from falling
-  toward zero.
+- The rest carries about 1.0 N (calculated, same assumptions as the contact loads on the retaining bands). It
+  matters to the cradle, because it keeps the fore pad load from falling toward zero.
 - The rest is fixed. Raising or lowering the aft collar rolls the phone slightly about the lens axis, which
   does not matter; the phone is not gripped and slides on the rod.
 - The rest holds no optical alignment, so its dimensions are not critical.
@@ -340,8 +343,9 @@ The sequence:
 1. Fit both collars and the phone on the lens at their stations, set the four thumb nuts to equal exposed
    screw length (mid-travel), and note their positions. Put the cradle shoe on the rail with its clamp screws
    loose.
-2. Slide the shoe along the rail to put the lens front at the 10 mm gap assumed in the alignment requirements from the split ring's rear face, then snug the clamp screws. The groove
-   at the aft right screw fixes the lens fore/aft on the cradle, so nothing later moves it.
+2. Slide the shoe along the rail to put the lens front at the 10 mm gap assumed in the alignment requirements
+   from the split ring's rear face, then snug the clamp screws. The groove at the aft right screw fixes the
+   lens fore/aft on the cradle, so nothing later moves it.
 3. Center the barrel at each collar mechanically, aft first, and re-measure the other collar after each
    change. Height: from the shoe deck, beside the yoke, up to the barrel top, whose target is 72.35 + 18.5 − 5
    = about 85.85 mm (the deck top is 5 mm above the rail top; the barrel diameters of 37.01 and 37.06 mm
@@ -349,9 +353,10 @@ The sequence:
    mm lateral play, from the shoe's outer wall to the barrel side, whose target is 18.5 − 15.2 = about 3.3 mm.
    A ±0.5 mm error between the stations is about 0.4° of pitch or yaw, within tolerance.
 4. Finish through the camera, because the phone camera may not lie on the barrel axis in its mount and case.
-   With the source lit and the cutoff cleared, view the returned field at 1× and trim the aft screws in $x$ and
-   $z$ until the vignetting at the corners is even; a turn of one screw is only about 0.6 mm, so turn in small
-   steps. The mirror should sit centered in the frame, which sets pitch and yaw to within the spare 1.2°.
+   With the source lit and the cutoff cleared, view the returned field at 1× and trim the aft screws in $x$
+   and $z$ until the vignetting at the corners is even; a turn of one screw is only about 0.6 mm, so turn in
+   small steps. The mirror should sit centered in the frame, which sets pitch and yaw to within the spare
+   1.2°.
 5. Check the roll: the phone-rest rod should just touch the phone's lower edge without lifting it, a paper
    strip sliding between them with light drag. A lower-edge height different from the model is taken up by
    shimming the rod seat.

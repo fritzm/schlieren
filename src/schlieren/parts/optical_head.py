@@ -1,8 +1,8 @@
 """The tabletop optical head: the frame with the source and imaging fixtures placed on their rails.
 
 An assembly of the other part models, for viewing and for checks that no single part model can make: that the
-fixtures keep clear of each other and of the rails, and that the optical conjugates fall where the design puts them.
-Nothing is printed here and nothing is exported.
+fixtures keep clear of each other and of the rails, and that the optical conjugates fall where the design puts
+them. Nothing is printed here and nothing is exported.
 
 Fixture stations along the rails are setup values, not design dimensions: the slit and the cutoff are slid
 along their rails to focus the system. They are exposed as parameters of `OpticalHeadParameters`.

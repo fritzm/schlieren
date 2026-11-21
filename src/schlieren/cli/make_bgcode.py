@@ -7,9 +7,9 @@
     make-bgcode prepare MESH.stl --template T.3mf --output-dir DIR [--up -y]
 
 `build` puts the mesh, turned so --up points up and centered on the template's bed position, into a copy of a
-GUI-saved 3MF, which carries the print profile. `slice` runs the PrusaSlicer command line; `validate` decodes the
-bgcode and checks it against the 3MF; `thumbnails` renders the 3MF and embeds the images the printer shows as
-its preview (the command-line slicer writes none). `prepare` runs all four and stops at the first problem.
+GUI-saved 3MF, which carries the print profile. `slice` runs the PrusaSlicer command line; `validate` decodes
+the bgcode and checks it against the 3MF; `thumbnails` renders the 3MF and embeds the images the printer shows
+as its preview (the command-line slicer writes none). `prepare` runs all four and stops at the first problem.
 """
 
 import argparse

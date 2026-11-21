@@ -67,9 +67,9 @@ BOARD_WASHER_LABEL = "M2 board washer"  # One under each board screw head, numbe
 LED_MODULE_LABEL = "LED module"  # The heatsink, cap, star board, LED package, and their fasteners.
 WHOLE_IN_SECTION = (LED_MODULE_LABEL, "ACL2520U-A condenser")  # Shown entire in light_source_section.
 SECTION_BOX_SIZE = 1000.0  # Cutting box for light_source_section; larger than the module.
-# The LED image's shoulder, measured on the wall with the iris open and the slit removed: its half-extent
-# and the vertex-to-slit distance of the conjugates it was measured at. **Provisional**, to be recalibrated from
-# a dimmed image.
+# The LED image's shoulder, measured on the wall with the iris open and the slit removed: its half-extent and
+# the vertex-to-slit distance of the conjugates it was measured at. **Provisional**, to be recalibrated from a
+# dimmed image.
 LIT_SHOULDER_MEASURED_HALF_LENGTH = 7.5
 LIT_SHOULDER_MEASURED_LENS_TO_SLIT = 153.0
 
@@ -90,7 +90,8 @@ class LEDBoard:
     dome_diameter: float
     package_height: float
     # Measured with calipers (inches): across two opposite notches' closed ends, mean of three readings, and
-    # the notch mouth where it meets the board's edge. The notch is a STAR_NOTCH_WIDTH arc flaring to the mouth.
+    # the notch mouth where it meets the board's edge. The notch is a STAR_NOTCH_WIDTH arc flaring to the
+    # mouth.
     notch_span_in: float
     notch_mouth_in: float
 
@@ -277,8 +278,9 @@ class LightSourceParameters:
 
     @property
     def lit_half_length(self):
-        """Half-extent along the slit of the LED image, to the soft edge of its shoulder: the wall measurement,
-        scaled from the conjugates it was taken at to the present ones (the image scales with magnification)."""
+        """Half-extent along the slit of the LED image, to the soft edge of its shoulder: the wall
+        measurement, scaled from the conjugates it was taken at to the present ones (the image scales with
+        magnification)."""
         measured = LightSourceParameters(lens_to_slit=LIT_SHOULDER_MEASURED_LENS_TO_SLIT).magnification
         return LIT_SHOULDER_MEASURED_HALF_LENGTH * self.magnification / measured
 

@@ -51,17 +51,20 @@ SUMMARY_NOTES_TOP = [
     (None, None),
     (
         "Canonical workbook",
-        "Generated from bom/bom.csv in Git. Edits made here count only once reconciled into the CSV (reconcile-bom).",
+        "Generated from bom/bom.csv in Git. Edits made here count only once reconciled into the CSV "
+        "(reconcile-bom).",
     ),
     ("Design baseline", "docs/design/ fragments in Git (consolidated: schlieren-design)."),
     (
         "Quantity model",
-        "Qty is the numeric required/allocated amount for that BOM line; package counts do not belong in Qty.",
+        "Qty is the numeric required/allocated amount for that BOM line; package counts do not belong in "
+        "Qty.",
     ),
     ("Blank Qty", "Quantity is not yet frozen or the item is an as-required consumable/working-stock line."),
     (
         "Package fields",
-        "Package Size is units per Purchase Unit where known. Unknown vendor package sizes are intentionally blank.",
+        "Package Size is units per Purchase Unit where known. Unknown vendor package sizes are "
+        "intentionally blank.",
     ),
 ]
 SUMMARY_NOTES_BOTTOM = [
@@ -76,7 +79,8 @@ SUMMARY_NOTES_BOTTOM = [
     ),
     (
         "Spare/surplus",
-        "Unavoidable package surplus is not added to required Qty; track it in procurement/inventory rollups or notes.",
+        "Unavoidable package surplus is not added to required Qty; track it in procurement/inventory "
+        "rollups or notes.",
     ),
     ("Data rule", "Do not insert subsystem header or separator rows inside the BOM table."),
     (None, None),

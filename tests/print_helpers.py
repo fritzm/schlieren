@@ -1,6 +1,7 @@
 """Shared pieces for the print-preparation tests: paths to the committed fixtures and a box STL writer.
 
-The fixtures are a 10 mm cube built and sliced with `make-bgcode` (profile: the project's MINI+ 0.15 mm PLA one):
+The fixtures are a 10 mm cube built and sliced with `make-bgcode` (profile: the project's MINI+ 0.15 mm PLA
+one):
 
     write_box_stl(Path("cube.stl"), (10, 10, 10))
     uv run make-bgcode build cube.stl --template <GUI-saved 3MF> --output tests/data/cube.3mf

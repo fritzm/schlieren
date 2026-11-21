@@ -267,8 +267,8 @@ class LensCradleTests(unittest.TestCase):
                     self.assertAlmostEqual((box.min.Z + box.max.Z) / 2, zc, places=3)
 
     def test_installed_collars_face_their_clamp_screws_outboard(self):
-        """The printed collar has its screw ear on -x; installed turned half a turn about the vertical axis, the
-        screw head is on +x, away from the source rail, and the aft collar's groove pad is on the outboard
+        """The printed collar has its screw ear on -x; installed turned half a turn about the vertical axis,
+        the screw head is on +x, away from the source rail, and the aft collar's groove pad is on the outboard
         adjuster."""
         p = self.p
         self.assertLess(p.ear_screw_side, 0)  # As printed.
@@ -283,8 +283,8 @@ class LensCradleTests(unittest.TestCase):
             self.assertGreater(self.parts[rod].bounding_box().center().X, 0, rod)
 
     def test_installed_collar_is_the_printed_one_turned_half_a_turn(self):
-        """The same cached printed solid as built by `build_collar`, turned about the vertical axis through the
-        lens axis (the printed part is not mirrored)."""
+        """The same cached printed solid as built by `build_collar`, turned about the vertical axis through
+        the lens axis (the printed part is not mirrored)."""
         p = self.p
         printed = build_collar(p, p.aft_station, -1).solids()[0]
         installed = self.parts["Aft collar"]

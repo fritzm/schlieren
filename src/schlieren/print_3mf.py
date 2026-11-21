@@ -64,7 +64,8 @@ def _attribute(element: ET.Element, name: str) -> str:
 
 
 def read_placed_mesh(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """All build items of the 3MF as one triangle mesh in bed coordinates: (vertices (n, 3), triangles (m, 3))."""
+    """All build items of the 3MF as one triangle mesh in bed coordinates: (vertices (n, 3), triangles (m,
+    3))."""
     with zipfile.ZipFile(path) as archive:
         root = ET.fromstring(archive.read(MODEL_PATH))
     objects = {}

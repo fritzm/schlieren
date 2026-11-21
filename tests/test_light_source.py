@@ -77,8 +77,8 @@ class LightSourceTests(unittest.TestCase):
         self.assertAlmostEqual(self.p.magnification, 6.9, delta=0.2)
 
     def test_lit_length_scales_with_magnification(self):
-        """The measured shoulder is rescaled to the present conjugates, and the lit length stays near the 10 mm
-        the brightest portion needs (about 1.5 mm of apparent emitter times the magnification)."""
+        """The measured shoulder is rescaled to the present conjugates, and the lit length stays near the 10
+        mm the brightest portion needs (about 1.5 mm of apparent emitter times the magnification)."""
         p = self.p
         measured = replace(p, lens_to_slit=LIT_SHOULDER_MEASURED_LENS_TO_SLIT)
         self.assertAlmostEqual(measured.lit_half_length, LIT_SHOULDER_MEASURED_HALF_LENGTH, delta=1e-9)

@@ -1,13 +1,14 @@
-"""Slit focus target: stands in for the stage-mounted slit head (slit_stage.py) while the condenser is focused.
+"""Slit focus target: stands in for the stage-mounted slit head (slit_stage.py) while the condenser is
+focused.
 
 The emitter image is focused on the slit plane, but the blades sit deep in the stage and cannot be seen. This
 fixture swaps in for the stage plate on the same SM1RC/M ring: the same shoulder, ring gap, and spigot grip,
-then a hollow barrel that widens to a rim whose face is the plane of the blades' cutting edges. The bore tapers
-in at 45 degrees to a seat bore at the rim face. A Ø1 in ground-glass disc (Thorlabs DG10-600: 2.0 mm thick and
-Ø25.4 mm by its drawing, which gives no tolerances, with a 0.2 mm edge bevel from the vendor model) lies on the
-rim, ground face toward the source, in a pocket in the rear face of a printed retaining ring that screws down
-into heat-set inserts. The LED image forms on the ground face and is read through the glass from the mirror
-side.
+then a hollow barrel that widens to a rim whose face is the plane of the blades' cutting edges. The bore
+tapers in at 45 degrees to a seat bore at the rim face. A Ø1 in ground-glass disc (Thorlabs DG10-600: 2.0 mm
+thick and Ø25.4 mm by its drawing, which gives no tolerances, with a 0.2 mm edge bevel from the vendor model)
+lies on the rim, ground face toward the source, in a pocket in the rear face of a printed retaining ring that
+screws down into heat-set inserts. The LED image forms on the ground face and is read through the glass from
+the mirror side.
 
 A neoprene gasket between the glass's front face and the pocket ceiling pushes the glass back onto the rim and
 absorbs the thickness spread, so the imaging surface is the y = 0 rim face, the plane of the blades' cutting
@@ -15,8 +16,8 @@ edges, whatever the glass thickness. The glass is loaded from the front: set it 
 then the ring over both. Its Ø25.0 mm flat seats on 2.5 mm of the rim.
 
 Assembly frame is the stage head's (slit_stage.py): y toward the mirror, the origin on the optical axis in the
-blade-seat plane. The blades lie on their folds, so their cutting edges' mid-plane is `rim_y` ahead of that plane;
-the fixture is built with its rim face at y = 0 and placed there.
+blade-seat plane. The blades lie on their folds, so their cutting edges' mid-plane is `rim_y` ahead of that
+plane; the fixture is built with its rim face at y = 0 and placed there.
 """
 
 from dataclasses import dataclass, field
@@ -57,8 +58,8 @@ class FocusTargetParameters:
     stage: SlitStageParameters = field(default_factory=SlitStageParameters)
     rim_diameter: float = 40.0  # Rim and retaining ring; wide enough for the insert recesses.
     rim_length: float = 8.0  # Rim face back to where the barrel narrows to the shoulder diameter.
-    # The bore tapers in at 45 degrees to this diameter at the rim face, so the glass has a wide seat on the rim
-    # and the insert recesses a thicker wall. The beam there is about the lit slit length across.
+    # The bore tapers in at 45 degrees to this diameter at the rim face, so the glass has a wide seat on the
+    # rim and the insert recesses a thicker wall. The beam there is about the lit slit length across.
     seat_bore_diameter: float = 20.0
     screw_count: int = 4
     screw_length: float = (
@@ -70,8 +71,8 @@ class FocusTargetParameters:
     edge_chamfer: float = 0.5
     screw_start_angle: float = 45.0  # Degrees from the slit direction.
     insert_engagement_margin: float = 0.5
-    # Thorlabs DG10-600 drawing (docs/reference): the nominal diameter and thickness. It gives no tolerance, so
-    # `glass_thickness_tolerance` is the pocket's allowance, which the gasket makes uncritical.
+    # Thorlabs DG10-600 drawing (docs/reference): the nominal diameter and thickness. It gives no tolerance,
+    # so `glass_thickness_tolerance` is the pocket's allowance, which the gasket makes uncritical.
     glass_diameter: float = 25.4
     glass_thickness_nominal: float = 2.0
     glass_thickness_tolerance: float = 0.2
@@ -231,8 +232,8 @@ class FocusTargetParameters:
 
 @cache
 def build_focus_target(p=None):
-    """Spigot, shoulder, and barrel with four heat-set insert holes in the rim face (y = 0). The bore tapers in
-    to the seat bore at the rim face.
+    """Spigot, shoulder, and barrel with four heat-set insert holes in the rim face (y = 0). The bore tapers
+    in to the seat bore at the rim face.
 
     Print rim face down, spigot up, without supports."""
     p = p or FocusTargetParameters()

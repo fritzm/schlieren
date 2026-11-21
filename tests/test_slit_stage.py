@@ -110,7 +110,8 @@ class SlitStageTests(unittest.TestCase):
             self.assertIn((round(x, 6), round(p.toe_z, 6)), holes)
             self.assertFalse(self.stage.is_inside(Vector(x, -3.0, p.toe_z)))  # In the hole.
             self.assertTrue(self.stage.is_inside(Vector(x + 2.0, -3.0, p.toe_z)))  # In the table.
-        # The second row, as seen from the slit: one hole row (the table's mid-row) behind the blade's rear edge.
+        # The second row, as seen from the slit: one hole row (the table's mid-row) behind the blade's rear
+        # edge.
         self.assertAlmostEqual(p.toe_z - p.table_edge, STAGE_SIZE / 2, places=6)
         self.assertGreater(p.toe_row_distance, p.blade_width - p.blade_overhang)
 
@@ -125,7 +126,8 @@ class SlitStageTests(unittest.TestCase):
             # The fold's outer layer is on the seat plane, over its whole width and no lower.
             self.assertTrue(b.is_inside(Vector(0, 0.01, sign * (z_fold + 3.0))))
             self.assertFalse(b.is_inside(Vector(0, -0.001, sign * (z_fold + 3.0))))
-            # The plate in front of the fold is parallel to the seat, standoff above it, clear of the seat edge.
+            # The plate in front of the fold is parallel to the seat, standoff above it, clear of the seat
+            # edge.
             for z in (p.slit_width / 2 + 3.0, p.slit_width / 2 + 8.0):
                 self.assertFalse(b.is_inside(Vector(8.0, standoff - 0.05, sign * z)))  # Off the central slot.
                 self.assertTrue(b.is_inside(Vector(8.0, standoff + 0.05, sign * z)))
@@ -324,7 +326,8 @@ class SlitStageTests(unittest.TestCase):
 
     @slow
     def test_rotation_sweep_clears_post_ring_and_shoe(self):
-        """Plate, stage (with its micrometer), pedestal, and baffle clear the post and shoe through the working range."""
+        """Plate, stage (with its micrometer), pedestal, and baffle clear the post and shoe through the
+        working range."""
         p = self.p
         post_top = p.datum_thickness + p.post_length
         body = z_cylinder(p.post_diameter, 0, 0, p.datum_thickness, post_top)

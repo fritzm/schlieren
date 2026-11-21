@@ -1,4 +1,5 @@
-"""Encoders for the thumbnail image formats: 8-bit RGBA PNG and QOI, from an (height, width, 4) uint8 array."""
+"""Encoders for the thumbnail image formats: 8-bit RGBA PNG and QOI, from an (height, width, 4) uint8
+array."""
 
 import struct
 import zlib

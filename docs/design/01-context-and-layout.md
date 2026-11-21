@@ -161,8 +161,8 @@ near 2f, at approximately the mirror center of curvature.
 The two rail pivot centers are separated by 95 mm at the mirror-facing front plate. At 3.2 m this gives
 approximately 1.70° total chief-ray separation, or rail yaw of 0.85° from the mirror normal.
 
-Each rail points directly toward the mirror and lies along the central chief ray of its arm. Sliding a fixture along a rail is
-therefore predominantly an axial adjustment.
+Each rail points directly toward the mirror and lies along the central chief ray of its arm. Sliding a fixture
+along a rail is therefore predominantly an axial adjustment.
 
 The source slit and cutoff need not occupy exactly the same axial position. Near 2f,
 
@@ -179,17 +179,19 @@ fabrication-critical dimension.
 
 ### 2.6 Condenser and iris
 
-The source rail's optics, in the order the light meets them, are the condenser and iris (this section), then the
-slit and field lens. Their mechanical stacks are in the light source, source slit, and field lens sections.
+The source rail's optics, in the order the light meets them, are the condenser and iris (this section), then
+the slit and field lens. Their mechanical stacks are in the light source, source slit, and field lens
+sections.
 
 The condenser images the LED emitter onto the source slit (about 6.9× magnification). Each slit point receives
-light from its conjugate emitter point through the full iris aperture, so its cone is uniformly filled in angle.
-Emitter structure appears as intensity variation along the slit, not as structure in the mirror illumination. The
-LED image should cover the illuminated slit length; the domes enlarge the apparent emitters by about 1.4–1.5×.
-The image's brightest portion is about 10.4 mm long, as calculated, with a weaker shoulder that extends to about
-±7.8 mm. The shoulder was measured at ±7.5 mm from the wall image (iris open, slit removed) at 6.6×, 153 mm from
-the lens vertex to the slit, and the model scales it to the present magnification
-(`LightSourceParameters.lit_half_length`). The clearances of the slit head and field lens use that extent.
+light from its conjugate emitter point through the full iris aperture, so its cone is uniformly filled in
+angle. Emitter structure appears as intensity variation along the slit, not as structure in the mirror
+illumination. The LED image should cover the illuminated slit length; the domes enlarge the apparent emitters
+by about 1.4–1.5×. The image's brightest portion is about 10.4 mm long, as calculated, with a weaker shoulder
+that extends to about ±7.8 mm. The shoulder was measured at ±7.5 mm from the wall image (iris open, slit
+removed) at 6.6×, 153 mm from the lens vertex to the slit, and the model scales it to the present
+magnification (`LightSourceParameters.lit_half_length`). The clearances of the slit head and field lens use
+that extent.
 
 Using ACL2520U-A catalog values (EFL 20.1 mm, BFL 12.0 mm; object-side principal plane about 8.1 mm inside the
 plano face) and 159 mm from the convex vertex to the slit, the optimum emitter-to-plano-face gap is about
@@ -228,9 +230,9 @@ The prescription, with the basis of each value:
 Each emitter point sends a cone of about ±13° into the lens, and its image point receives a cone of about
 ±1.9°. The iris sits in the converging space and sets that angle, so all emitter points share it.
 
-Moving the LED re-establishes the conjugates with the same lens: the slit moves to stay in focus and the iris is
-resized to keep the cone that fills the mirror. The lit length is the apparent emitter (≈ 1.5 mm) times m, and the flux
-through the slit scales with it:
+Moving the LED re-establishes the conjugates with the same lens: the slit moves to stay in focus and the iris
+is resized to keep the cone that fills the mirror. The lit length is the apparent emitter (≈ 1.5 mm) times m,
+and the flux through the slit scales with it:
 
 | Gap g    | m     | v (vertex to slit) | Iris needed (D = 2 L tan θ, θ = 1.82–2.0°) | Lit length | Result                                                                            |
 | -------- | ----- | ------------------ | --------------------------- | ---------- | --------------------------------------------------------------------------------- |
@@ -244,57 +246,58 @@ The slit is the effective optical source: the condenser's image of the LED light
 back at the cutoff plane. The working slit widths are 0.10–0.30 mm, starting
 around 0.15–0.20 mm.
 
-**Field lens.** A slit point's cone is centered on the chief ray from the center of the iris to that point, not on
-the mirror. The iris leaves are about 150 mm behind the slit (the 159 mm from the lens's convex vertex less the
-9.4 mm to the leaves) and the mirror 3200 mm ahead of it, so for a point a distance h along the slit
-the chief ray is tilted by about h/150, and the cone's footprint on the mirror is displaced by about
-h (1 + 3200/150) ≈ 22 h: 116 mm at the end of the brightest portion of the slit (h = 5.2 mm) and 176 mm at the
-edge of the shoulder (h = 7.8 mm), more than the mirror's 101.5 mm radius. Each slit point lights a mirror-sized
-disk, but the disks' centers are spread along the slit, so without a correction the illumination falls along the
-slit to about 55 % of its central value at the mirror's edge. A field lens just ahead of the slit removes the
-spread: it images the iris onto the mirror, which aims every chief ray
-at the mirror's center, so the cones from all slit points overlap there.
+**Field lens.** A slit point's cone is centered on the chief ray from the center of the iris to that point,
+not on the mirror. The iris leaves are about 150 mm behind the slit (the 159 mm from the lens's convex vertex
+less the 9.4 mm to the leaves) and the mirror 3200 mm ahead of it, so for a point a distance h along the slit
+the chief ray is tilted by about h/150, and the cone's footprint on the mirror is displaced by about h (1 +
+3200/150) ≈ 22 h: 116 mm at the end of the brightest portion of the slit (h = 5.2 mm) and 176 mm at the edge
+of the shoulder (h = 7.8 mm), more than the mirror's 101.5 mm radius. Each slit point lights a mirror-sized
+disk, but the disks' centers are spread along the slit, so without a correction the illumination falls along
+the slit to about 55 % of its central value at the mirror's edge. A field lens just ahead of the slit removes
+the spread: it images the iris onto the mirror, which aims every chief ray at the mirror's center, so the
+cones from all slit points overlap there.
 
 The lens is the Thorlabs LA1433-A (f = 149.5 mm), and the slit's distance from the condenser is chosen for it.
-With the lens at its station just ahead of the slit, its focal length images onto the mirror an iris about 157 mm behind its
-object-side principal plane, which puts the iris leaves about 150 mm behind the slit. The condenser's conjugates
-follow from that distance, and in turn the gap that focuses the emitter on the slit. Every cone then
-centers on the mirror (paraxially, within 0.1 mm, from any point of the lit slit). A lens ahead of the slit leaves
-the condenser's conjugates, the lit length, and the focus of the LED image on the slit unchanged. It converges
-each cone by about 5 %, so the iris is set to about Ø10.0 mm, a cone of ±1.91° at the slit, for the cone to reach
-the mirror's edge from every point of the lit slit.
+With the lens at its station just ahead of the slit, its focal length images onto the mirror an iris about 157
+mm behind its object-side principal plane, which puts the iris leaves about 150 mm behind the slit. The
+condenser's conjugates follow from that distance, and in turn the gap that focuses the emitter on the slit.
+Every cone then centers on the mirror (paraxially, within 0.1 mm, from any point of the lit slit). A lens
+ahead of the slit leaves the condenser's conjugates, the lit length, and the focus of the LED image on the
+slit unchanged. It converges each cone by about 5 %, so the iris is set to about Ø10.0 mm, a cone of ±1.91° at
+the slit, for the cone to reach the mirror's edge from every point of the lit slit.
 
 **Lens position.** The lens's object-side principal plane lies 2.0 mm inside its plano face (the catalog focal
-length less the back focal length; the drawing's 3.1 mm center thickness over the index of 1.52 agrees), the plane
-the iris distance above is measured to. Its distance from the slit is not critical: 2 mm either way moves the
-footprint from the end of the brightest portion on the mirror by about 1.4 mm (about 2.1 mm from the shoulder's
-edge). The slit lies inside the lens's focal length, so the mirror sees a virtual slit image about 5 % larger than
-the slit and about 0.4 mm behind it, and the returned slit image at the cutoff is that much larger.
+length less the back focal length; the drawing's 3.1 mm center thickness over the index of 1.52 agrees), the
+plane the iris distance above is measured to. Its distance from the slit is not critical: 2 mm either way
+moves the footprint from the end of the brightest portion on the mirror by about 1.4 mm (about 2.1 mm from the
+shoulder's edge). The slit lies inside the lens's focal length, so the mirror sees a virtual slit image about
+5 % larger than the slit and about 0.4 mm behind it, and the returned slit image at the cutoff is that much
+larger.
 
-**Sensitivities.** A lens decentered by δ shifts the whole illumination on the mirror by about 21 δ; with the lens
-centered, every slit point's cone centers on the mirror. Opening the iris from Ø10.0 mm to its Ø12 mm maximum
-widens each footprint by about 20 mm at the mirror, enough for a lens error of about 1 mm. Only the movable blade
-moves when the slit width changes, so the slit center shifts by half the
-change. The iris is about 150 mm before the slit, so moving the slit by d turns the illumination cone by d/150; at
-the mirror the beam moves about 22 × d. A 0.1 mm width change therefore moves the slit center 0.05 mm and the beam
-about 1 mm at the mirror, which needs no recentering (the cutoff is readjusted for any width change in any case).
-With the field lens in place, imaging the iris onto the mirror, the beam stays centered there.
+**Sensitivities.** A lens decentered by δ shifts the whole illumination on the mirror by about 21 δ; with the
+lens centered, every slit point's cone centers on the mirror. Opening the iris from Ø10.0 mm to its Ø12 mm
+maximum widens each footprint by about 20 mm at the mirror, enough for a lens error of about 1 mm. Only the
+movable blade moves when the slit width changes, so the slit center shifts by half the change. The iris is
+about 150 mm before the slit, so moving the slit by d turns the illumination cone by d/150; at the mirror the
+beam moves about 22 × d. A 0.1 mm width change therefore moves the slit center 0.05 mm and the beam about 1 mm
+at the mirror, which needs no recentering (the cutoff is readjusted for any width change in any case). With
+the field lens in place, imaging the iris onto the mirror, the beam stays centered there.
 
-**Beam on the source side.** The beam on the source side of the slit lies between the iris aperture (about
-Ø10 mm) and the lit slit length (to ±7.8 mm), so it is about Ø16 mm over the whole baffle, with the ±2° cone about the chief ray inside that envelope. The beam at the
-field lens is about 17 mm long.
+**Beam on the source side.** The beam on the source side of the slit lies between the iris aperture (about Ø10
+mm) and the lit slit length (to ±7.8 mm), so it is about Ø16 mm over the whole baffle, with the ±2° cone about
+the chief ray inside that envelope. The beam at the field lens is about 17 mm long.
 
-**Provisional:** the lens's position and the iris setting rest on the iris-to-slit distance of about 150 mm, which is calculated from the stack and not measured; both
-are to be confirmed from a flat-field photograph of the mirror illumination with the lens in place and removed.
+**Provisional:** the lens's position and the iris setting rest on the iris-to-slit distance of about 150 mm,
+which is calculated from the stack and not measured; both are to be confirmed from a flat-field photograph of
+the mirror illumination with the lens in place and removed.
 
 ### 2.8 Return beam and cutoff
 
-The mirror images the slit back near the optical head, at about unit magnification because the slit sits at its
-center of curvature. The returned slit image is the
-cutoff plane: about the size of the slit, with a lit length of about 11 mm (the 10.4 mm lit length of the slit, enlarged about 5 % by the field lens) and a
-shoulder that reaches about 16.5 mm. The cutoff carriage holds the cutoff element
-there, in a 24 mm clear aperture. Beyond the cutoff the beam spreads again
-at the ±1.82° cone angle and enters the telephoto.
+The mirror images the slit back near the optical head, at about unit magnification because the slit sits at
+its center of curvature. The returned slit image is the cutoff plane: about the size of the slit, with a lit
+length of about 11 mm (the 10.4 mm lit length of the slit, enlarged about 5 % by the field lens) and a
+shoulder that reaches about 16.5 mm. The cutoff carriage holds the cutoff element there, in a 24 mm clear
+aperture. Beyond the cutoff the beam spreads again at the ±1.82° cone angle and enters the telephoto.
 
 The cutoff element is a knife edge, a fine wire, or a color filter.
 
@@ -317,21 +320,22 @@ For color schlieren, with the cutoff's color filters:
 
 ### 2.9 Telephoto and camera optics
 
-Optically the telephoto is a Galilean telescope of 7× angular magnification: the image through it is upright and the
-exit pupil is virtual (observed). The front glass is the aperture stop, so the exit beam is about 3.1 mm in
-diameter (calculated, 21.5 mm / 7), and the exit pupil lies inside the barrel, in front of the rear glass. There
-is no field stop; the rear glass limits the field, and off-axis rays are clipped gradually. The rear glass has a
-measured clear aperture of 0.471 in / 11.96 mm.
+Optically the telephoto is a Galilean telescope of 7× angular magnification: the image through it is upright
+and the exit pupil is virtual (observed). The front glass is the aperture stop, so the exit beam is about 3.1
+mm in diameter (calculated, 21.5 mm / 7), and the exit pupil lies inside the barrel, in front of the rear
+glass. There is no field stop; the rear glass limits the field, and off-axis rays are clipped gradually. The
+rear glass has a measured clear aperture of 0.471 in / 11.96 mm.
 
 The returned slit image at the cutoff is the aperture stop for the camera: every ray from the test region
-passes through it, then spreads again at the ±1.82° cone angle. The values below are calculated. **Provisional:** they rest
-on assumed values, namely a barrel front about 42 mm behind the cutoff plane (a 10 mm gap to the cutoff split
-ring's rear face, which lies about 32 mm behind the cassette front face; the front glass is then about 55 mm
-behind the plane), an 11 mm bright slit image (the 10.4 mm lit length of the slit, enlarged about 5 % by the field lens; its shoulder reaches about 16.5 mm, which would cut the along-slit
-centering margin to about ±0.75 mm for the shoulder's full extent), and a Main-camera pupil of about 3.7 mm (6 mm
-focal length at f/1.6). The telephoto's front clear aperture is measured at 0.845 in / 21.5 mm. The distance is not critical:
-the cone footprint grows by only about 0.06 mm per mm of distance, so a 10 mm shorter gap would add about 0.3
-mm to the along-slit centering margin.
+passes through it, then spreads again at the ±1.82° cone angle. The values below are calculated.
+**Provisional:** they rest on assumed values, namely a barrel front about 42 mm behind the cutoff plane (a 10
+mm gap to the cutoff split ring's rear face, which lies about 32 mm behind the cassette front face; the front
+glass is then about 55 mm behind the plane), an 11 mm bright slit image (the 10.4 mm lit length of the slit,
+enlarged about 5 % by the field lens; its shoulder reaches about 16.5 mm, which would cut the along-slit
+centering margin to about ±0.75 mm for the shoulder's full extent), and a Main-camera pupil of about 3.7 mm (6
+mm focal length at f/1.6). The telephoto's front clear aperture is measured at 0.845 in / 21.5 mm. The
+distance is not critical: the cone footprint grows by only about 0.06 mm per mm of distance, so a 10 mm
+shorter gap would add about 0.3 mm to the along-slit centering margin.
 
 | Quantity                                        | Value                   |
 | ----------------------------------------------- | ----------------------- |

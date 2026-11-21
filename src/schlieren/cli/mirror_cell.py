@@ -42,7 +42,8 @@ def main() -> None:
         type=Path,
         nargs="?",
         const=DEFAULT_DRAWING,
-        help=f"Write the base-plate drilling layout, full scale on 11 × 17 in (default path: {DEFAULT_DRAWING}), "
+        help="Write the base-plate drilling layout, full scale on 11 × 17 in (default path: "
+        f"{DEFAULT_DRAWING}), "
         "and the mirror-plate layout beside it",
     )
     args = parser.parse_args()

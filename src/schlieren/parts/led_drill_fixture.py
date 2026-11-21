@@ -6,13 +6,13 @@ channels between its pins. The plate seats on the top of either nest, so one pla
 M3 and lead holes agree by construction.
 
 Fixture frame (mm): z up, the part axis on the z axis, z=0 at the surface the part stands on (the cap's flange
-back face on the nest's support ring, the heatsink's pin tips on the nest floor). The plate is modeled with its
-seat face on z=0 and the bushings rising from it; `build_fixture_assembly` places it on a nest. Looking down
-from +z, +x is to the right and +y up, the layout's plan view from the LED side. Both parts are drilled from
-their LED-side faces: the cap's thread-boss face, and the heatsink's flat base face (pins down).
+back face on the nest's support ring, the heatsink's pin tips on the nest floor). The plate is modeled with
+its seat face on z=0 and the bushings rising from it; `build_fixture_assembly` places it on a nest. Looking
+down from +z, +x is to the right and +y up, the layout's plan view from the LED side. Both parts are drilled
+from their LED-side faces: the cap's thread-boss face, and the heatsink's flat base face (pins down).
 
-The vendor cap, heatsink, bushing, insert, screw, and mounting-hardware models appear only in the viewer assembly; the printed parts do not
-depend on them, except through the bushing catalog dimensions.
+The vendor cap, heatsink, bushing, insert, screw, and mounting-hardware models appear only in the viewer
+assembly; the printed parts do not depend on them, except through the bushing catalog dimensions.
 """
 
 from collections.abc import Callable
@@ -108,8 +108,9 @@ PAD_LABEL = "Hold-down pad"  # The EPDM disc, shown compressed against the part 
 EAR_ANGLES = (0.0, 180.0)
 NUT_SWEEP_SAMPLES = 49  # Bolt positions along the ear slot checked for thumb-nut clearance.
 
-# Bore diameters of the bore coupon, per bushing outside diameter: the diametral oversizes tried. Small printed
-# holes come out smaller than drawn, so a bore drawn at the bushing's outside diameter is likely too tight.
+# Bore diameters of the bore coupon, per bushing outside diameter: the diametral oversizes tried. Small
+# printed holes come out smaller than drawn, so a bore drawn at the bushing's outside diameter is likely too
+# tight.
 COUPON_OVERSIZES = (0.0, 0.05, 0.10, 0.15, 0.20)
 COUPON_PITCH = 10.0
 COUPON_MARGIN = 5.0
@@ -156,7 +157,8 @@ BUSHINGS = {
 class DrillFixtureParameters:
     layout: HoleLayoutParameters = field(default_factory=HoleLayoutParameters)
     light: LightSourceParameters = field(default_factory=LightSourceParameters)
-    # Body: the plate and both nests share one square outline and four corner screws (M3 × 12, into heat-set inserts in the nests).
+    # Body: the plate and both nests share one square outline and four corner screws (M3 × 12, into heat-set
+    # inserts in the nests).
     body_side: float = 54.0
     screw_offset: float = 22.0  # Corner screw axes at (±, ±) this far from the part axis.
     # McMaster 97171A310 M3 × 0.5 brass flanged heat-set inserts in the nest's screw holes: 5.7 mm installed
@@ -213,8 +215,8 @@ class DrillFixtureParameters:
     pad_preload_min: float = 0.1  # Compression of the rubber on the seated plate, mm.
     pad_preload_max: float = 0.5
     # Mounting on the Dremel 220 base: an ear on each of the ±x faces, slotted along y for a 5/16"-18 carriage
-    # bolt riding in the base slot below, which runs along x. The crossed slots let the fixture move in x and y
-    # to bring each bushing under the spindle.
+    # bolt riding in the base slot below, which runs along x. The crossed slots let the fixture move in x and
+    # y to bring each bushing under the spindle.
     ear_bolt_radius: float = 40.0  # From the part axis; the thumb nut turns clear of the nest face.
     ear_thickness: float = 8.0
     ear_travel: float = 12.0  # Each way along the ear slot (y); the bushings are within 11 mm in y.
@@ -223,12 +225,12 @@ class DrillFixtureParameters:
     ear_wall: float = 5.0  # Beyond the slot ends.
     ear_overlap: float = 0.5  # Into the nest face.
     ear_outer_margin: float = 2.0  # Beyond the washer.
-    # Fillet at the ear root, along its top edge and its two ends against the nest face, blended at the corners;
-    # limited by the cap nest's face above the ear.
+    # Fillet at the ear root, along its top edge and its two ends against the nest face, blended at the
+    # corners; limited by the cap nest's face above the ear.
     ear_root_fillet_radius: float = 2.0
     nut_clearance: float = 1.0  # Thumb-nut head to the nest face.
-    # Dremel 220 base (measured): 3/8" slots, 7/32" deep, from 3/4" (the apex of the inner rounded end) to 2-1/4"
-    # (the keyhole) from the spindle axis along the diagonal.
+    # Dremel 220 base (measured): 3/8" slots, 7/32" deep, from 3/4" (the apex of the inner rounded end) to
+    # 2-1/4" (the keyhole) from the spindle axis along the diagonal.
     base_slot_depth: float = 7 / 32 * INCH
     base_slot_inner_radius: float = 3 / 4 * INCH
     base_slot_outer_radius: float = 9 / 4 * INCH
@@ -312,8 +314,8 @@ class DrillFixtureParameters:
         return (self.window_width - self.window_flat_top) / 2
 
     def window_floor_z(self, axis: str) -> float:
-        """Floor of the windows through the faces normal to an axis. The ears are on the x faces, so those windows
-        start above the top of the ear root fillet, leaving the wall behind each ear whole."""
+        """Floor of the windows through the faces normal to an axis. The ears are on the x faces, so those
+        windows start above the top of the ear root fillet, leaving the wall behind each ear whole."""
         if axis == "x":
             return max(self.window_floor_lip, self.ear_top + self.ear_root_fillet_radius)
         return self.window_floor_lip
@@ -538,8 +540,8 @@ def build_nest(p: DrillFixtureParameters, kind: str):
     if kind == CAP:
         nest -= z_cylinder(p.pocket_diameter, 0, 0, 0, floor + CUT_OVERRUN)
         nest -= z_cylinder(p.relief_window_diameter, 0, 0, -p.floor_thickness - CUT_OVERRUN, CUT_OVERRUN)
-        # Radial clamp: an M3 screw from the -y side bears on the flange at mid-thickness, in a heat-set insert
-        # set in the face of a notch that thins the wall.
+        # Radial clamp: an M3 screw from the -y side bears on the flange at mid-thickness, in a heat-set
+        # insert set in the face of a notch that thins the wall.
         z = p.flange_thickness / 2
         face = -h + p.clamp_notch_depth
         nest -= box_between(
@@ -595,8 +597,8 @@ def build_bore_coupon(p: DrillFixtureParameters):
 def build_drilled_part(p: DrillFixtureParameters, kind: str):
     """The cap or heatsink as the fixture stands it, with the holes the bushings drill cut through it.
 
-    Each hole is the bushing's bore: the cap's tap drills and lead holes, and the heatsink base's M3 pilots and
-    lead holes (the M3 holes are opened to clearance afterwards). The cutters go through the whole cap and
+    Each hole is the bushing's bore: the cap's tap drills and lead holes, and the heatsink base's M3 pilots
+    and lead holes (the M3 holes are opened to clearance afterwards). The cutters go through the whole cap and
     through the heatsink's base, as the bits do.
     """
     if kind == CAP:

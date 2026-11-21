@@ -7,7 +7,8 @@ from schlieren.cli._common import add_figure_option, add_show_option, render, sh
 from schlieren.parts.field_lens import FieldLensParameters, build_field_lens_head_assembly
 
 DEFAULT_FIGURE = Path("docs/design/figures/field-lens.png")
-# From the mirror side, above and to the right, as the slit head's figure: the lens station ahead of the blades.
+# From the mirror side, above and to the right, as the slit head's figure: the lens station ahead of the
+# blades.
 FIGURE_VIEW_DIRECTION = (0.9, 1.0, 0.6)
 
 
@@ -30,14 +31,16 @@ def main():
         f"Post {p.post_y:.2f} mm ahead of the blade plane, {p.post_spacing:.1f} mm from the slit head's post"
     )
     print(
-        f"Cone from the lit end (±{p.stage.lit_half_length:g} mm) centers {p.chief_ray_shift():+.1f} mm from the "
+        f"Cone from the lit end (±{p.stage.lit_half_length:g} mm) centers {p.chief_ray_shift():+.1f} mm from "
+        "the "
         f"mirror's center, against {p.unlensed_shift:.0f} mm without the lens"
     )
     print(
         f"Focal length for this position {p.ideal_focal_length:.1f} mm; the lens is {p.lens_focal_length} mm"
     )
     print(
-        f"Footprint {p.cone_scale:.3f} of its size without the lens: ±{p.fill_cone_half_angle:.2f}° fills the "
+        f"Footprint {p.cone_scale:.3f} of its size without the lens: ±{p.fill_cone_half_angle:.2f}° fills "
+        "the "
         f"mirror, an iris of Ø{p.fill_iris_diameter:.1f} mm"
     )
     if args.figure:

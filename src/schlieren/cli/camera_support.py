@@ -50,7 +50,8 @@ def main() -> None:
     parser.add_argument(
         "--collar",
         action="store_true",
-        help="Export the fore and aft lens collars in print orientation (STEP and STL); with --show, display them",
+        help="Export the fore and aft lens collars in print orientation (STEP and STL); with --show, "
+        "display them",
     )
     parser.add_argument(
         "--shoe",

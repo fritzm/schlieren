@@ -9,15 +9,15 @@ tube can be centered on the cross without parallax. A circle at the glass's diam
 Each half has a crosshair across the end of a short full-wall tube, then two lap arms in place of the rest of
 the wall: two opposite outer-shell arms and two opposite inner-shell arms, with a small clearance between the
 shells. The other half, turned end for end, brings its outer arms over this half's inner arms and the reverse,
-so the wall is whole again and the outside is one flush Ø30.48 mm cylinder (the carriage spigot's SM1 nominal).
-A circumferential ridge across each inner arm snaps into a groove in the inner face of the outer arm that
-covers it. The ridge's return face is steep, 45 degrees, so the pair is not meant to come apart; the
+so the wall is whole again and the outside is one flush Ø30.48 mm cylinder (the carriage spigot's SM1
+nominal). A circumferential ridge across each inner arm snaps into a groove in the inner face of the outer arm
+that covers it. The ridge's return face is steep, 45 degrees, so the pair is not meant to come apart; the
 ring's clamp holds the tube together in any case.
 
-Half frame: the axis is the y axis (x = z = 0) and the crosshair end face is the plane y = 0, which is the print
-bed: the half prints hair end down, without supports, and is exported as it prints. Quadrants are in the x-z
-plane. The assembly is in the post's frame: the origin is where the post's axis meets the optical axis, y runs
-along the rail toward the mirror and z is up, so the rail's top is OPTICAL_HEIGHT below the origin.
+Half frame: the axis is the y axis (x = z = 0) and the crosshair end face is the plane y = 0, which is the
+print bed: the half prints hair end down, without supports, and is exported as it prints. Quadrants are in the
+x-z plane. The assembly is in the post's frame: the origin is where the post's axis meets the optical axis, y
+runs along the rail toward the mirror and z is up, so the rail's top is OPTICAL_HEIGHT below the origin.
 
 **Provisional:** the snap (ridge height, groove depth and clearances, set from a print of one half), the Ø25.5
 mm bore, which leaves 1.14 mm shells, and the tube's position along the axis, which the ring's clamp sets by
@@ -61,8 +61,8 @@ class RingReticleParameters:
     # Wide enough to keep the 21.5 mm front glass in view when it is a few mm off center, and thin enough to
     # leave two printed shells a wall each.
     bore: float = 25.5
-    # Crosshair end to the arms' roots (full wall), and the arms' length: roots at layer 39 (0.2 + 38 * 0.15), tips
-    # at layer 86, both on the layer grid.
+    # Crosshair end to the arms' roots (full wall), and the arms' length: roots at layer 39 (0.2 + 38 * 0.15),
+    # tips at layer 86, both on the layer grid.
     body_length: float = 6.05
     arm_length: float = 6.9
     arm_slack: float = 0.05  # Arm tip to the other half's root face, when snapped.
@@ -78,8 +78,9 @@ class RingReticleParameters:
     groove_axial_clearance: float = 0.10  # Per side.
     hair_width: float = 0.5
     hair_layers: int = 4  # Of the print: the first, then three more.
-    # A fillet "fin" where each hair meets the bore wall, on the hair's open face only (its other face is flush
-    # with the end of the tube): as wide as the hair, rising this far along the wall, parallel to the axis.
+    # A fillet "fin" where each hair meets the bore wall, on the hair's open face only (its other face is
+    # flush with the end of the tube): as wide as the hair, rising this far along the wall, parallel to the
+    # axis.
     hair_top_fillet_radius: float = 1.0
     circle_diameter: float = 21.5  # The telephoto's front glass: an aid for judging centering.
     min_wall_under_groove: float = 0.6
@@ -198,8 +199,9 @@ def _hair_footprint(p, thickness):
 
 
 def _hair_top_fillets(p):
-    """The fins: one-sided fillets on the hairs' open face (y = hair thickness), where each meets the bore wall.
-    Each is the concave quarter-round between the face and the wall, cut from a ring to the arm's width."""
+    """The fins: one-sided fillets on the hairs' open face (y = hair thickness), where each meets the bore
+    wall. Each is the concave quarter-round between the face and the wall, cut from a ring to the arm's
+    width."""
     r, h, rb = p.hair_top_fillet_radius, p.hair_thickness, p.bore_radius
     ring = _tube(rb - r, rb + FILLET_INTO_WALL, h - FILLET_INTO_WALL, h + r)
     torus = Pos(0, h + r, 0) * Rot(X=90) * Torus(rb - r, r)  # The round tangent to the face and the wall.
@@ -310,9 +312,9 @@ def lens_clearance(p: RingReticleParameters, offset: float = 0.0):
 
 
 def build_ring_reticle_assembly(p: RingReticleParameters | None = None, offset: float = 0.0) -> Compound:
-    """The snapped reticle centered in the SM1RC/M ring on its post, with the ring, the post and the rail shoe, in
-    the post's frame (origin where the post axis meets the optical axis). offset moves the reticle ahead (+y)
-    of the ring's mid-plane, as its position along the axis is free."""
+    """The snapped reticle centered in the SM1RC/M ring on its post, with the ring, the post and the rail
+    shoe, in the post's frame (origin where the post axis meets the optical axis). offset moves the reticle
+    ahead (+y) of the ring's mid-plane, as its position along the axis is free."""
     p = p or RingReticleParameters()
     p.validate()
     aft, fore = snapped_locations(p, offset)

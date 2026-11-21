@@ -58,6 +58,6 @@ Four fixtures use the common post/shoe architecture:
 3. field lens tube;
 4. cutoff carriage.
 
-The light source uses a Thorlabs SMR1/M internally threaded lens mount, and the source-slit,
-field-lens, and cutoff assemblies seat in Thorlabs SM1RC/M lens tube split slip rings. These mounts all preserve a 22.1 mm post-top
-to optical-axis dimension.
+The light source uses a Thorlabs SMR1/M internally threaded lens mount, and the source-slit, field-lens, and
+cutoff assemblies seat in Thorlabs SM1RC/M lens tube split slip rings. These mounts all preserve a 22.1 mm
+post-top to optical-axis dimension.

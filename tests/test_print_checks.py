@@ -1,4 +1,5 @@
-"""Print checks on a sliced bgcode, the slicer wrapper, and the make-bgcode commands, on the sliced cube fixture."""
+"""Print checks on a sliced bgcode, the slicer wrapper, and the make-bgcode commands, on the sliced cube
+fixture."""
 
 import re
 import shutil

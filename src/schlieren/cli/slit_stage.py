@@ -39,7 +39,8 @@ def main():
     print(f"Beam clearance to the stage and pedestal edges: {p.beam_clearance:.2f} mm")
     print(f"Micrometer tip {p.micrometer_reach:.1f} mm from the optical axis (±{6.5} mm of travel)")
     print(
-        f"Baffle clamps the spigot's last {p.baffle.spigot_extension} mm past the ring and runs {p.baffle.length} mm back"
+        f"Baffle clamps the spigot's last {p.baffle.spigot_extension} mm past the ring and runs "
+        f"{p.baffle.length} mm back"
     )
     parts = {
         "slit_stage_plate": build_stage_plate(p),

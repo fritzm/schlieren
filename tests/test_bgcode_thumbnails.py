@@ -1,7 +1,7 @@
 """bgcode thumbnail embedding: the container, the image encoders, and the rendered thumbnails.
 
-The bgcode here is synthetic (the block layout PrusaSlicer writes, with stand-in payloads), so the tests need no
-slicer output; the layout itself was checked against PrusaSlicer-sliced files.
+The bgcode here is synthetic (the block layout PrusaSlicer writes, with stand-in payloads), so the tests need
+no slicer output; the layout itself was checked against PrusaSlicer-sliced files.
 """
 
 import struct
@@ -31,8 +31,10 @@ CUBE_MODEL = """<?xml version="1.0" encoding="UTF-8"?>
  <resources>
   <object id="1" type="model"><mesh>
    <vertices>
-    <vertex x="0" y="0" z="0"/><vertex x="10" y="0" z="0"/><vertex x="10" y="10" z="0"/><vertex x="0" y="10" z="0"/>
-    <vertex x="0" y="0" z="10"/><vertex x="10" y="0" z="10"/><vertex x="10" y="10" z="10"/><vertex x="0" y="10" z="10"/>
+    <vertex x="0" y="0" z="0"/><vertex x="10" y="0" z="0"/>
+    <vertex x="10" y="10" z="0"/><vertex x="0" y="10" z="0"/>
+    <vertex x="0" y="0" z="10"/><vertex x="10" y="0" z="10"/>
+    <vertex x="10" y="10" z="10"/><vertex x="0" y="10" z="10"/>
    </vertices>
    <triangles>
     <triangle v1="0" v2="2" v3="1"/><triangle v1="0" v2="3" v3="2"/>

@@ -5,23 +5,23 @@ blade sits on a printed pedestal at the same height. No flexure, spring, or cent
 
 Parts:
 
-- plate: flat printed plate with the SM1-tube-diameter spigot, a Ø34 mm shoulder the SM1RC/M seats against, and
-  a Ø24 mm light bore. The spigot grips the whole SM1RC/M and protrudes past it, where the baffle's clamp ring
-  takes it. The stage bolts to the plate's front with captive nuts at its rear; the pedestal is screwed
+- plate: flat printed plate with the SM1-tube-diameter spigot, a Ø34 mm shoulder the SM1RC/M seats against,
+  and a Ø24 mm light bore. The spigot grips the whole SM1RC/M and protrudes past it, where the baffle's clamp
+  ring takes it. The stage bolts to the plate's front with captive nuts at its rear; the pedestal is screwed
   on from the plate's rear into heat-set M3 inserts;
-- stage: the stage on hand (Amazon B0B7RVW3SX), shown with Misumi's XCRS40 solid model (CADENAS PARTcommunity; the same
-  table and base layout as the SF Technology SEMX40-AS, whose own STEP is surface-only). Its table top, 20 mm above its
-  base, is the blade-seat plane;
+- stage: the stage on hand (Amazon B0B7RVW3SX), shown with Misumi's XCRS40 solid model (CADENAS PARTcommunity;
+  the same table and base layout as the SF Technology SEMX40-AS, whose own STEP is surface-only). Its table
+  top, 20 mm above its base, is the blade-seat plane;
 - pedestal: printed block carrying the stationary blade, its top in the blade-seat plane;
-- toe bars: one printed bar on the table and one on the pedestal, each screwed down at its two ends into the M3
-  holes of the table's second row (the stage's tapped holes) or into heat-set M3 inserts in the pedestal. The bar's
-  finger runs the length of the blade and presses the rear of the blade's fold through a strip of EPDM; it stops
-  short of the field-lens tube that stands over the axis. No blade is drilled.
+- toe bars: one printed bar on the table and one on the pedestal, each screwed down at its two ends into the
+  M3 holes of the table's second row (the stage's tapped holes) or into heat-set M3 inserts in the pedestal.
+  The bar's finger runs the length of the blade and presses the rear of the blade's fold through a strip of
+  EPDM; it stops short of the field-lens tube that stands over the axis. No blade is drilled.
 
-The blade lies on its fold, flat on the seat (razor_blade.flat_seated_blade_location): the fold's outer layer is on
-the table or pedestal, and the plate, which the fold stands proud of, is parallel to the seat and clear of its edge,
-with the cutting edge overhanging the seat edge. The toe presses the fold flat. The clamp has only to hold the blade
-against its own weight and handling loads.
+The blade lies on its fold, flat on the seat (razor_blade.flat_seated_blade_location): the fold's outer layer
+is on the table or pedestal, and the plate, which the fold stands proud of, is parallel to the seat and clear
+of its edge, with the cutting edge overhanging the seat edge. The toe presses the fold flat. The clamp has
+only to hold the blade against its own weight and handling loads.
 
 Local frame, shown at rotation 0 (slit horizontal, micrometer up): x along the slit, z the adjustment axis (+z
 toward the micrometer), y the optical axis, +y out of the front toward the mirror. The origin
@@ -33,8 +33,8 @@ and the plate's bore, passing the stage's edge to reach the slit from behind, so
 are on the light-source side of the blades.
 
 **Provisional:** the stage's base mounting holes (four M3 counterbored, 32 mm pitch) are assumed to be
-reachable from the table side with the screws through the base flange; confirm on the stage. The blade overhang
-(2.9 mm past the table edge) and the toe bar's squeeze on the EPDM pad are first-print values.
+reachable from the table side with the screws through the base flange; confirm on the stage. The blade
+overhang (2.9 mm past the table edge) and the toe bar's squeeze on the EPDM pad are first-print values.
 """
 
 from dataclasses import dataclass, field
@@ -102,9 +102,10 @@ from schlieren.vendor_cad import (
     mcmaster_97171a310,
 )
 
-# SF Technology SEMX40-AS stage (sflinear.com.tw drawing SEMX40-AS-2D), in the frame of the Misumi XCRS40 vendor
-# model (via CADENAS) that shows it: X the travel axis with the micrometer toward +X, Y up from the base (0) to the table top,
-# Z across the table. These are manufacturer values, not measurements of the stage on hand.
+# SF Technology SEMX40-AS stage (sflinear.com.tw drawing SEMX40-AS-2D), in the frame of the Misumi XCRS40
+# vendor model (via CADENAS) that shows it: X the travel axis with the micrometer toward +X, Y up from the
+# base (0) to the table top, Z across the table. These are manufacturer values, not measurements of the stage
+# on hand.
 STAGE_SIZE = 40.0  # Table and base outline, X and Z.
 STAGE_THICKNESS = 20.0  # Base underside to table top.
 STAGE_TRAVEL_HALF = 6.5
@@ -308,7 +309,8 @@ class SlitStageParameters:
 
     @property
     def toe_pad_z(self):
-        """(near, far) of the toe pad, as distances from the optical axis: on the fold's top face, at its rear."""
+        """(near, far) of the toe pad, as distances from the optical axis: on the fold's top face, at its
+        rear."""
         near = self.toe_finger_face_z
         return near, near + self.toe_pad_width
 
@@ -394,19 +396,20 @@ class SlitStageParameters:
 
     @property
     def beam_clearance(self):
-        """Gap between the source cone and the stage or pedestal: the table edge at the plate front, or the stage's
-        end features at their farthest extent below the table top."""
+        """Gap between the source cone and the stage or pedestal: the table edge at the plate front, or the
+        stage's end features at their farthest extent below the table top."""
         slope = tan(radians(self.cone_half_angle))
         edge = self.table_edge - (self.slit_width / 2 + -self.plate_front * slope)
         bump = self.table_edge - STAGE_END_BUMP - (self.slit_width / 2 + STAGE_END_BUMP_FAR_Y * slope)
         return min(edge, bump)
 
 
-# --- Stage proxy and its placement ---------------------------------------------------------------------------
+# --- Stage proxy and its placement --------------------------------------------------------------------------
 
 
 def stage_location(p):
-    """Stage (vendor) frame -> local head frame: X -> +z (micrometer up), Y -> y, Z -> -x; table top at y=0."""
+    """Stage (vendor) frame -> local head frame: X -> +z (micrometer up), Y -> y, Z -> -x; table top at
+    y=0."""
     return Pos(0, -STAGE_THICKNESS, p.stage_center_z) * Rot(Y=-90)
 
 
@@ -415,7 +418,7 @@ def build_stage():
     return cadenas_xcrs40_parts()
 
 
-# --- Printed parts -------------------------------------------------------------------------------------------
+# --- Printed parts ------------------------------------------------------------------------------------------
 
 
 @cache
@@ -536,7 +539,7 @@ def beam_envelope(p):
     return extrude(Plane.YZ.offset(-half_length) * outline, amount=2 * half_length)
 
 
-# --- Assembly ------------------------------------------------------------------------------------------------
+# --- Assembly -----------------------------------------------------------------------------------------------
 
 
 def head_location(p, rotation=0.0):

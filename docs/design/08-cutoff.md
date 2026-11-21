@@ -1,9 +1,8 @@
 ## 8. Cutoff
 
-The cutoff sits at the returned slit-image plane on the imaging rail. It is a rotating carriage holding interchangeable
-64 mm cassettes, which carry the cutoff element:
-a knife edge, a fine wire, or a color filter. The
-carriage model is `src/schlieren/parts/carriage.py`; the cassette blank and clamp bars are modeled in
+The cutoff sits at the returned slit-image plane on the imaging rail. It is a rotating carriage holding
+interchangeable 64 mm cassettes, which carry the cutoff element: a knife edge, a fine wire, or a color filter.
+The carriage model is `src/schlieren/parts/carriage.py`; the cassette blank and clamp bars are modeled in
 `src/schlieren/parts/cassette.py`.
 
 <p align="center">
@@ -64,7 +63,8 @@ Nothing projects below the plate at nominal zero.
 ### 8.2 Spigot print and fit
 
 The base plate is printed deck down with the spigot up, so the spigot and shoulder need no supports; the guide
-frame above the deck is a separate print (the base/frame split exists for this). The three datum-pin shanks lie outside the shoulder and are flush-cut on the plate back.
+frame above the deck is a separate print (the base/frame split exists for this). The three datum-pin shanks
+lie outside the shoulder and are flush-cut on the plate back.
 
 The spigot is printed at the SM1 tube nominal, which fits the SM1RC/M without adjustment.
 
@@ -82,14 +82,14 @@ outside diameter 0.352 in (8.941 mm); flange thickness 0.010 in (0.254 mm); spec
 (7.950 mm); and minimum material thickness 0.298 in (7.569 mm).
 
 The insert bore is nominally 0.313 in (7.950 mm), matching the drawing. The printed bore is a pilot, finished
-after printing with a 5/16 in (0.3125 in) drill rather than relying on FDM accuracy, to a press fit. The 9.3 mm insert support exceeds the drawing's 0.298 in
-(7.569 mm) minimum material thickness, leaving 1.7 mm of PLA beyond the end of the insert body (1.6 mm past
-the entry chamfer) and 3 mm of keeper crown over the bore. The spring plunger loads the FAS100 tip, so the
-screw pushes the insert outboard, toward the knob. The flange is therefore on the inner (cassette-side) face
-of the adjuster block, with the body running outboard: the reaction bears the flange against the block instead
-of relying on the press fit. The flange stands 0.254 mm proud of the flat block face; the plungers stop about
-9 mm short of it. The insert is pressed in from the cassette side before the plungers are installed, with the
-flange bottoming on the face.
+after printing with a 5/16 in (0.3125 in) drill rather than relying on FDM accuracy, to a press fit. The 9.3
+mm insert support exceeds the drawing's 0.298 in (7.569 mm) minimum material thickness, leaving 1.7 mm of PLA
+beyond the end of the insert body (1.6 mm past the entry chamfer) and 3 mm of keeper crown over the bore. The
+spring plunger loads the FAS100 tip, so the screw pushes the insert outboard, toward the knob. The flange is
+therefore on the inner (cassette-side) face of the adjuster block, with the body running outboard: the
+reaction bears the flange against the block instead of relying on the press fit. The flange stands 0.254 mm
+proud of the flat block face; the plungers stop about 9 mm short of it. The insert is pressed in from the
+cassette side before the plungers are installed, with the flange bottoming on the face.
 
 The adjuster axis is 8.77 mm above the plate back: the 8.94 mm flange clears the deck by 0.3 mm, so the flange
 seat is a plain face and the plate is not notched. The spring axis
@@ -155,9 +155,9 @@ binding: a 0.4 mm chamfer on the bottom edges, which take the printed first-laye
 the top edges, and 0.6 mm fillets on the outer vertical corners (larger than the two edge breaks they meet).
 Where each ear leaves the plunger body wall, a 0.8 mm concave fillet on both the top and the underside
 relieves the stress: the underside root is on the tension side under the seating reaction (about 10 N per ear,
-a few MPa nominal). It lies at $x$ = 29.0–29.8 mm in the carriage frame (origin on the optical axis, $y$ along the
-travel, $+y$ toward the FAS100), clear of the guide-rail floor ($x \ge 32.3$ mm) and the keeper opening edge ($x = 33$
-mm).
+a few MPa nominal). It lies at $x$ = 29.0–29.8 mm in the carriage frame (origin on the optical axis, $y$ along
+the travel, $+y$ toward the FAS100), clear of the guide-rail floor ($x \ge 32.3$ mm) and the keeper opening
+edge ($x = 33$ mm).
 
 The plunger bodies themselves run 0.3 mm above the base-plate deck, so their underside perimeter carries a 0.4
 mm chamfer, a lead-in over deck seams and a relief for first-layer squash. On the spring plunger it continues
@@ -318,7 +318,8 @@ rear datum face unobstructed.
 
 ### 8.7 Cassette clamp bars
 
-These bars and their hardware are the clamping standard for the cassettes; the slit head uses printed toe bars.
+These bars and their hardware are the clamping standard for the cassettes; the slit head uses printed toe
+bars.
 
 Common clamp bars:
 
@@ -372,8 +373,8 @@ zone, are relieved to clear them.
 
 ### 8.8 Fine wire
 
-The dark-field filament set is enameled copper magnet wire in three readily available AWG sizes: 44, 34 and 30.
-Their diameters and experimental roles are in the return beam and cutoff section of the optical layout.
+The dark-field filament set is enameled copper magnet wire in three readily available AWG sizes: 44, 34 and
+30. Their diameters and experimental roles are in the return beam and cutoff section of the optical layout.
 
 The common cassette blank's cleat pair, described under the common cassette, is the quick-change
 mounting for these wires and for dark sewing thread or other fibers. Apply only modest tension, particularly
@@ -385,4 +386,5 @@ span approximately on the aperture centerline.
 Filter material is cut from the Roscolux 3 × 6 in Designer Color Selector, which provides more useful material
 per color than very small swatches.
 
-The use of the filters for color schlieren is described in the return beam and cutoff section of the optical layout.
+The use of the filters for color schlieren is described in the return beam and cutoff section of the optical
+layout.

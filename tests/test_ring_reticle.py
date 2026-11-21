@@ -27,7 +27,8 @@ MEASURED_FRONT_CLEAR_APERTURE = 0.845 * INCH
 
 
 def arm_point(angle_deg, radius, y, across=0.0):
-    """A point along the arm of the cross at angle_deg (from +x toward +z), radius out, offset across the arm."""
+    """A point along the arm of the cross at angle_deg (from +x toward +z), radius out, offset across the
+    arm."""
     a = math.radians(angle_deg)
     return Vector(radius * math.cos(a) - across * math.sin(a), y, radius * math.sin(a) + across * math.cos(a))
 
@@ -223,9 +224,9 @@ class RingReticleTests(unittest.TestCase):
             x, _, z = center(label)
             self.assertAlmostEqual(x, 0, places=3, msg=label)
             self.assertAlmostEqual(z, 0, places=3, msg=label)
-        # So is the ring: it straddles the post and its bore is centered on the origin. Its post seat below and
-        # its locking screw above make its box lopsided, so probe the bore along the diagonals, away from its
-        # split and seat: open just inside its wall, ring material just outside.
+        # So is the ring: it straddles the post and its bore is centered on the origin. Its post seat below
+        # and its locking screw above make its box lopsided, so probe the bore along the diagonals, away from
+        # its split and seat: open just inside its wall, ring material just outside.
         ring = parts["SM1RC M ring"]
         bore = SM1RC_M_BORE / 2
         self.assertFalse(ring.is_inside(Vector(0, 0, 0)))

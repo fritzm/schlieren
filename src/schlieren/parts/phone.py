@@ -8,19 +8,19 @@ in landscape, screen aft, camera end toward the optical axis, as held.
 
 Three solids, and the assembly draws the flash and the camera glass rings in their own colors:
 
-- The bare phone, from Apple's drawing (docs/reference/Apple-iPhone-17.pdf) and the measurements: the
-  149.61 x 71.45 x 7.95 mm body with the drawing's corner profile and glass edge; the camera plateau, 1.78 mm
-  above the back glass, whose top face is blended into the glass by a concave fillet 2.62 mm wide (its foot is
-  1.18 mm and 1.34 mm from the long and short edges); the two Ø16.00 camera glass rings, 3.45 mm above the back
-  glass, 17.72 mm apart and not touching, which are part of the solid; and the side, action, and volume
-  buttons, 0.45 mm proud. The Camera Control and the SIM tray are flush with the edge and have no geometry,
-  and nor has the Ø6.28 mm flash, which is flush with the back glass, beside the plateau and centered on it
-  lengthwise (Apple's Detail D); the assembly draws it as a silver disc cut into the housing.
+- The bare phone, from Apple's drawing (docs/reference/Apple-iPhone-17.pdf) and the measurements: the 149.61 x
+  71.45 x 7.95 mm body with the drawing's corner profile and glass edge; the camera plateau, 1.78 mm above the
+  back glass, whose top face is blended into the glass by a concave fillet 2.62 mm wide (its foot is 1.18 mm
+  and 1.34 mm from the long and short edges); the two Ø16.00 camera glass rings, 3.45 mm above the back glass,
+  17.72 mm apart and not touching, which are part of the solid; and the side, action, and volume buttons, 0.45
+  mm proud. The Camera Control and the SIM tray are flush with the edge and have no geometry, and nor has the
+  Ø6.28 mm flash, which is flush with the back glass, beside the plateau and centered on it lengthwise
+  (Apple's Detail D); the assembly draws it as a silver disc cut into the housing.
 - The camera cover, the clear adhesive polycarbonate stadium supplied with the case. It sits on the plateau at
   the plateau's top-face size and stands 0.080 in (2.03 mm) above it (measured), counterbored underneath for
   each glass ring (diametral clearance 0.4 mm over the ring, assumed). It leaves a 0.36 mm web over the glass.
-- The case, an OtterBox Commuter. Its outside is the measured 155.5 x 77.0 mm and 0.540 in (13.72 mm) deep from
-  the flat back to the front, with walls of 2.96 mm at the short edges and 2.77 mm at the long edges
+- The case, an OtterBox Commuter. Its outside is the measured 155.5 x 77.0 mm and 0.540 in (13.72 mm) deep
+  from the flat back to the front, with walls of 2.96 mm at the short edges and 2.77 mm at the long edges
   calculated from the measured camera position. The phone lies on the 0.125 in (3.18 mm) back plate, so the
   front rim stands 2.59 mm proud of the screen (calculated: depth less back plate less phone). The camera
   glass stands 0.28 mm proud of the flat back.
@@ -149,8 +149,8 @@ class PhoneParameters:
     camera_ridge_height: float = 0.050 * INCH
     camera_ridge_width: float = 0.085 * INCH
     camera_ridge_top_width: float = 0.040 * INCH
-    # The clear polycarbonate cover over the plateau top (stadium at the plateau's full size). Its thickness is
-    # measured; the counterbore clearance is assumed.
+    # The clear polycarbonate cover over the plateau top (stadium at the plateau's full size). Its thickness
+    # is measured; the counterbore clearance is assumed.
     camera_cover_thickness: float = 0.080 * INCH
     camera_cover_bore_diametral_clearance: float = 0.4
     case_corner_radius: float = 12.0
@@ -158,8 +158,8 @@ class PhoneParameters:
     case_rim_fillet: float = 1.2  # Round of the front rim's inner edge; the 1.27 mm rim height limits it.
     case_front_lip_width: float = 2.5  # Of the front rim over the screen edge.
     # The camera opening (measured size): centered on the plateau along the length, and its camera-side long
-    # edge hugs the foot of the plateau's blend fillet. Its wall flares: these are the size at the phone's back
-    # glass, and the size at the top of the ridge is larger, flaring uniformly about the same center.
+    # edge hugs the foot of the plateau's blend fillet. Its wall flares: these are the size at the phone's
+    # back glass, and the size at the top of the ridge is larger, flaring uniformly about the same center.
     camera_opening_length: float = 1.590 * INCH  # Along the long edges.
     camera_opening_width: float = 1.35 * INCH  # Along the short edges.
     camera_opening_top_length: float = 1.750 * INCH
@@ -411,7 +411,8 @@ def _filleted_plateau(p: PhoneParameters) -> Compound:
 # Built once per parameter set and shared (see parts/carriage.py); the cached solids must not be modified.
 @cache
 def _bare_housing(p: PhoneParameters) -> Shape:
-    """The bare phone without its camera glass rings: housing with glass edges, camera plateau, and buttons."""
+    """The bare phone without its camera glass rings: housing with glass edges, camera plateau, and
+    buttons."""
     body = extrude(_bare_outline(p, p.back_glass_y), amount=p.thickness, dir=Vector(0, -1, 0))
     body = fillet(_edge_loops(body, (p.back_glass_y, p.front_glass_y)), p.edge_fillet)
     body = body + _filleted_plateau(p)

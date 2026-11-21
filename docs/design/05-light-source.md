@@ -1,9 +1,9 @@
 ## 5. Light source
 
-The light source is a single assembly utilizing the common post support. An internally threaded mount carries an interchangeable LED
-module on its rear face, and a condensing lens and iris on its forward face. The condenser images the LED
-emitter onto the source slit ahead, and the iris sets the angular size
-of the illumination cone. The model is `src/schlieren/parts/light_source.py`.
+The light source is a single assembly utilizing the common post support. An internally threaded mount carries
+an interchangeable LED module on its rear face, and a condensing lens and iris on its forward face. The
+condenser images the LED emitter onto the source slit ahead, and the iris sets the angular size of the
+illumination cone. The model is `src/schlieren/parts/light_source.py`.
 
 <p align="center">
   <img src="figures/light-source.png" width="340" style="max-width: 80%"
@@ -162,11 +162,11 @@ heatsink's pins opposite the drilling surface.  Both of these measures restrain 
 rotation within their nests while drilling.
 
 The nests as modeled mount on the base of a Dremel 220 drill press, which has four diagonal keyhole slots.
-Each nest inself has two slotted ears, on its $\pm x$ faces.  The nests sit turned 45° on the drill press base so
-their $x$ axis lies along one pair of base slots. One carriage bolt on each side extends upward through a drill
-press base slot, through a nest ear and a flat washer, and engages a flanged knurled thumb nut at the top of
-the stack. The fixture can thus be located in $x$ along the base slots, and in $y$ along the ear slots, enough to
-bring any bushing under the drill drill spindle.
+Each nest inself has two slotted ears, on its $\pm x$ faces.  The nests sit turned 45° on the drill press base
+so their $x$ axis lies along one pair of base slots. One carriage bolt on each side extends upward through a
+drill press base slot, through a nest ear and a flat washer, and engages a flanged knurled thumb nut at the
+top of the stack. The fixture can thus be located in $x$ along the base slots, and in $y$ along the ear slots,
+enough to bring any bushing under the drill drill spindle.
 
 Both types of parts are drilled through the plate from the LED-side face. To move between holes, loosen the
 thumb nuts, lower the bit into the next bushing and hold it there, and tighten the thumb nuts; the bushing
@@ -180,8 +180,9 @@ The plate carries all seven bushings for both parts, but the M2 positions are no
 
 ### 5.3 Condenser stack and focus
 
-The condenser's optical design (conjugates, magnification, iris setting, and the prescription) is in the condenser and iris section of the optical layout, and the field lens's in its slit and field lens section. This section holds the stack that fixes the iris-to-slit
-distance and the focus adjustment.
+The condenser's optical design (conjugates, magnification, iris setting, and the prescription) is in the
+condenser and iris section of the optical layout, and the field lens's in its slit and field lens section.
+This section holds the stack that fixes the iris-to-slit distance and the focus adjustment.
 
 The iris-to-slit distance follows from the stack: the leaves of the
 SM1D12 lie 9.4 mm ahead of the lens's convex vertex. That is 0.7 mm for the vertex's depth inside the SM1V05's
@@ -192,13 +193,13 @@ With 159 mm from the vertex to the slit, the leaves are 149.6 mm from the slit.
 
 #### Focus
 
-The LED module seats against the rear face of the SMR1/M, which fixes the
-emitter, and the SM1V05 sets the lens position by how far it is threaded into the SMR1/M. Each millimeter of
-added engagement moves the lens a millimeter closer to the emitter, so the engagement range sets the range of
-reachable emitter-to-plano gaps. Engagement runs from the Thorlabs minimum of 2.79 mm to about 5.7–5.8 mm, where
-the sleeve end comes within 0.3 mm of the LED board. Turning the SM1V05 moves the lens and iris together, but
-the resulting few-millimeter iris shift is negligible against the 150 mm iris-to-slit spacing, so the iris
-setting is unaffected. The gap is measured to the emitting surface, not the dome top.
+The LED module seats against the rear face of the SMR1/M, which fixes the emitter, and the SM1V05 sets the
+lens position by how far it is threaded into the SMR1/M. Each millimeter of added engagement moves the lens a
+millimeter closer to the emitter, so the engagement range sets the range of reachable emitter-to-plano gaps.
+Engagement runs from the Thorlabs minimum of 2.79 mm to about 5.7–5.8 mm, where the sleeve end comes within
+0.3 mm of the LED board. Turning the SM1V05 moves the lens and iris together, but the resulting few-millimeter
+iris shift is negligible against the 150 mm iris-to-slit spacing, so the iris setting is unaffected. The gap
+is measured to the emitting surface, not the dome top.
 
 The emitter heights above the cap face are calculated from the measured board thicknesses, about 0.07 mm of
 solder, and the apparent emitter heights through the LED domes (from the manufacturer outline drawings: OSLON
@@ -214,17 +215,17 @@ Focus margin about the 14.91 mm optimum gap is about 1.3 mm (long-gap side) and 
 the green module, and about 1.1 mm and 2.0 mm for the white module. The white module's long-gap margin is the
 smallest, its travel limited by the SM1V05 minimum engagement. **Provisional:** the white module's long-gap
 margin is to be confirmed on the build. If it cannot reach a sharp emitter image on the slit, space its cap
-flange off the SMR1/M face with a thin shim; each 0.1 mm of shim adds about 0.1 mm of long-gap margin. The shim moves the
-whole module away from the lens and keeps the flange as the axial stop; a shim under the star board would
-instead shorten the gap and make the shortfall worse.
+flange off the SMR1/M face with a thin shim; each 0.1 mm of shim adds about 0.1 mm of long-gap margin. The
+shim moves the whole module away from the lens and keeps the flange as the axial stop; a shim under the star
+board would instead shorten the gap and make the shortfall worse.
 
 To set up, thread the SM1V05 in to the engagement above for the module in use, set the iris to about Ø10.0 mm,
-and place the slit head about 150 mm from the iris leaves (159 mm from the lens vertex). The blades of the stage-based slit head cannot be seen, so
-swap the printed focus target in for the head, with the field
-lens station slid clear, turn the SM1V05 until the emitter image on
-the target is sharp and centered, then lock the SM1NT, restore the slit head and the field lens, and open the
-slit. The two modules focus about 0.2 mm apart in engagement, about one-third of a turn of the SM1
-thread; an index mark per module on the SM1V05 is optional.
+and place the slit head about 150 mm from the iris leaves (159 mm from the lens vertex). The blades of the
+stage-based slit head cannot be seen, so swap the printed focus target in for the head, with the field lens
+station slid clear, turn the SM1V05 until the emitter image on the target is sharp and centered, then lock the
+SM1NT, restore the slit head and the field lens, and open the slit. The two modules focus about 0.2 mm apart
+in engagement, about one-third of a turn of the SM1 thread; an index mark per module on the SM1V05 is
+optional.
 
 In transport, the condenser/iris assembly is protected from dust and scratches by a Thorlabs SM1CP1 internally
 threaded end cap and an SM1EC2 snap-on dust cap.

@@ -184,8 +184,8 @@ class RailShoeTests(unittest.TestCase):
             self.assertLess(intersect(self.shoe, parts[label]).volume, 1e-6)
 
     def test_ears_and_ring_screw_face_outboard_on_either_rail(self):
-        """The ears, the clamp screw's head, and the SM1RC/M's locking screw head all point outboard (away from
-        the other rail): +x on the imaging rail, -x on the source rail, whose stack is turned half a turn
+        """The ears, the clamp screw's head, and the SM1RC/M's locking screw head all point outboard (away
+        from the other rail): +x on the imaging rail, -x on the source rail, whose stack is turned half a turn
         about the post."""
         p = self.p
         for side in (IMAGING_SIDE, SOURCE_SIDE):

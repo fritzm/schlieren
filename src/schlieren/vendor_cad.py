@@ -59,9 +59,9 @@ SM1L15_SHOULDER_X = -12.761
 SM1L15_SHOULDER_TO_OPEN_END = 1.525 * INCH
 SM1L15_THREAD_LENGTH = 0.125 * INCH
 SM1L15_OUTER_DIAMETER = 1.20 * INCH
-# SM1L10 model: axis +X through the origin, open end at x=0 and the 0.12 in external thread toward -X, ending at
-# x=-1.15 in. Inside, the SM1 internal thread runs 1.00 in from the open end to an internal lip (a Ø24 mm bore)
-# that the lens seats on; the SM1RR retaining ring (the second solid) is flush at the open end.
+# SM1L10 model: axis +X through the origin, open end at x=0 and the 0.12 in external thread toward -X, ending
+# at x=-1.15 in. Inside, the SM1 internal thread runs 1.00 in from the open end to an internal lip (a Ø24 mm
+# bore) that the lens seats on; the SM1RR retaining ring (the second solid) is flush at the open end.
 SM1L10_LENGTH = 1.15 * INCH
 SM1L10_THREAD_LENGTH = 0.12 * INCH
 SM1L10_SHOULDER_X = -(SM1L10_LENGTH - SM1L10_THREAD_LENGTH)
@@ -162,8 +162,8 @@ MCMASTER_93625A225_HEIGHT = 5.0
 MCMASTER_93475A240_THICKNESS = 1.0
 MCMASTER_93475A240_DIAMETER = 10.0
 # Thorlabs DG10-600 model (ground-glass diffuser): a surface model (an open shell, no solid), axis +Z through
-# the origin, centered on its thickness. Both edges carry a 0.2 mm × 45° bevel in the model (flat faces Ø25.0 mm
-# inside the Ø25.4 mm cylinder); the drawing does not dimension it. The two faces are not distinguished.
+# the origin, centered on its thickness. Both edges carry a 0.2 mm × 45° bevel in the model (flat faces Ø25.0
+# mm inside the Ø25.4 mm cylinder); the drawing does not dimension it. The two faces are not distinguished.
 THORLABS_DG10_DIAMETER = 25.4
 THORLABS_DG10_THICKNESS = 2.0
 THORLABS_DG10_BEVEL = 0.2
@@ -193,9 +193,9 @@ MCMASTER_92095A453_HEAD_DIAMETER = 3.5
 # Ø5.0 mm OD, Ø2.2 mm ID.
 MCMASTER_91545A410_THICKNESS = 0.4
 MCMASTER_91545A410_DIAMETER = 5.0
-# McMaster 96990A132 (1.6 mm ID, Ø4), 96990A147 (2.5 mm ID, Ø5), and 96990A139 (2.0 mm ID, Ø5) metric press-fit
-# drill bushings, 6 mm long: axis +Z through the origin, centered on the length, with the internal chamfer on
-# the +Z end (the drill-entry end) and the press-in lead taper on the same end.
+# McMaster 96990A132 (1.6 mm ID, Ø4), 96990A147 (2.5 mm ID, Ø5), and 96990A139 (2.0 mm ID, Ø5) metric
+# press-fit drill bushings, 6 mm long: axis +Z through the origin, centered on the length, with the internal
+# chamfer on the +Z end (the drill-entry end) and the press-in lead taper on the same end.
 MCMASTER_96990A132_DIAMETER = 4.0
 MCMASTER_96990A132_BORE = 1.6
 MCMASTER_96990A147_DIAMETER = 5.0
@@ -203,9 +203,9 @@ MCMASTER_96990A147_BORE = 2.5
 MCMASTER_96990A139_DIAMETER = 5.0
 MCMASTER_96990A139_BORE = 2.0
 MCMASTER_969_LENGTH = 6.0  # All three bushings.
-# McMaster 97171A310 model (M3 × 0.5 brass flanged heat-set insert, no threads): axis +Y through the origin, the
-# flange (underside at y=2.87 mm, face at 3.40 mm) toward +Y, the 5.74 mm knurled body toward -Y to y=-2.87 mm;
-# 6.27 mm overall. The catalog gives Ø5.5 × 0.53 mm for the flange and 5.7 mm installed length.
+# McMaster 97171A310 model (M3 × 0.5 brass flanged heat-set insert, no threads): axis +Y through the origin,
+# the flange (underside at y=2.87 mm, face at 3.40 mm) toward +Y, the 5.74 mm knurled body toward -Y to
+# y=-2.87 mm; 6.27 mm overall. The catalog gives Ø5.5 × 0.53 mm for the flange and 5.7 mm installed length.
 MCMASTER_97171A310_FLANGE_Y = 2.87
 MCMASTER_97171A310_FLANGE_DIAMETER = 5.538  # Measured on the model; the catalog gives Ø5.5 mm.
 MCMASTER_97171A310_OVERALL = 6.27
@@ -220,7 +220,8 @@ MCMASTER_92356A589_NECK_WIDTH = 0.32 * INCH
 MCMASTER_92356A589_NECK_LENGTH = 0.19 * INCH
 MCMASTER_92356A589_DIAMETER = 5 / 16 * INCH
 # McMaster 95150A180 model (5/16"-18 flanged knurled-head thumb nut, no threads): axis +X through the origin,
-# collar bearing face at x=5.159 mm, knurled head toward -X; 10.32 mm (13/32") overall, 5/8" head, 17/32" collar.
+# collar bearing face at x=5.159 mm, knurled head toward -X; 10.32 mm (13/32") overall, 5/8" head, 17/32"
+# collar.
 MCMASTER_95150A180_BEARING_X = 5.159
 MCMASTER_95150A180_HEIGHT = 13 / 32 * INCH
 MCMASTER_95150A180_HEAD_DIAMETER = 5 / 8 * INCH
@@ -432,8 +433,8 @@ def thorlabs_sm1l10() -> tuple[Compound, Compound]:
     """Thorlabs SM1L10 tube and its SM1RR retaining ring as (tube, ring), each on axis +Y through the origin.
 
     The external-thread shoulder is at y=0, with the thread toward -Y and the open end toward +Y, as
-    thorlabs_sm1l03; the ring sits flush at the open end, as shipped. The lens seats on the internal lip at the
-    thread end, SM1L10_THREAD_DEPTH from the open end, and the ring holds it from the open end.
+    thorlabs_sm1l03; the ring sits flush at the open end, as shipped. The lens seats on the internal lip at
+    the thread end, SM1L10_THREAD_DEPTH from the open end, and the ring holds it from the open end.
     """
     solids = sorted(vendor_step("Thorlabs-SM1L10.step").solids(), key=lambda s: s.volume)
     ring, tube = solids

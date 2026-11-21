@@ -1,5 +1,6 @@
-"""Wall fiducial cards: a flat sheet printed at true scale with a 3 x 3 grid of cross marks (centre left blank),
-a ringed cross at the top-left corner to fix orientation, and a millimetre ruler along the bottom edge.
+"""Wall fiducial cards: a flat sheet printed at true scale with a 3 x 3 grid of cross marks (centre left
+blank), a ringed cross at the top-left corner to fix orientation, and a millimetre ruler along the bottom
+edge.
 
 The card is described as drawing primitives in millimetres (y down, origin at the top-left of the sheet) and
 rendered by `to_svg` (true scale in the file's own units), `to_pdf` (a single-page vector PDF, no
@@ -173,7 +174,8 @@ def to_annotated_svg(p: WallCardParameters) -> str:
         mid = _num((y1 + y2) / 2)
         ann.append(
             f'<line x1="{x}" y1="{_num(y1)}" x2="{x}" y2="{_num(y2)}" stroke="{c}" stroke-width="0.3"/>'
-            f'<text transform="rotate(-90 {x - 1.3} {mid})" x="{x - 1.3}" y="{mid}" text-anchor="middle">{text}</text>'
+            f'<text transform="rotate(-90 {x - 1.3} {mid})" x="{x - 1.3}" y="{mid}" '
+            f'text-anchor="middle">{text}</text>'
         )
 
     hdim(0, w, -6, f"{w:.1f} mm")
@@ -182,7 +184,8 @@ def to_annotated_svg(p: WallCardParameters) -> str:
     vdim(ys[0], ys[2], -14, f"{ys[2] - ys[0]:.1f} mm between corner marks")
     hdim(0, p.inset, h + 7, f"{p.inset:g}")
     ann.append(
-        f'<text x="{_num(p.inset + 8)}" y="{_num(p.inset - 7)}">ringed cross: orientation mark (top left)</text>'
+        f'<text x="{_num(p.inset + 8)}" y="{_num(p.inset - 7)}">ringed cross: orientation mark (top '
+        "left)</text>"
     )
     notes = [
         f"Print at 100 % (Actual size) on a {w:.1f} x {h:.1f} mm sheet. Do not use Fit to page.",
@@ -190,11 +193,13 @@ def to_annotated_svg(p: WallCardParameters) -> str:
         "the centre is left blank. Eight marks.",
         f"Ruler along the bottom: ticks every {RULER_TICK_STEP} mm, numbers every {RULER_LABEL_STEP}, "
         "measured from the left edge of the sheet.",
-        "After printing, measure the real distance between two corner marks with a ruler and write it on the sheet.",
+        "After printing, measure the real distance between two corner marks with a ruler and write it on "
+        "the sheet.",
     ]
     detail = "".join(f'<text y="{4 + 6 * i}">{t}</text>' for i, t in enumerate(notes))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{total_w:.1f}mm" height="{total_h:.1f}mm" viewBox="{-margin:g} {-margin:g} {total_w:.1f} {total_h:.1f}">
+<svg xmlns="http://www.w3.org/2000/svg" width="{total_w:.1f}mm" height="{total_h:.1f}mm"
+     viewBox="{-margin:g} {-margin:g} {total_w:.1f} {total_h:.1f}">
 <rect x="{-margin:g}" y="{-margin:g}" width="{total_w:.1f}" height="{total_h:.1f}" fill="#eef0f1"/>
 <rect x="0" y="0" width="{_num(w)}" height="{_num(h)}" fill="#fff" stroke="#888" stroke-width="0.3"/>
 {_svg_body(p)}
@@ -207,7 +212,8 @@ def to_annotated_svg(p: WallCardParameters) -> str:
 
 
 def to_pdf(p: WallCardParameters) -> bytes:
-    """A single-page vector PDF of the sheet at true scale (1 mm = 72/25.4 pt), built without a PDF library."""
+    """A single-page vector PDF of the sheet at true scale (1 mm = 72/25.4 pt), built without a PDF
+    library."""
     ticks, labels = ruler(p)
     k = 4 * (2**0.5 - 1) / 3  # cubic Bezier circle constant
     ops = [f"{PT_PER_MM:.6f} 0 0 {-PT_PER_MM:.6f} 0 {p.height * PT_PER_MM:.4f} cm", "0 0 0 RG 0 0 0 rg 0 J"]
@@ -222,10 +228,14 @@ def to_pdf(p: WallCardParameters) -> bytes:
             cx, cy, r = item.cx, item.cy, item.r
             ops.append(
                 f"{_num(item.width)} w {_num(cx + r)} {_num(cy)} m "
-                f"{_num(cx + r)} {_num(cy + k * r)} {_num(cx + k * r)} {_num(cy + r)} {_num(cx)} {_num(cy + r)} c "
-                f"{_num(cx - k * r)} {_num(cy + r)} {_num(cx - r)} {_num(cy + k * r)} {_num(cx - r)} {_num(cy)} c "
-                f"{_num(cx - r)} {_num(cy - k * r)} {_num(cx - k * r)} {_num(cy - r)} {_num(cx)} {_num(cy - r)} c "
-                f"{_num(cx + k * r)} {_num(cy - r)} {_num(cx + r)} {_num(cy - k * r)} {_num(cx + r)} {_num(cy)} c S"
+                f"{_num(cx + r)} {_num(cy + k * r)} {_num(cx + k * r)} {_num(cy + r)} {_num(cx)} "
+                f"{_num(cy + r)} c "
+                f"{_num(cx - k * r)} {_num(cy + r)} {_num(cx - r)} {_num(cy + k * r)} {_num(cx - r)} "
+                f"{_num(cy)} c "
+                f"{_num(cx - r)} {_num(cy - k * r)} {_num(cx - k * r)} {_num(cy - r)} {_num(cx)} "
+                f"{_num(cy - r)} c "
+                f"{_num(cx + k * r)} {_num(cy - r)} {_num(cx + r)} {_num(cy - k * r)} {_num(cx + r)} "
+                f"{_num(cy)} c S"
             )
     ops.extend(line(t) for t in ticks)
     for lab in labels:

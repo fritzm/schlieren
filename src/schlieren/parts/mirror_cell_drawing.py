@@ -1,6 +1,7 @@
 """Drilling and layout drawings of the mirror-cell plywood plates.
 
-The base-plate drawing is described first; the mirror-plate layout follows it (see `mirror_plate_drawing_svg`).
+The base-plate drawing is described first; the mirror-plate layout follows it (see
+`mirror_plate_drawing_svg`).
 
 Drilling layout drawing of the mirror-cell base plate.
 
@@ -86,7 +87,8 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
         x0: float, x1: float, y0: float, y1: float, label: str, label_x: float, label_y: float
     ) -> None:
         out.append(
-            f'<rect class="hidden" x="{sx(x0):.3f}" y="{sy(y1):.3f}" width="{x1 - x0:.3f}" height="{y1 - y0:.3f}"/>'
+            f'<rect class="hidden" x="{sx(x0):.3f}" y="{sy(y1):.3f}" width="{x1 - x0:.3f}" '
+            f'height="{y1 - y0:.3f}"/>'
         )
         text(sx(label_x), sy(label_y), label, size=SMALL_FONT_SIZE)
 
@@ -120,8 +122,10 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     text(
         left,
         15.5,
-        f"{width:g} × {depth:g} × {p.base_thickness:g} mm (11.5 × 7.0 × 1/2 in) Baltic birch. Four Ø{p.qr_clearance_hole:g} mm "
-        f"through holes, countersunk 90° to Ø{p.qr_countersink_diameter:g} mm on this (top) face, for the M4 quick-release "
+        f"{width:g} × {depth:g} × {p.base_thickness:g} mm (11.5 × 7.0 × 1/2 in) Baltic birch. Four "
+        f"Ø{p.qr_clearance_hole:g} mm "
+        f"through holes, countersunk 90° to Ø{p.qr_countersink_diameter:g} mm on this (top) face, for the M4 "
+        "quick-release "
         "plate screws;",
         "start",
         SMALL_FONT_SIZE,
@@ -129,7 +133,8 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     text(
         left,
         19.5,
-        f"four Ø{p.bracket_hole_diameter:g} mm through holes for the bracket screws. Dimensions in mm: x from the plate "
+        f"four Ø{p.bracket_hole_diameter:g} mm through holes for the bracket screws. Dimensions in mm: x "
+        "from the plate "
         "centerline, y from the front edge.",
         "start",
         SMALL_FONT_SIZE,
@@ -137,7 +142,8 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     text(
         left,
         24,
-        "Full scale when printed at 100% on 11 × 17 in: check the plate width against a rule before using the sheet "
+        "Full scale when printed at 100% on 11 × 17 in: check the plate width against a rule before using "
+        "the sheet "
         "as a template.",
         "start",
         SMALL_FONT_SIZE,
@@ -145,7 +151,8 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     text(
         left,
         28.5,
-        "Transfer to the sliding plate: with the plate's camera face against the underside, spot through the Ø4.5 mm "
+        "Transfer to the sliding plate: with the plate's camera face against the underside, spot through the "
+        "Ø4.5 mm "
         "holes and tap M4 × 0.7 (3.3 mm tap drill).",
         "start",
         SMALL_FONT_SIZE,
@@ -193,7 +200,8 @@ def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     for name, (x, y, diameter) in holes.items():
         if name.startswith("QR"):
             out.append(
-                f'<circle class="hidden" cx="{sx(x):.3f}" cy="{sy(y):.3f}" r="{p.qr_countersink_diameter / 2:.3f}"/>'
+                f'<circle class="hidden" cx="{sx(x):.3f}" cy="{sy(y):.3f}" '
+                f'r="{p.qr_countersink_diameter / 2:.3f}"/>'
             )
         out.append(
             f'<circle class="hole" data-hole="{escape(name)}" cx="{sx(x):.3f}" cy="{sy(y):.3f}" '
@@ -289,7 +297,8 @@ def mirror_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
 
     # The layout is marked radially: the six corner diagonals from the center, then distances along them.
     def polar(angle: float, distance: float) -> tuple[float, float]:
-        """Sheet point at a distance from the mirror center along a diagonal (degrees counterclockwise from +x)."""
+        """Sheet point at a distance from the mirror center along a diagonal (degrees counterclockwise from
+        +x)."""
         return sx(distance * cos(radians(angle))), sy(distance * sin(radians(angle)))
 
     def radial(angle: float, distance: float, label: str) -> None:

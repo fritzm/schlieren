@@ -1,9 +1,9 @@
 """Slit baffle: a printed clamp ring on the stage plate's extended spigot, continuing rearward as a
 non-clamping "net" of crossed helical vanes that carries a matte black foil wrap.
 
-Frame: the optical axis is the y axis (x = z = 0), z up, and y = 0 is the SM1RC/M's source-side face, which the
-clamp's front face butts; the baffle extends toward -y (the light source). The clamp's split and ears are at +z,
-the head's rotation-0 "up", and turn with the head. The slit stage places the baffle in the head frame.
+Frame: the optical axis is the y axis (x = z = 0), z up, and y = 0 is the SM1RC/M's source-side face, which
+the clamp's front face butts; the baffle extends toward -y (the light source). The clamp's split and ears are
+at +z, the head's rotation-0 "up", and turn with the head. The slit stage places the baffle in the head frame.
 
 One printed part, printed on end (clamp end down), without supports:
 
@@ -12,10 +12,10 @@ One printed part, printed on end (clamp end down), without supports:
 - rib: a short solid ring behind the clamp, proud of the outside, the foil's near stop. The slit runs through
   it and opens into the net's first cell, so the net's vanes take the clamp's closing;
 - net: crossed helical vanes, six of each hand, added to the ribs with no tube behind them: each vane is a
-  triangle in section, its base on the clamp's outside diameter (the foil's seat) and its apex at the bore, swept
-  along a helix whose pitch gives 45° at the wall's mid radius. Where the hands cross they simply merge: the
-  crossing's top is the patch of the outside cylinder bounded by the four edge helices. The vanes line the bore
-  (painted flat black), and the foil wraps the net's outside, between the ribs;
+  triangle in section, its base on the clamp's outside diameter (the foil's seat) and its apex at the bore,
+  swept along a helix whose pitch gives 45° at the wall's mid radius. Where the hands cross they simply merge:
+  the crossing's top is the patch of the outside cylinder bounded by the four edge helices. The vanes line the
+  bore (painted flat black), and the foil wraps the net's outside, between the ribs;
 - far rib: solid ring that closes the net's end and stops the foil there.
 """
 
@@ -221,7 +221,8 @@ class BaffleParameters:
 
 
 # The vane section's flanks run this far past the outside diameter before the cylinder trims them, and each
-# piece is swept this far past its ends before its cell's planes cut it (so every cap lies exactly on a plane).
+# piece is swept this far past its ends before its cell's planes cut it (so every cap lies exactly on a
+# plane).
 VANE_FLANK_OVERRUN = 0.5
 VANE_SWEEP_OVERRUN = 0.5
 
@@ -236,8 +237,8 @@ def _vane_piece(
 ) -> Solid:
     """One vane between two depths behind the near rib's rear face, within an angular cell (degrees).
 
-    The vane's section is a triangle with its apex vane_apex_clearance above the bore and its flanks through two
-    points on the outside diameter a vane_width apart; swept along its helix, it is trimmed to the outside
+    The vane's section is a triangle with its apex vane_apex_clearance above the bore and its flanks through
+    two points on the outside diameter a vane_width apart; swept along its helix, it is trimmed to the outside
     cylinder (the top face is exact) and cut by the cell: the transverse planes at depth0 and depth1 and the
     axial planes at the cell's azimuths. hand +1 turns the azimuth toward +x going rearward, -1 toward -x;
     `azimuth_degrees` is where the vane would be on the rib's face."""
@@ -276,9 +277,10 @@ def _crossing(
     """Both hands' vanes around one crossing (at depth, azimuth), between depth0 and depth1, as one solid.
 
     Around a crossing the union of the two vanes divides exactly along the axial plane through it: behind the
-    crossing, the vane turning toward greater azimuth holds everything on that side and the other vane everything
-    on the other, and ahead of it the reverse. Each piece is that vane cut to its half-pitch cell, so the pieces
-    meet only on planes and the crossing is the vanes' exact union with no vane-to-vane boolean."""
+    crossing, the vane turning toward greater azimuth holds everything on that side and the other vane
+    everything on the other, and ahead of it the reverse. Each piece is that vane cut to its half-pitch cell,
+    so the pieces meet only on planes and the crossing is the vanes' exact union with no vane-to-vane
+    boolean."""
     half = p.vane_pitch_degrees / 2
     turn = degrees(depth / p.mean_radius)
     plus, minus = azimuth_degrees - turn, azimuth_degrees + turn  # Each hand's azimuth on the rib's face.
@@ -299,10 +301,11 @@ def _crossing(
 
 
 def _standard_crossing(p: BaffleParameters) -> tuple[Solid | Compound, Solid | Compound]:
-    """The crossing unit, from the mid-plane ahead of a crossing to the mid-plane behind it, and the first row's
-    half unit (its crossings on the rib's face, so only the part behind them), both for the crossing at depth
-    half a node pitch and the vanes' starting azimuth. Every piece's caps are cut by planes, so neighboring
-    units' caps coincide exactly on the mid-planes, and every top face lies on the one outside cylinder."""
+    """The crossing unit, from the mid-plane ahead of a crossing to the mid-plane behind it, and the first
+    row's half unit (its crossings on the rib's face, so only the part behind them), both for the crossing at
+    depth half a node pitch and the vanes' starting azimuth. Every piece's caps are cut by planes, so
+    neighboring units' caps coincide exactly on the mid-planes, and every top face lies on the one outside
+    cylinder."""
     mid = p.node_pitch / 2
     azimuth = p.vane_phase_degrees
     return _crossing(p, mid, azimuth, 0.0, 2 * mid), _crossing(p, mid, azimuth, mid, 2 * mid)
@@ -311,9 +314,10 @@ def _standard_crossing(p: BaffleParameters) -> tuple[Solid | Compound, Solid | C
 def build_net(p: BaffleParameters) -> list[Solid | Compound]:
     """The net as crossing units, each one solid, spanning mid-plane to mid-plane between rows of crossings.
 
-    Units in a row do not touch; neighboring rows meet only on the mid-planes, where each vane is a single cut,
-    so the units fuse to one solid cheaply and exactly. Full units are placed copies of one, turned and moved
-    along the axis; the first row is the half unit, and units cut short by the far rib are built in place."""
+    Units in a row do not touch; neighboring rows meet only on the mid-planes, where each vane is a single
+    cut, so the units fuse to one solid cheaply and exactly. Full units are placed copies of one, turned and
+    moved along the axis; the first row is the half unit, and units cut short by the far rib are built in
+    place."""
     half, mid = p.vane_pitch_degrees / 2, p.node_pitch / 2
     unit, first = _standard_crossing(p)
     units = []
@@ -395,7 +399,8 @@ def build_baffle_foil(p: BaffleParameters | None = None) -> Compound:
 
 
 def clamp_hardware(p: BaffleParameters | None = None) -> list[Part]:
-    """The M3 × 12 clamp screw (head on the 3.5 mm ear) and its hex nut seated in the pocket, in the baffle frame."""
+    """The M3 × 12 clamp screw (head on the 3.5 mm ear) and its hex nut seated in the pocket, in the baffle
+    frame."""
     p = p or BaffleParameters()
     along_axis = Pos(0, p.screw_y, p.screw_z) * Rot(Y=90)  # Local +z along +x.
     screw = moved(mcmaster_91292a114(), Pos(0, 0, p.screw_ear_outer_x))

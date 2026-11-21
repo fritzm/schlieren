@@ -56,7 +56,8 @@ def check_bgcode(
     expect_support: bool = False,
     max_hotend: float = MAX_HOTEND_C,
 ) -> list[Check]:
-    """Run every check. With model_path the bed comes from its profile and the print is compared to its mesh."""
+    """Run every check. With model_path the bed comes from its profile and the print is compared to its
+    mesh."""
     checks: list[Check] = []
 
     def add(name: str, ok: bool, detail: str, note: bool = False) -> None:
@@ -163,7 +164,8 @@ def check_bgcode(
     add(
         "height",
         abs(top - high[2]) <= TOP_TOLERANCE_LAYERS * layer_height + LAYER_TOLERANCE,
-        f"top layer at {top:g} mm vs model top {high[2]:g} mm (layer grid: first {first_height:g}, then {layer_height:g})",
+        f"top layer at {top:g} mm vs model top {high[2]:g} mm (layer grid: first {first_height:g}, then "
+        f"{layer_height:g})",
     )
 
     volume = mesh_volume(vertices, triangles)

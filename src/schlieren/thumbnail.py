@@ -1,10 +1,11 @@
-"""Printer thumbnails: render the model of a PrusaSlicer 3MF, as placed on the bed, in the sizes and formats the
-3MF's printer profile asks for (`; thumbnails = 16x16/QOI, 220x124/QOI, ...` in Metadata/Slic3r_PE.config).
+"""Printer thumbnails: render the model of a PrusaSlicer 3MF, as placed on the bed, in the sizes and formats
+the 3MF's printer profile asks for (`; thumbnails = 16x16/QOI, 220x124/QOI, ...` in
+Metadata/Slic3r_PE.config).
 
 The command-line slicer writes none of these, so the MINI+ shows no preview of a CLI-sliced file; `make-bgcode
-thumbnails` puts these into the bgcode. The look is PrusaSlicer's own: an orange model on a dark bed, seen from
-the front and above. Every thumbnail is rendered at SUPERSAMPLE times its size and averaged down, which keeps
-the 16 x 16 one readable.
+thumbnails` puts these into the bgcode. The look is PrusaSlicer's own: an orange model on a dark bed, seen
+from the front and above. Every thumbnail is rendered at SUPERSAMPLE times its size and averaged down, which
+keeps the 16 x 16 one readable.
 """
 
 import re

@@ -155,10 +155,10 @@ class CameraSupportParameters:
     # other, as on the common rail shoe (whose split and ear thicknesses it takes).
     clamp_screw_above_ring: float = 4.25  # Screw axis above the ring top; the head clears the root fillet.
     ear_top_above_ring: float = 8.75
-    # The collars are printed with the clamp screw's thin ear on -x (`ear_screw_side`) and the aft collar's groove
-    # pad on the -x pad. They are installed turned half a turn about the vertical axis through the lens axis, so
-    # the screw head faces outboard (+x on the imaging rail) for the hex key, and the groove pad is on the
-    # outboard adjuster.
+    # The collars are printed with the clamp screw's thin ear on -x (`ear_screw_side`) and the aft collar's
+    # groove pad on the -x pad. They are installed turned half a turn about the vertical axis through the lens
+    # axis, so the screw head faces outboard (+x on the imaging rail) for the hex key, and the groove pad is
+    # on the outboard adjuster.
     collars_turned: bool = True
     clamp_head_diameter: float = 5.5  # Screw head, which the ear must clear.
     # Pad pockets: each bearing surface sits in a pocket whose rim stands above it, so a ball end that wanders
@@ -360,7 +360,8 @@ class CameraSupportParameters:
 
     @property
     def groove_side(self) -> int:
-        """The side (-1 left, +1 right, as `screw_location`) of the aft collar's groove-rod pad as installed."""
+        """The side (-1 left, +1 right, as `screw_location`) of the aft collar's groove-rod pad as
+        installed."""
         return -self.collar_x_sign
 
     @property
@@ -950,8 +951,8 @@ def _joint_hardware(p: CameraSupportParameters, station: float) -> list[Part]:
 
 
 def _collar_installation(p: CameraSupportParameters, station: float) -> Location:
-    """The collar as printed (its frame at the station) to as installed: turned about the vertical axis through
-    the lens axis when `collars_turned`."""
+    """The collar as printed (its frame at the station) to as installed: turned about the vertical axis
+    through the lens axis when `collars_turned`."""
     return Pos(0, station, 0) * Rot(Z=180 if p.collars_turned else 0) * Pos(0, -station, 0)
 
 
@@ -1057,9 +1058,9 @@ def _collar_assembly(p: CameraSupportParameters, where: str, station: float) -> 
             continue  # This screw sits in the rod groove below, not on a magnet.
         children.append(labeled(pad, f"{label} bearing insert", STEEL, screw_location(p, side, station)))
     if where == "Aft":
-        # Fore/aft stop: in place of a magnet, the aft collar's groove pad (installed on the outboard adjuster)
-        # carries two rods lying across the rail, and the screw's ball nests in the groove between them. The
-        # ball can still slide along the rods.
+        # Fore/aft stop: in place of a magnet, the aft collar's groove pad (installed on the outboard
+        # adjuster) carries two rods lying across the rail, and the screw's ball nests in the groove between
+        # them. The ball can still slide along the rods.
         groove = screw_location(p, p.groove_side, station)
         half_spacing, rod_height = rod_layout(p)
         for offset in (-1, 1):

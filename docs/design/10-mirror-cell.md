@@ -49,7 +49,8 @@ vertex upward:
        8-1/8 in aperture, and six corner diagonals from the mirror center with radial dimensions to the
        adjuster bores, aperture, corner and trimmed edge">
   <br>
-  <em>Fig. 16. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals (mm)</em>
+  <em>Fig. 16. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals
+    (mm)</em>
 </p>
 
 - the corresponding normal flat radius / apothem is 4.7631 in / 120.98 mm;
@@ -307,13 +308,13 @@ Front safety retention is intentionally non-stressing:
 #### Transport sandwich
 
 For shipping or travel the cell is disassembled and the mirror plate, with its mirror and bonded bushings, is
-held between two covers. The adjusters and springs are removed, and the stationary plate, with its seat washers,
-stays with the base plate and brackets.
+held between two covers. The adjusters and springs are removed, and the stationary plate, with its seat
+washers, stays with the base plate and brackets.
 
-- Each cover is 1/8 in hardboard (masonite or similar) cut to the profile of the mirror plate, with a clearance
-  hole at each of the three adjuster-bushing centers. There is one cover on the front and one on the rear. The
-  foam bears across the whole plate face, so the cover is supported over its area and needs no particular
-  stiffness.
+- Each cover is 1/8 in hardboard (masonite or similar) cut to the profile of the mirror plate, with a
+  clearance hole at each of the three adjuster-bushing centers. There is one cover on the front and one on the
+  rear. The foam bears across the whole plate face, so the cover is supported over its area and needs no
+  particular stiffness.
 - The mirror's back surface is flush with the rear face of the plate, so the
   rear cover carries a full-profile sheet of thin closed-cell foam, which bears evenly on the glass and the
   plywood.
@@ -326,20 +327,20 @@ stays with the base plate and brackets.
 - Adhesive-backed F1 felt covers the inside face of the front cover, and the foam gasket is stuck to the felt.
   The felt is a backstop: its surface stands off the glass by the compressed foam thickness plus the 1 mm
   recess, about 3 mm, so a mirror that breaks free of its RTV pads travels only that far before meeting a soft
-  surface and not bare hardboard. The standoff must stay at least about 2 mm so that the felt does not touch the
-  glass while the sandwich is merely clamped. The felt limits travel but absorbs little energy; the foam and the
-  outer packaging do that. Its surface hangs above the coating, so lift loose fibers from it with tape before
-  assembly.
+  surface and not bare hardboard. The standoff must stay at least about 2 mm so that the felt does not touch
+  the glass while the sandwich is merely clamped. The felt limits travel but absorbs little energy; the foam
+  and the outer packaging do that. Its surface hangs above the coating, so lift loose fibers from it with tape
+  before assembly.
 - Closed-cell foam is preferred, because open-cell foam sheds particles. Both gaskets are a uniform thickness
   of about 3 mm, compressed about 25–30% against the plywood; the compression sets the preload and the felt
   standoff.
 - Three through-bolts, one at each bushing center, clamp the sandwich with a nut and washer on each cover. The
   bolts do not engage the bushing's 1/4 in-80 thread. Each passes through the bushing bore inside a snug
-  polyethylene-family sheath that runs the length of the bushing, so the bolt never touches the fine thread. The
-  1/4 in-80 internal thread has a basic minor diameter of about 6.0 mm (calculated from the thread form, not
-  measured), which bolt plus sheath must clear; an M3 or M4 bolt with a sheath of about 0.8–1 mm wall is the
-  intended size. A fender-type washer under each nut spreads the load over the hardboard. The cover holes are
-  just oversize to the bolt, so the bolts locate the covers on the plate.
+  polyethylene-family sheath that runs the length of the bushing, so the bolt never touches the fine thread.
+  The 1/4 in-80 internal thread has a basic minor diameter of about 6.0 mm (calculated from the thread form,
+  not measured), which bolt plus sheath must clear; an M3 or M4 bolt with a sheath of about 0.8–1 mm wall is
+  the intended size. A fender-type washer under each nut spreads the load over the hardboard. The cover holes
+  are just oversize to the bolt, so the bolts locate the covers on the plate.
 - The covers touch the cell only through foam. The bolts tie the two covers to each other and do not couple
   either cover to the mirror plate, so a cover impact reaches the cell only after the foam. The only metal a
   cover could reach is the bushing's front flange, 0.254 mm proud of the plate face, and the foam must be

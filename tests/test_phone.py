@@ -229,7 +229,8 @@ class PhoneTests(unittest.TestCase):
         p = self.p
         xc, zc = p.camera_opening_center
         flat = p.flat_back_y
-        # At the camera-side edge the ridge's outer wall comes within the case edge round (2.0 mm) of the side.
+        # At the camera-side edge the ridge's outer wall comes within the case edge round (2.0 mm) of the
+        # side.
         outer_z = zc + p.camera_opening_at(flat)[1] / 2 + 0.085 * 25.4
         self.assertLess(p.z_upper + p.case_side_wall - outer_z, p.case_edge_fillet)
         eps = 0.04

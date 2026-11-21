@@ -181,7 +181,8 @@ class ToolpathTests(unittest.TestCase):
 
     def test_temperatures_support_and_comments(self):
         path = summarize(
-            "M104 S170\nM109 R170\nM140 S60\nM190 S60\nM104 S220 ; later\n;TYPE:Support material\nM83\nG1 X1 E1\n"
+            "M104 S170\nM109 R170\nM140 S60\nM190 S60\nM104 S220 ; later\n;TYPE:Support material\nM83\nG1 X1 "
+            "E1\n"
         )
         self.assertEqual(path.hotend_temperatures, [170, 170, 220])
         self.assertEqual(path.bed_temperatures, [60, 60])

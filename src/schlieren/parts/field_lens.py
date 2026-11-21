@@ -19,8 +19,8 @@ Parts:
   clamping the tube's full-diameter section. The lens's alignment to the optical axis rests on the metal parts
   (post stack, ring, tube), not on a printed dimension, and the lens does not turn with the slit head.
 
-Frame: the source rail frame as the other source fixtures, but with y = 0 at the slit's blade-seat plane
-(the slit head's local origin, `slit_stage.head_location`), +y toward the mirror: z = 0 at the rail top, the post
+Frame: the source rail frame as the other source fixtures, but with y = 0 at the slit's blade-seat plane (the
+slit head's local origin, `slit_stage.head_location`), +y toward the mirror: z = 0 at the rail top, the post
 on x = 0. `build_field_lens_head_assembly` shows it with the slit head.
 
 **Provisional:** the iris-to-slit distance the optics use, the station along the rail (a setup value:
@@ -154,7 +154,8 @@ class FieldLensParameters:
 
     def chief_ray_shift(self, h=None):
         """How far from the mirror's center the cone from slit point h (the lit end by default) is centered:
-        its chief ray runs from the iris center. Without the lens it is h (1 + slit_to_mirror / iris_to_slit)."""
+        its chief ray runs from the iris center. Without the lens it is h (1 + slit_to_mirror /
+        iris_to_slit)."""
         h = self.stage.lit_half_length if h is None else h
         return self.mirror_position(h, h / self.iris_to_slit)
 
@@ -172,8 +173,8 @@ class FieldLensParameters:
 
     @property
     def fill_cone_half_angle(self):
-        """Source cone half-angle, in degrees at the slit, whose footprint reaches the mirror's edge from the lit
-        end of the slit."""
+        """Source cone half-angle, in degrees at the slit, whose footprint reaches the mirror's edge from the
+        lit end of the slit."""
         reach = self.mirror_half_aperture + abs(self.chief_ray_shift())
         return degrees(atan(reach / (self.slit_to_mirror * self.cone_scale)))
 

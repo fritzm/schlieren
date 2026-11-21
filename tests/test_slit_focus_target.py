@@ -1,5 +1,5 @@
-"""Slit focus target: the fixture (rim plane, ring interface, inserts, seat bore) and the ground-glass screen with
-its pocketed retaining ring and gasket."""
+"""Slit focus target: the fixture (rim plane, ring interface, inserts, seat bore) and the ground-glass screen
+with its pocketed retaining ring and gasket."""
 
 import unittest
 from dataclasses import replace
@@ -43,8 +43,8 @@ class FocusTargetTests(unittest.TestCase):
         p = self.p
         self.assertAlmostEqual(self.target.bounding_box().max.Y, 0, places=9)
         self.assertAlmostEqual(self.glass.bounding_box().min.Y, 0, places=9)
-        # The rim stands off the post axis as the stage head's blade edges do: the blade-seat plane's distance,
-        # plus the edges' height above it.
+        # The rim stands off the post axis as the stage head's blade edges do: the blade-seat plane's
+        # distance, plus the edges' height above it.
         rim_from_post = SM1RC_M_THICKNESS / 2 + p.stage.ring_gap + p.barrel_length
         self.assertAlmostEqual(
             head_location(p.stage).position.Y + p.stage.seated_blade_y(0, 0), rim_from_post, places=9

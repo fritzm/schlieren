@@ -55,7 +55,8 @@ class FieldLensTests(unittest.TestCase):
         self.assertAlmostEqual(p.lens_edge_thickness, LA1433_A_EDGE_THICKNESS, delta=0.1)
         # Lensmaker's: f = R / (n - 1) for a plano-convex lens, the catalog's +-1 %.
         self.assertAlmostEqual(p.lens_radius / (N_BK7_INDEX - 1), p.lens_focal_length, delta=0.01 * 149.5)
-        # The object-side principal plane lies CT / n inside the plano face, the catalog's f - back focal length.
+        # The object-side principal plane lies CT / n inside the plano face, the catalog's f - back focal
+        # length.
         h_object, h_image = p.principal_planes
         self.assertAlmostEqual(h_object, p.lens_center_thickness / N_BK7_INDEX, delta=0.1)
         self.assertAlmostEqual(h_image, p.lens_center_thickness)
@@ -133,7 +134,8 @@ class FieldLensTests(unittest.TestCase):
         self.assertAlmostEqual(p.iris_to_slit, 149.6, delta=0.1)
 
     def test_slit_is_placed_where_the_lens_images_the_iris_onto_the_mirror(self):
-        """The condenser's lens-to-slit setup value puts the iris at the distance the stock focal length needs."""
+        """The condenser's lens-to-slit setup value puts the iris at the distance the stock focal length
+        needs."""
         p = self.p
         self.assertAlmostEqual(p.iris_to_slit, p.aimed_iris_to_slit, delta=0.1)
         self.assertAlmostEqual(p.lens_focal_length, p.ideal_focal_length, delta=0.001 * p.ideal_focal_length)
@@ -143,7 +145,8 @@ class FieldLensTests(unittest.TestCase):
 
     def test_lens_centers_every_cone_on_the_mirror(self):
         p = self.p
-        # Without it the lit end's cone lands more than the mirror's radius off center; with it, on the center.
+        # Without it the lit end's cone lands more than the mirror's radius off center; with it, on the
+        # center.
         self.assertGreater(p.unlensed_shift, p.mirror_half_aperture)
         for h in (3.0, p.stage.lit_half_length):
             self.assertLess(abs(p.chief_ray_shift(h)), 0.5)
@@ -215,8 +218,8 @@ class FieldLensTests(unittest.TestCase):
 
     @slow
     def test_slit_head_turns_clear_of_the_lens_post_and_tube(self):
-        """The toe bars, their screw heads, and the blades, the parts of the head ahead of the blade-seat plane,
-        clear the post, ring, shoe, and tube through the head's rotation range."""
+        """The toe bars, their screw heads, and the blades, the parts of the head ahead of the blade-seat
+        plane, clear the post, ring, shoe, and tube through the head's rotation range."""
         p, s = self.p, self.p.stage
         bar = build_toe_bar(s)
         top = s.toe_thickness + s.screw_head_height

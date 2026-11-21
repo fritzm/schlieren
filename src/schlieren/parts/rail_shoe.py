@@ -2,9 +2,9 @@
 
 Coordinates: a rail frame, +x across the rail (right, seen from above with the mirror ahead), +y along it
 toward the mirror, z up; rail top is z=0. The post is at x=y=0. Both ears point toward +x: nut at +y, screw at
--y; `post_stack` turns the shoe half a turn about its post on the source rail, so its ears point outboard there
-too. Envelope, hole layout, and fabrication allowances are fit-tested on printed shoes. No PLA lies between the
-post bottom and the metal datum shim.
+-y; `post_stack` turns the shoe half a turn about its post on the source rail, so its ears point outboard
+there too. Envelope, hole layout, and fabrication allowances are fit-tested on printed shoes. No PLA lies
+between the post bottom and the metal datum shim.
 """
 
 from dataclasses import dataclass
@@ -329,7 +329,8 @@ def side_clamp_hardware(p: RailShoeParameters | None = None, y: float = 0.0) -> 
     """The M5 × 12 side-channel screws with flat washers, one on each skirt, entering toward the rail at y.
 
     Each washer bears on its skirt's outer face and the screw on the washer; the screw axes are the side-hole
-    axis, at mid rail height. Each is a labeled vendor model. The washers are from the general M5 assortment; the 93475A240 model stands in for them.
+    axis, at mid rail height. Each is a labeled vendor model. The washers are from the general M5 assortment;
+    the 93475A240 model stands in for them.
     """
     p = p or RailShoeParameters()
     parts = []

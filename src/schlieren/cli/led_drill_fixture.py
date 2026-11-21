@@ -1,4 +1,5 @@
-"""Export the LED-module drilling fixture's printed parts; optionally write its design-doc figure or show it."""
+"""Export the LED-module drilling fixture's printed parts; optionally write its design-doc figure or show
+it."""
 
 import argparse
 from pathlib import Path

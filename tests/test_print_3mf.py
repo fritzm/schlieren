@@ -1,4 +1,5 @@
-"""Building a PrusaSlicer 3MF from an STL: orientation, placement, mesh welding, and the carried-over profile."""
+"""Building a PrusaSlicer 3MF from an STL: orientation, placement, mesh welding, and the carried-over
+profile."""
 
 import re
 import tempfile

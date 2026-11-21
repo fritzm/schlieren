@@ -1,8 +1,8 @@
 """Drawing of the LED module hole layout.
 
 A full-scale SVG (one user unit is 1 mm) in the plan view from the LED side of
-`schlieren.parts.light_source_holes`: the design-doc figure of the layout, with heatsink pins, cap, star board,
-and every hole with its position.
+`schlieren.parts.light_source_holes`: the design-doc figure of the layout, with heatsink pins, cap, star
+board, and every hole with its position.
 """
 
 from math import cos, radians, sin
@@ -73,7 +73,8 @@ class _Sheet:
     def text(self, x, y, content, anchor="middle", size=FONT_SIZE, bold=False) -> None:
         weight = ' font-weight="bold"' if bold else ""
         self.out.append(
-            f'<text x="{self.x(x):.3f}" y="{self.y(y):.3f}" font-size="{size}" text-anchor="{anchor}"{weight}>'
+            f'<text x="{self.x(x):.3f}" y="{self.y(y):.3f}" font-size="{size}" '
+            f'text-anchor="{anchor}"{weight}>'
             f"{escape(content)}</text>"
         )
 
@@ -88,7 +89,8 @@ class _Sheet:
 
 
 def _notch_edges(p: HoleLayoutParameters, sheet: _Sheet) -> list[str]:
-    """The U-shaped edge of each of the six notches on the star's corners (at 0°, 60°, ...), opening outward."""
+    """The U-shaped edge of each of the six notches on the star's corners (at 0°, 60°, ...), opening
+    outward."""
     half = p.notch_width / 2
     inner = p.notch_center_radius
     edges = []

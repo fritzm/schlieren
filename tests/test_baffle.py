@@ -133,10 +133,11 @@ class BaffleTests(unittest.TestCase):
             self.assertFalse(self.on_net(cell, p.rib_back_y - 0.5, r_mean), msg=k)  # First cell, at the rib.
 
     def test_crossings_are_the_exact_union_of_the_two_vanes(self):
-        """At a crossing the top is the patch of the outside cylinder bounded by the four edge helices: a diamond
-        reaching half a vane width either side around the tube and to the crotch (a half width scaled to the mean
-        radius) along it. Below the top nothing is added: under a side corner the flanks leave the wall open, as
-        a lone vane would. The full crossing unit's crossings and the first row's (on the rib) are checked."""
+        """At a crossing the top is the patch of the outside cylinder bounded by the four edge helices: a
+        diamond reaching half a vane width either side around the tube and to the crotch (a half width scaled
+        to the mean radius) along it. Below the top nothing is added: under a side corner the flanks leave the
+        wall open, as a lone vane would. The full crossing unit's crossings and the first row's (on the rib)
+        are checked."""
         p = self.p
         r_out = p.net_diameter / 2
         half_angle = degrees(p.vane_width / 2 / r_out)
@@ -156,8 +157,8 @@ class BaffleTests(unittest.TestCase):
 
     @slow
     def test_net_builds_for_nearby_dimensions(self):
-        """The net's construction holds as dimensions change: each build is one valid solid whose volume is the
-        sum of its parts (build_baffle raises otherwise)."""
+        """The net's construction holds as dimensions change: each build is one valid solid whose volume is
+        the sum of its parts (build_baffle raises otherwise)."""
         for change in ({"vane_width": 1.8}, {"length": 83.0}, {"clamp_wall": 2.5}):
             body = build_baffle(replace(self.p, **change))
             self.assertEqual(len(body.solids()), 1, msg=str(change))

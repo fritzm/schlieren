@@ -1,10 +1,7 @@
 ---
-name: reconcile-bom
-description: >-
-  Reconcile edits made in a local copy of the BOM workbook (.xlsx) into
-  bom/bom.csv by reviewing a row-by-row diff, never by blind overwrite, then regenerate the versioned workbook.
-disable-model-invocation: true
----
+name: reconcile-bom description: >- Reconcile edits made in a local copy of the BOM workbook (.xlsx) into
+bom/bom.csv by reviewing a row-by-row diff, never by blind overwrite, then regenerate the versioned workbook.
+disable-model-invocation: true ---
 
 `bom/bom.csv` is authoritative; `bom/schlieren-bom.xlsx` is a generated view. Workbook to reconcile (default
 `bom/schlieren-bom.xlsx`): $ARGUMENTS

@@ -115,7 +115,8 @@ class Bgcode:
         return self.header + b"".join(block.raw for block in self.blocks)
 
     def metadata(self, kind: BlockType) -> dict[str, str]:
-        """The key=value lines of a metadata block (file, printer, print or slicer); {} if the file has none."""
+        """The key=value lines of a metadata block (file, printer, print or slicer); {} if the file has
+        none."""
         if kind not in METADATA_BLOCKS:
             raise ValueError(f"{kind.name} is not a metadata block")
         found: dict[str, str] = {}
