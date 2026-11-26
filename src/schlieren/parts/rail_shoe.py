@@ -10,6 +10,7 @@ between the post bottom and the metal datum shim.
 from dataclasses import dataclass
 from functools import cache
 from math import cos, pi, sqrt
+from typing import cast
 
 from build123d import (
     Axis,
@@ -228,7 +229,7 @@ def build_rail_shoe(p: RailShoeParameters | None = None) -> Compound:
         for e in shoe.edges().filter_by(GeomType.CIRCLE)
         if abs(e.arc_center.Z - p.bridge_top) < 1e-6 and abs(e.radius - p.collar_outer_radius) < 1e-6
     ]
-    shoe = fillet(root, p.collar_root_fillet)
+    shoe = cast(Part, fillet(root, p.collar_root_fillet))
 
     # The collar reaches farthest in +x at the ear's inner (+y) face. Measure ear_width from that circle
     # intersection so the shortest exposed x-edge is exactly ear_width. Start at x=0 to overlap the collar

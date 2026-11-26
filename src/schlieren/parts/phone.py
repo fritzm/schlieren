@@ -51,6 +51,7 @@ measured outer face.
 import math
 from dataclasses import dataclass
 from functools import cache
+from typing import cast
 
 from build123d import (
     Axis,
@@ -414,7 +415,7 @@ def _bare_housing(p: PhoneParameters) -> Shape:
     """The bare phone without its camera glass rings: housing with glass edges, camera plateau, and
     buttons."""
     body = extrude(_bare_outline(p, p.back_glass_y), amount=p.thickness, dir=Vector(0, -1, 0))
-    body = fillet(_edge_loops(body, (p.back_glass_y, p.front_glass_y)), p.edge_fillet)
+    body = cast(Part, fillet(_edge_loops(body, (p.back_glass_y, p.front_glass_y)), p.edge_fillet))
     body = body + _filleted_plateau(p)
     for spec in BUTTONS:
         if spec.protrusion > 0:

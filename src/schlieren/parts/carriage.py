@@ -12,10 +12,12 @@ from dataclasses import dataclass
 from functools import cache
 from itertools import pairwise
 from math import cos, pi, radians, tan
+from typing import cast
 
 from build123d import (
     Axis,
     Compound,
+    Part,
     Plane,
     Polygon,
     Pos,
@@ -779,7 +781,7 @@ def _plunger_ear(p, sign, center_y, root_x, bottom):
 
     ear = fillet(exposed(), p.ear_corner_fillet)
     ear = chamfer(exposed(bottom), p.ear_bottom_chamfer)
-    ear = fillet(exposed(top), p.ear_top_fillet)
+    ear = cast(Part, fillet(exposed(top), p.ear_top_fillet))
     # Concave root fillets where the ear leaves the body wall, as webs fused to the wall and the ear faces,
     # stopped short of the ear ends by the edge breaks there. The underside root is the tension side.
     wall_x = p.body_width / 2

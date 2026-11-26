@@ -40,8 +40,9 @@ overhang (2.9 mm past the table edge) and the toe bar's squeeze on the EPDM pad 
 from dataclasses import dataclass, field
 from functools import cache
 from math import isfinite, radians, tan
+from typing import cast
 
-from build123d import Axis, Plane, Polygon, Pos, Rot, Shape, extrude, fillet
+from build123d import Axis, Part, Plane, Polygon, Pos, Rot, Shape, extrude, fillet
 
 from schlieren.cad import (
     CUT_OVERRUN,
@@ -430,7 +431,7 @@ def build_stage_plate(p=None):
     p.validate()
     z0, z1 = p.plate_z
     plate = box_between(-p.plate_half_width, p.plate_half_width, p.plate_back, p.plate_front, z0, z1)
-    plate = fillet(plate.edges().filter_by(Axis.Y), p.plate_corner_diameter / 2)
+    plate = cast(Part, fillet(plate.edges().filter_by(Axis.Y), p.plate_corner_diameter / 2))
     shoulder_back = p.plate_back - p.ring_gap
     plate += y_cylinder(p.spigot_shoulder_diameter, 0, 0, shoulder_back, p.plate_back + 0.5)
     spigot_end = p.spigot_end_y
