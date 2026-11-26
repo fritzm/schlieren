@@ -8,10 +8,12 @@ thousandths of an inch, hence the tolerance.
 
 import unittest
 
-from build123d import Box, Pos, Vector
+from build123d import Box, CenterOf, Pos, Vector
 
 from schlieren import vendor_cad as v
+from schlieren.testing import slow
 from schlieren.vendor_cad import (
+    kozak_kb250_80,
     kozak_tb250_80_625,
     mcmaster_91131a028,
     mcmaster_92815a202,
@@ -278,6 +280,14 @@ class VendorModelTests(unittest.TestCase):
             v.KOZAK_TB250_BARREL_DIAMETER,
             delta=MODEL_ROUNDING,
         )
+
+    @slow
+    def test_knob_mass_properties_match_the_model(self):
+        """The knob's precomputed volume and center of mass (point-mass weighing) are the model's."""
+        knob = kozak_kb250_80()  # Axis +Y, open end at y=0.
+        self.assertAlmostEqual(knob.volume, v.KOZAK_KB250_VOLUME, delta=0.01)
+        center = knob.center(CenterOf.MASS)
+        self.assertAlmostEqual((center - Vector(0, v.KOZAK_KB250_CENTER_FROM_OPEN, 0)).length, 0, delta=1e-3)
 
 
 class EngravingFilledTests(unittest.TestCase):

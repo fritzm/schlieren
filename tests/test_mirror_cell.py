@@ -17,6 +17,7 @@ from schlieren.parts.mirror_cell import (
     build_quick_release_plate,
     build_retainer,
     build_stationary_plate,
+    knob_center,
     mass_properties,
     mirror_plate_outline,
     part_mass,
@@ -31,6 +32,7 @@ from schlieren.parts.mirror_cell_drawing import (
 )
 from schlieren.testing import boxes_overlap, near_pairs_among, shared, slow, svg_attr
 from schlieren.vendor_cad import (
+    KOZAK_KB250_CENTER_FROM_OPEN,
     KOZAK_TB250_FLANGE_THICKNESS,
     KOZAK_TB250_LENGTH,
     KOZAK_TS250_LENGTH,
@@ -61,6 +63,10 @@ class MirrorCellTests(unittest.TestCase):
     def mirror_plate(cls):
         return build_mirror_plate(cls.p)
 
+    @shared
+    def mass(cls):
+        return mass_properties(cls.assembly, cls.p)
+
     @classmethod
     def setUpClass(cls):
         cls.p = MirrorCellParameters()
@@ -69,7 +75,7 @@ class MirrorCellTests(unittest.TestCase):
 
     def test_mass_estimate_covers_every_part_and_matches_measured_plate(self):
         # part_mass raises for a part with no density, so a new part must be given one.
-        props = mass_properties(self.assembly, self.p)
+        props = self.mass
         self.assertAlmostEqual(
             part_mass(self.parts["Base plate"]), 318.0, delta=3.0
         )  # The calibration weighing.
@@ -77,16 +83,25 @@ class MirrorCellTests(unittest.TestCase):
         self.assertLess(props.mass, 4000.0)
 
     def test_center_of_gravity_is_on_the_quick_release_plate_centerline_and_near_its_center(self):
-        props = mass_properties(self.assembly, self.p)
+        props = self.mass
         self.assertAlmostEqual(props.lateral_offset, 0.0, delta=0.5)  # The cell is symmetric left-right.
         self.assertGreater(props.forward_offset, 0.0)  # Forward of the plate's center: mirror side.
         self.assertLess(props.forward_offset, 1.0 * INCH)
 
     def test_tip_torque_is_the_weight_times_the_forward_offset(self):
-        props = mass_properties(self.assembly, self.p)
+        props = self.mass
         weight = props.mass / 1000 * 9.80665  # N
         self.assertAlmostEqual(props.tip_torque, weight * props.forward_offset / 1000, places=6)
         self.assertGreater(props.tip_torque, 0.0)  # Nose-down: the center of gravity is forward.
+
+    def test_knob_point_masses_sit_on_the_knobs(self):
+        """Each knob is weighed as a point mass: on its knob's axis, at the model's center from its open end."""
+        for name in STATIONS:
+            with self.subTest(station=name):
+                box, center = self.box(f"Knob {name}"), knob_center(self.p, name)
+                self.assertAlmostEqual(center.X, box.center().X, delta=TOLERANCE)
+                self.assertAlmostEqual(center.Z, box.center().Z, delta=TOLERANCE)
+                self.assertAlmostEqual(center.Y - box.min.Y, KOZAK_KB250_CENTER_FROM_OPEN, delta=0.01)
 
     def box(self, label):
         return self.parts[label].bounding_box()

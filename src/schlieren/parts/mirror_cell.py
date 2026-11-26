@@ -46,6 +46,7 @@ from build123d import (
     Shape,
     Solid,
     Sphere,
+    Vector,
     Wire,
     extrude,
 )
@@ -85,8 +86,10 @@ from schlieren.palette import (
 from schlieren.standards import INCH
 from schlieren.vendor_cad import (
     KOZAK_KB250_BORE_BOTTOM_X,
+    KOZAK_KB250_CENTER_FROM_OPEN,
     KOZAK_KB250_LENGTH,
     KOZAK_KB250_OPEN_X,
+    KOZAK_KB250_VOLUME,
     KOZAK_TB250_FLANGE_THICKNESS,
     KOZAK_TB250_LENGTH,
     KOZAK_TS250_BALL_RADIUS,
@@ -746,6 +749,20 @@ def _retainer_parts(p: MirrorCellParameters) -> list[Part]:
     return parts
 
 
+KNOB_LABEL = "Knob "  # Followed by the station name.
+
+
+def knob_location(p: MirrorCellParameters, station: str) -> Location:
+    """Where the knob model (`kozak_kb250_80`, open end at its origin) sits at an adjuster station."""
+    x, z = p.station_center(station)
+    return Location((x, p.washer_front_y, z))
+
+
+def knob_center(p: MirrorCellParameters, station: str) -> Vector:
+    """The knob's center of mass at an adjuster station, from the value precomputed for the model."""
+    return (knob_location(p, station) * Pos(0, KOZAK_KB250_CENTER_FROM_OPEN, 0)).position
+
+
 def build_mirror_cell_assembly(p: MirrorCellParameters | None = None) -> Compound:
     p = p or MirrorCellParameters()
     p.validate()
@@ -792,7 +809,7 @@ def build_mirror_cell_assembly(p: MirrorCellParameters | None = None) -> Compoun
                 BUSHING_BRASS,
                 Location((x, p.mirror_plate_front_y - KOZAK_TB250_FLANGE_THICKNESS, z)),
             ),
-            labeled(knob, f"Knob {name}", KNOB_SILVER, Location((x, p.washer_front_y, z))),
+            labeled(knob, f"{KNOB_LABEL}{name}", KNOB_SILVER, knob_location(p, name)),
             labeled(
                 female, f"Spherical washer, female {name}", BLACK_OXIDE, Location((x, p.washer_back_y, z))
             ),
@@ -890,13 +907,15 @@ class MassProperties(NamedTuple):
 
 
 def part_mass(part: Compound) -> float:
-    """Mass of one leaf of the assembly, in g: measured where known, otherwise volume times density."""
+    """Mass of one leaf of the assembly, in g: measured where known, otherwise volume times density (a
+    knob's volume precomputed for its model)."""
     if part.label in MEASURED_MASSES:
         return MEASURED_MASSES[part.label]
     prefixes = [prefix for prefix in DENSITIES if part.label.startswith(prefix)]
     if not prefixes:
         raise ValueError(f"No density for assembly part {part.label!r}")
-    return part.volume / 1000 * DENSITIES[max(prefixes, key=len)]
+    volume = KOZAK_KB250_VOLUME if part.label.startswith(KNOB_LABEL) else part.volume
+    return volume / 1000 * DENSITIES[max(prefixes, key=len)]
 
 
 def mass_properties(cell: Compound, p: MirrorCellParameters | None = None) -> MassProperties:
@@ -904,9 +923,18 @@ def mass_properties(cell: Compound, p: MirrorCellParameters | None = None) -> Ma
     (plywood calibrated on a measured plate, the mirror measured), and where it sits relative to the
     quick-release plate's center. The tripod balance depends on the plan offsets. The weight is vertical,
     so its moment about the plate center depends only on the fore/aft offset, not on the height of the
-    center of gravity or of the axis."""
+    center of gravity or of the axis.
+
+    The knobs are point masses with the volume and center precomputed for their vendor model: integrating
+    its knurl takes seconds and moves the result by nothing measurable."""
     p = p or MirrorCellParameters()
-    mass, c = mass_and_center((part, part_mass(part)) for part in leaves(cell))
+
+    def mass_point(part: Compound) -> Compound | Vector:
+        if part.label.startswith(KNOB_LABEL):
+            return knob_center(p, part.label.removeprefix(KNOB_LABEL))
+        return part
+
+    mass, c = mass_and_center((mass_point(part), part_mass(part)) for part in leaves(cell))
     forward_offset = p.qr_plate_length / 2 - c.Y
     tip_torque = mass / 1000 * STANDARD_GRAVITY * forward_offset / 1000
     return MassProperties(mass, (c.X, c.Y, c.Z), c.X, forward_offset, tip_torque)

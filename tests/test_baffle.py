@@ -158,8 +158,14 @@ class BaffleTests(unittest.TestCase):
     @slow
     def test_net_builds_for_nearby_dimensions(self):
         """The net's construction holds as dimensions change: each build is one valid solid whose volume is
-        the sum of its parts (build_baffle raises otherwise)."""
-        for change in ({"vane_width": 1.8}, {"length": 83.0}, {"clamp_wall": 2.5}):
+        the sum of its parts (build_baffle raises otherwise). The changes are offsets from the baseline, so
+        they stay nearby as it moves."""
+        p = self.p
+        for change in (
+            {"vane_width": p.vane_width - 0.2},
+            {"length": p.length + 2.0},
+            {"clamp_wall": p.clamp_wall + 0.5},
+        ):
             body = build_baffle(replace(self.p, **change))
             self.assertEqual(len(body.solids()), 1, msg=str(change))
 

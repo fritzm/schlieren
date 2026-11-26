@@ -35,10 +35,10 @@ EXTREME_POSES = (
 
 
 def nominal_envelope(leaf, rail_loc):
-    """A box in the rail frame (the rail's Location in the pivot frame) enclosing the vendor fastener leaf.
+    """A box in the rail frame (the rail's Location in the pivot frame) enclosing the leaf.
 
-    It stands in for the fastener in distance queries, which are slow on the vendor B-rep. The box contains
-    the fastener, so a clearance that holds to the box holds to the fastener.
+    Distance queries are slow on detailed B-reps. The box contains the leaf, so a clearance that holds to the
+    box holds to the leaf; for the enveloped fasteners it stands in for them entirely.
     """
     box = loose_box(moved(leaf, rail_loc.inverse()))
     return moved(box_between(box.min.X, box.max.X, box.min.Y, box.max.Y, box.min.Z, box.max.Z), rail_loc)
@@ -194,9 +194,13 @@ class OpticalHeadTests(unittest.TestCase):
         imaging = leaves(groups["Imaging rail fixtures"])
         imaging_loc = self.h.frame.rail_location(IMAGING_SIDE, yaw_right * pi / 180)
         for s, i in near_pairs(source, imaging, MIN_CLEARANCE):
-            other = nominal_envelope(i, imaging_loc) if i.label.startswith(ENVELOPED_FASTENERS) else i
+            # The envelope contains i, so its distance is a lower bound: a pair it clears needs no exact query,
+            # which on a detailed part (a knurled insert) can take seconds.
+            distance = s.distance_to(nominal_envelope(i, imaging_loc))
+            if distance < MIN_CLEARANCE and not i.label.startswith(ENVELOPED_FASTENERS):
+                distance = s.distance_to(i)
             self.assertGreaterEqual(
-                s.distance_to(other),
+                distance,
                 MIN_CLEARANCE,
                 f"{s.label} and {i.label} are closer than {MIN_CLEARANCE} mm",
             )

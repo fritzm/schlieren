@@ -128,8 +128,9 @@ def compression_spring(outer_diameter: float, wire_diameter: float, length: floa
     return Pos(0, 0, wire_diameter / 2) * coil
 
 
-def mass_and_center(weighted: Iterable[tuple[Compound, float]]) -> tuple[float, Vector]:
-    """Total mass and center of mass of shapes given with their masses, each taken as uniformly dense.
+def mass_and_center(weighted: Iterable[tuple[Compound | Vector, float]]) -> tuple[float, Vector]:
+    """Total mass and center of mass of shapes given with their masses, each taken as uniformly dense, or of
+    point masses given as a Vector (a center known in advance, for a shape slow to integrate).
 
     build123d's own center of mass treats a compound as one uniform material, so parts of different
     materials are weighted here by mass. Masses in any one unit (the total comes back in it).
@@ -138,7 +139,7 @@ def mass_and_center(weighted: Iterable[tuple[Compound, float]]) -> tuple[float, 
     moment = Vector(0, 0, 0)
     for shape, mass in weighted:
         total += mass
-        moment += shape.center(CenterOf.MASS) * mass
+        moment += (shape if isinstance(shape, Vector) else shape.center(CenterOf.MASS)) * mass
     return total, moment / total
 
 

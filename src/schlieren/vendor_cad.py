@@ -117,6 +117,10 @@ KOZAK_KB250_OPEN_X = 9.892
 KOZAK_KB250_BORE_BOTTOM_X = 4.304
 KOZAK_KB250_LENGTH = 11.43
 KOZAK_KB250_DIAMETER = 0.5 * INCH
+# Its volume (mm³) and center of mass (on the axis, from the open end, mm), integrated once from the model:
+# the knurl makes each integration take about a second. The center lies on the axis to 1e-6 mm.
+KOZAK_KB250_VOLUME = 1017.71
+KOZAK_KB250_CENTER_FROM_OPEN = 6.613
 # Kozak TB250-80-625 model: axis +X through (y, z) = (94.65, 0) mm, off origin; flange face at x=-60.966 mm.
 KOZAK_TB250_AXIS_Y = 94.65
 KOZAK_TB250_FLANGE_X = -60.966
