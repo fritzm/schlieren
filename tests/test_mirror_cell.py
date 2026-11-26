@@ -15,6 +15,7 @@ from schlieren.parts.mirror_cell import (
     build_mirror_cell_assembly,
     build_mirror_plate,
     build_quick_release_plate,
+    build_retainer,
     build_stationary_plate,
     mass_properties,
     mirror_plate_outline,
@@ -23,7 +24,10 @@ from schlieren.parts.mirror_cell import (
 from schlieren.parts.mirror_cell_drawing import (
     base_plate_drawing_svg,
     base_plate_holes,
+    inch_figure,
     mirror_plate_drawing_svg,
+    stationary_plate_drawing_svg,
+    stationary_plate_holes,
 )
 from schlieren.testing import boxes_overlap, near_pairs_among, shared, slow, svg_attr
 from schlieren.vendor_cad import (
@@ -32,6 +36,7 @@ from schlieren.vendor_cad import (
     KOZAK_TS250_LENGTH,
     MCMASTER_8681N11_WIDTH,
     MCMASTER_91131A028_HEIGHT,
+    MCMASTER_91555A101_HEAD_HEIGHT,
 )
 
 TOLERANCE = 1e-3  # mm
@@ -76,6 +81,12 @@ class MirrorCellTests(unittest.TestCase):
         self.assertAlmostEqual(props.lateral_offset, 0.0, delta=0.5)  # The cell is symmetric left-right.
         self.assertGreater(props.forward_offset, 0.0)  # Forward of the plate's center: mirror side.
         self.assertLess(props.forward_offset, 1.0 * INCH)
+
+    def test_tip_torque_is_the_weight_times_the_forward_offset(self):
+        props = mass_properties(self.assembly, self.p)
+        weight = props.mass / 1000 * 9.80665  # N
+        self.assertAlmostEqual(props.tip_torque, weight * props.forward_offset / 1000, places=6)
+        self.assertGreater(props.tip_torque, 0.0)  # Nose-down: the center of gravity is forward.
 
     def box(self, label):
         return self.parts[label].bounding_box()
@@ -205,10 +216,10 @@ class MirrorCellTests(unittest.TestCase):
         p = self.p
         svg = ET.fromstring(base_plate_drawing_svg(p))
         ns = "{http://www.w3.org/2000/svg}"
-        _, _, width, height = (float(v) for v in svg_attr(svg, "viewBox").split())
+        _, _, width, _ = (float(v) for v in svg_attr(svg, "viewBox").split())
         self.assertEqual(svg.get("width"), f"{width:.1f}mm")  # One user unit is 1 mm.
-        self.assertAlmostEqual(width, 17.0 * INCH, delta=0.1)
-        self.assertAlmostEqual(height, 11.0 * INCH, delta=0.1)
+        self.assertGreater(width, p.plate_width)  # Cropped to the plate.
+        self.assertLess(width, p.plate_width + 100.0)
         outline = next(e for e in svg.iter(f"{ns}rect") if e.get("class") == "outline")
         self.assertAlmostEqual(float(svg_attr(outline, "width")), p.plate_width, delta=0.01)
         self.assertAlmostEqual(float(svg_attr(outline, "height")), p.base_depth, delta=0.01)
@@ -226,8 +237,46 @@ class MirrorCellTests(unittest.TestCase):
             self.assertAlmostEqual(bottom - float(svg_attr(circle, "cy")), y, delta=0.01)
             self.assertAlmostEqual(float(svg_attr(circle, "r")) * 2, diameter, delta=0.01)
         figures = [e.text for e in svg.iter(f"{ns}text")]
-        for value in ("47.625", "130.175", "+12.7", "-12.7", "69.85", "31.75"):
+        for value in ("1-7/8", "5-1/8", "+1/2", "-1/2", "2-3/4", "1-1/4", "-5-3/4", "+5-3/4", "7"):
             self.assertIn(value, figures)
+        self.assertIn("-5-3/32≈ (5.0950)", figures)  # Not on a 1/64 in mark.
+        for label in ("QR plate holes", "left bracket holes", "right bracket holes"):
+            self.assertIn(label, figures)
+        self.assertEqual(sum(1 for f in figures if f and "plate (underside)" in f), 1)
+
+    def test_stationary_plate_drawing_is_full_scale_and_dimensions_every_hole(self):
+        p = self.p
+        svg = ET.fromstring(stationary_plate_drawing_svg(p))
+        ns = "{http://www.w3.org/2000/svg}"
+        outline = next(e for e in svg.iter(f"{ns}rect") if e.get("class") == "outline")
+        self.assertAlmostEqual(float(svg_attr(outline, "width")), p.plate_width, delta=0.01)
+        self.assertAlmostEqual(float(svg_attr(outline, "height")), p.stationary_plate_height, delta=0.01)
+        left, bottom = (
+            float(svg_attr(outline, "x")),
+            float(svg_attr(outline, "y")) + float(svg_attr(outline, "height")),
+        )
+        circles = {e.get("data-hole"): e for e in svg.iter(f"{ns}circle") if e.get("data-hole")}
+        holes = stationary_plate_holes(p)
+        self.assertEqual(len(holes), 7)  # Three adjuster holes and two per bracket.
+        self.assertEqual(set(circles), set(holes))
+        for name, (x, z, diameter) in holes.items():
+            circle = circles[name]
+            self.assertAlmostEqual(float(svg_attr(circle, "cx")) - left - p.plate_width / 2, x, delta=0.01)
+            self.assertAlmostEqual(bottom - float(svg_attr(circle, "cy")), z, delta=0.01)
+            self.assertAlmostEqual(float(svg_attr(circle, "r")) * 2, diameter, delta=0.01)
+        for name in STATIONS:  # The drawing agrees with the holes cut in the model.
+            x, z = p.station_center(name)
+            self.assertEqual(holes[f"{name} adjuster"][:2], (x, z))
+        figures = [e.text for e in svg.iter(f"{ns}text")]
+        for value in ("3/4", "2-1/4", "+5-3/4", "-5-3/4", "11", "left bracket holes", "right bracket holes"):
+            self.assertIn(value, figures)
+
+    def test_inch_figures_are_dashed_fractions(self):
+        self.assertEqual(inch_figure(47.625), "1-7/8")
+        self.assertEqual(inch_figure(-12.7, signed=True), "-1/2")
+        self.assertEqual(inch_figure(12.7, signed=True), "+1/2")
+        self.assertEqual(inch_figure(0.0, signed=True), "0")
+        self.assertEqual(inch_figure(7.0 * INCH), "7")
 
     def test_mirror_plate_drawing_is_full_scale_and_places_the_adjusters(self):
         p = self.p
@@ -255,7 +304,12 @@ class MirrorCellTests(unittest.TestCase):
             self.assertAlmostEqual(cy - float(svg_attr(circle, "cy")), z - p.mirror_center_z, delta=0.01)
             self.assertAlmostEqual(float(svg_attr(circle, "r")) * 2, p.bushing_bore, delta=0.01)
         figures = [e.text for e in svg.iter(f"{ns}text")]
-        for value in ("120.65", "103.188 aperture radius", "139.7 to corner", "120.984 to trimmed edge"):
+        for value in (
+            "4-3/4",
+            "4-1/16 aperture radius",
+            "5-1/2 to corner",
+            "4-49/64≈ (4.7631) to trimmed edge",
+        ):
             self.assertIn(value, figures)
 
     def test_inter_plate_gap_is_half_an_inch(self):
@@ -482,6 +536,74 @@ class MirrorCellTests(unittest.TestCase):
                 )
                 self.assertLess(intersect(probe, stationary).volume, TOLERANCE)
 
+    def test_three_retainers_sit_at_the_vertices_without_an_adjuster(self):
+        p = self.p
+        self.assertEqual(len(p.retainer_angles), 3)
+        stations = sorted(STATIONS.values())
+        for angle in p.retainer_angles:
+            # 60° from the nearest adjuster axis, so clear of the bushings and their flanges.
+            self.assertGreater(min(abs((angle - s + 180) % 360 - 180) for s in stations), 59.0)
+        for i in range(3):
+            tab, felt = self.parts[f"Retainer {i + 1}"], self.parts[f"Retainer felt {i + 1}"]
+            for bushing in ("top", "left", "right"):
+                self.assertLess(intersect(tab, self.parts[f"Bushing {bushing}"]).volume, TOLERANCE)
+            # The felt stands on the plate's front face, the tab on the felt, both toward -y.
+            self.assertAlmostEqual(felt.bounding_box().max.Y, p.mirror_plate_front_y, delta=TOLERANCE)
+            self.assertAlmostEqual(tab.bounding_box().max.Y, felt.bounding_box().min.Y, delta=TOLERANCE)
+
+    def test_retainers_overhang_the_glass_without_touching_it(self):
+        p = self.p
+        glass = self.parts["Mirror"]
+        self.assertGreater(p.retainer_glass_gap, 0.5)  # Standoff of the felt from the glass edge: the recess.
+        tab = build_retainer(p)
+        self.assertAlmostEqual(
+            min(hypot(v.X, v.Y) for v in tab.vertices() if abs(v.Z) < 1e-6),
+            p.retainer_inner_radius,
+            delta=0.01,
+        )
+        self.assertAlmostEqual(
+            p.mirror_diameter / 2 - p.retainer_inner_radius, p.retainer_overhang, delta=TOLERANCE
+        )
+        # Even with the glass shoved fully to the far side of its radial gap, the tab still covers its edge.
+        self.assertGreater(p.retainer_overhang, p.rtv_gap)
+        for i in range(3):
+            for name in (f"Retainer {i + 1}", f"Retainer felt {i + 1}"):
+                self.assertLess(intersect(self.parts[name], glass).volume, TOLERANCE)
+                gap = self.parts[name].bounding_box().max.Y - glass.bounding_box().min.Y
+                self.assertLess(gap, 0.0)  # Bears no closer than the recess.
+
+    def test_retainers_stay_on_the_plate_and_screws_stay_inside_the_wood(self):
+        p = self.p
+        plate = self.parts["Mirror plate"]
+        outline = plate.bounding_box()
+        for i in range(3):
+            tab = self.parts[f"Retainer {i + 1}"]
+            # The tab's outer edge stays inside the hexagon flats (here the trimmed lower edge, at the apothem).
+            self.assertLess(p.retainer_outer_radius, p.apothem - 2.0)
+            self.assertLess(tab.bounding_box().max.Z, outline.max.Z)
+            self.assertGreater(tab.bounding_box().min.Z, outline.min.Z)
+            for j in (1, 2):
+                screw = self.parts[f"Retainer screw {i + 1}.{j}"]
+                self.assertLess(screw.bounding_box().max.Y, p.mirror_plate_rear_y - 5.0)  # No breakthrough.
+                self.assertLess(intersect(screw, self.parts["Mirror"]).volume, TOLERANCE)
+
+    def test_retainer_screw_heads_seat_on_the_tab_faces(self):
+        for i in range(3):
+            tab = self.parts[f"Retainer {i + 1}"].bounding_box()
+            for j in (1, 2):
+                screw = self.parts[f"Retainer screw {i + 1}.{j}"].bounding_box()
+                # The head's top is MCMASTER_91555A101_HEAD_HEIGHT ahead of the seat on the tab's front face.
+                self.assertAlmostEqual(screw.min.Y, tab.min.Y - MCMASTER_91555A101_HEAD_HEIGHT, delta=0.01)
+
+    def test_retainer_screws_lie_in_the_ring_between_the_aperture_and_the_flats(self):
+        p = self.p
+        for angle in p.retainer_angles:
+            for x, z in p.retainer_screw_points(angle):
+                radius = hypot(x, z)
+                self.assertAlmostEqual(radius, p.retainer_screw_radius, delta=TOLERANCE)
+                self.assertGreater(radius - p.aperture_diameter / 2, 6.0)
+                self.assertLess(radius, p.apothem - 6.0)
+
     @slow
     def test_no_assembly_parts_interfere(self):
         # Purchased hardware is trusted to fit together from its catalog match (the vendor models are not
@@ -499,6 +621,7 @@ class MirrorCellTests(unittest.TestCase):
             "Spherical washer",
             "Spring seat washer",
             "Quick-release screw",
+            "Retainer screw",
         )
 
         def is_hardware(part):

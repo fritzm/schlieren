@@ -138,6 +138,13 @@ MCMASTER_98164A527_LENGTH = 1.375 * INCH
 MCMASTER_98164A527_HEAD_HEIGHT = 4.216
 MCMASTER_98164A527_HEAD_DIAMETER = 13.87
 MCMASTER_98164A527_HEAD_BASE_Z = 17.463
+# McMaster 91555A101 model (#6 × 1/2 in pan-head wood screw, "simplified" STEP: the dropdown offers no "no
+# threads" variant): axis +X through the origin, head at -X with its top at x=-8.385 mm and its seat at
+# x=-6.302 mm (2.083 mm, 0.082 in), pointed tip at x=6.35 mm.
+MCMASTER_91555A101_LENGTH = 0.5 * INCH  # Nominal: under the head.
+MCMASTER_91555A101_HEAD_HEIGHT = 0.082 * INCH
+MCMASTER_91555A101_HEAD_DIAMETER = 0.27 * INCH
+MCMASTER_91555A101_SEAT_X = -6.302
 # McMaster 90099A030 model: axis +Y through the origin, y=-5.556 mm at the seating face, nylon insert at +Y.
 MCMASTER_90099A030_HEIGHT = 7 / 16 * INCH
 # McMaster 96659A134 model: axis +Z through the origin, centered on its 1.664 mm thickness.
@@ -635,6 +642,16 @@ def mcmaster_98164a527() -> Compound:
     The head's bearing face is at z=0, with the head toward +Z and the shank toward -Z.
     """
     return _moved("McMaster-98164A527.step", Pos(0, 0, -MCMASTER_98164A527_HEAD_BASE_Z))
+
+
+@cache
+def mcmaster_91555a101() -> Compound:
+    """McMaster 91555A101 #6 × 1/2 in black-oxide pan-head wood screw (simplified model); axis +Z through
+    the origin.
+
+    The head's seat is at z=0, with the head toward +Z and the shank and tip toward -Z.
+    """
+    return _moved("McMaster-91555A101.step", Pos(0, 0, MCMASTER_91555A101_SEAT_X) * Rot(Y=90))
 
 
 @cache

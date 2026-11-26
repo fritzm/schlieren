@@ -14,12 +14,14 @@ the unthreaded variants). Each bracket is flush with a side edge of the plates a
 screws, heads on the bracket, with a washer and locknut behind the plywood; the plywood holes match the Ø8.33
 mm bracket holes. The mirror is an envelope: Ø203 mm, f=1600 mm, edge thickness assumed 18 mm, its back flush
 with the plate's rear face. The springs are plain helices, an illustration with an approximate turn count, and
-the seat washers are catalog envelopes. The CAMVATE sliding plate under the base is a rough model: its
+the seat washers are catalog envelopes. The three front safety retainers (provisional) are flat kidney-bean
+PLA tabs, felt-backed and wood-screwed to the mirror plate's front face at the three vertices without an
+adjuster, overhanging the glass; the screws are envelopes. The CAMVATE sliding plate under the base is a rough model: its
 dovetail section from caliper measurements, its length, thickness, through slot, and rear V-notch from the
 seller's dimensioned image. Its screw hardware is removed in this application. Its four M4 screws are
 envelopes (catalog head and shank sizes) in countersunk base holes and tapped plate holes drawn at the nominal
-thread. Not drawn: the plate's pads, the RTV pad phasing (arbitrary: 0°, 60°, ...), the safety retainers and
-transport sandwich (not yet designed), and the 1/8 in alignment guide holes (drilled out by the final
+thread. Not drawn: the plate's pads, the RTV pad phasing (arbitrary: 0°, 60°, ...), the transport sandwich (not yet
+designed), and the 1/8 in alignment guide holes (drilled out by the final
 5/16 in hole).
 
 Coordinates: origin at the middle of the base's front edge, on its top surface. +x is right looking along +y,
@@ -55,6 +57,7 @@ from schlieren.cad import (
     box_between,
     centered_box,
     centered_cylinder,
+    fused,
     intersect,
     labeled,
     leaves,
@@ -67,11 +70,13 @@ from schlieren.palette import (
     BLACK_OXIDE,
     BRACKET_ALUMINUM,
     BUSHING_BRASS,
+    FELT,
     HARDWARE_GRAY,
     KNOB_SILVER,
     MIRROR_GLASS,
     NYLON,
     PLYWOOD,
+    PRINTED_BLACK_PLA,
     QR_PLATE_DARK,
     RTV,
     STAINLESS,
@@ -92,6 +97,7 @@ from schlieren.vendor_cad import (
     MCMASTER_8681N11_WIDTH,
     MCMASTER_91131A028_FEMALE_DIAMETER,
     MCMASTER_91131A028_HEIGHT,
+    MCMASTER_91555A101_LENGTH,
     MCMASTER_96659A134_THICKNESS,
     kozak_kb250_80,
     kozak_tb250_80_625,
@@ -99,6 +105,7 @@ from schlieren.vendor_cad import (
     mcmaster_8681n11,
     mcmaster_90099a030,
     mcmaster_91131a028,
+    mcmaster_91555a101,
     mcmaster_96659a134,
     mcmaster_98164a527,
 )
@@ -193,6 +200,23 @@ class MirrorCellParameters:
     rtv_pad_count: int = 6
     rtv_pad_length: float = 18.0  # Circumferential.
     rtv_pad_depth: float = 7.0  # Axial.
+
+    # Front safety retainers (provisional): a kidney-bean tab, an annular sector about the mirror axis with
+    # round ends, standing on adhesive felt on the plate's front face and overhanging the glass by a fixed
+    # amount. Placed at the vertices without an adjuster; the felt keeps the tab off the plywood's
+    # irregularities and over the glass leaves the glass recess as the standoff. Two #6 wood screws per tab,
+    # at the screw radius, either side of its center line.
+    retainer_angles: tuple[float, ...] = (30.0, 150.0, 270.0)  # Degrees counterclockwise from +x.
+    retainer_overhang: float = 3.0  # Of the tab's inner edge past the centered glass edge, radially.
+    retainer_outer_radius: float = 118.0  # From the mirror axis; inside the 120.98 mm hexagon flat.
+    retainer_end_spacing: float = 25.0  # Between the end-circle centers, along the center line.
+    retainer_thickness: float = 2.0  # PLA.
+    retainer_felt_thickness: float = 1 / 16 * INCH  # McMaster 8334K15.
+    retainer_screw_radius: float = 111.0  # Middle of the ring between the aperture and the hexagon flats.
+    retainer_screw_spacing: float = 20.0  # Between the two screws of a tab, along the screw circle.
+    retainer_screw_diameter: float = 0.138 * INCH  # #6, drawn at the nominal thread (the pilot is 1/16 in).
+    retainer_screw_hole_depth: float = 10.0  # Pilot depth in the plate, provisional.
+    retainer_clearance_hole: float = 3.7  # Through the tab and felt: the #6 shank plus 0.2 mm.
 
     def bracket_center_x(self, side: int) -> float:
         """x of a bracket, flush with the side edge of the plates."""
@@ -293,6 +317,35 @@ class MirrorCellParameters:
         proud = self.seat_washer_thickness - self.seat_counterbore_depth
         return self.plate_gap - 2 * proud
 
+    @property
+    def retainer_inner_radius(self) -> float:
+        return self.mirror_diameter / 2 - self.retainer_overhang
+
+    @property
+    def retainer_end_radius(self) -> float:
+        """Radius of the tab's round ends: half its radial width."""
+        return (self.retainer_outer_radius - self.retainer_inner_radius) / 2
+
+    @property
+    def retainer_center_radius(self) -> float:
+        return (self.retainer_outer_radius + self.retainer_inner_radius) / 2
+
+    @property
+    def retainer_glass_gap(self) -> float:
+        """Axial gap from the felt's rear face, on the plate's front face, to the glass edge: the recess."""
+        return self.mirror_front_y - self.mirror_plate_front_y
+
+    def retainer_screw_points(self, angle: float) -> list[tuple[float, float]]:
+        """(x, z) of a retainer's two screws, relative to the mirror axis, for a tab at angle degrees."""
+        half = self.retainer_screw_spacing / 2 / self.retainer_screw_radius
+        return [
+            (
+                self.retainer_screw_radius * cos(radians(angle) + sign * half),
+                self.retainer_screw_radius * sin(radians(angle) + sign * half),
+            )
+            for sign in (-1, 1)
+        ]
+
     def station_center(self, name: str) -> tuple[float, float]:
         """(x, z) of an adjuster axis."""
         angle = radians(STATIONS[name])
@@ -320,6 +373,19 @@ class MirrorCellParameters:
             (
                 self.socket_depth < self.stationary_plate_thickness - self.seat_counterbore_depth,
                 "The washer socket must leave the stationary plate a floor",
+            ),
+            (
+                self.retainer_glass_gap > 0,
+                "The retainer felt must stand off the glass: the glass must be recessed below the plate face",
+            ),
+            (
+                self.retainer_outer_radius < self.apothem,
+                "The retainers must stay inside the hexagon flats",
+            ),
+            (
+                self.mirror_plate_thickness + self.retainer_thickness + self.retainer_felt_thickness
+                > MCMASTER_91555A101_LENGTH,
+                "The retainer screws must not break through the rear of the mirror plate",
             ),
             (
                 self.mirror_plate_thickness >= KOZAK_TB250_LENGTH,
@@ -388,6 +454,15 @@ def build_mirror_plate(p: MirrorCellParameters | None = None) -> Compound:
             p.mirror_plate_rear_y - p.seat_counterbore_depth,
             p.mirror_plate_rear_y + 1,
         )
+    for angle in p.retainer_angles:
+        for x, z in p.retainer_screw_points(angle):
+            plate -= y_cylinder(
+                p.retainer_screw_diameter,
+                x,
+                z + cz,
+                p.mirror_plate_front_y - CUT_OVERRUN,
+                p.mirror_plate_front_y + p.retainer_screw_hole_depth,
+            )
     return plate
 
 
@@ -531,6 +606,57 @@ def build_rtv_pad(p: MirrorCellParameters, index: int) -> Compound:
     return Pos(0, mirror_mid, p.mirror_center_z) * Rot(X=90) * (annulus & reach)
 
 
+def _retainer_outline(p: MirrorCellParameters, height: float, z0: float) -> Compound:
+    """The kidney-bean outline, centered on +x about the mirror axis, from z0 up by height, in the frame in
+    which the retainer is placed (+z toward the front of the cell, local x, y = cell x, z)."""
+    inner, outer = p.retainer_inner_radius, p.retainer_outer_radius
+    center, end = p.retainer_center_radius, p.retainer_end_radius
+    half = p.retainer_end_spacing / 2 / center  # Angle of the end-circle centers.
+    ring = z_cylinder(2 * outer, 0, 0, z0, z0 + height) - z_cylinder(
+        2 * inner, 0, 0, z0 - CUT_OVERRUN, z0 + height + CUT_OVERRUN
+    )
+    reach = 2 * outer
+    wedge = Polygon(
+        (0.0, 0.0),
+        (reach * cos(half), -reach * sin(half)),
+        (reach * cos(half), reach * sin(half)),
+        align=None,
+    ).face()
+    if wedge.normal_at().Z < 0:
+        wedge = -wedge
+    tab = intersect(ring, Pos(0, 0, z0) * extrude(wedge, amount=height))
+    for sign in (-1, 1):
+        tab = fused(tab, z_cylinder(2 * end, center * cos(half), sign * center * sin(half), z0, z0 + height))
+    return tab
+
+
+def _retainer_holes(
+    p: MirrorCellParameters, shape: Compound, diameter: float, z0: float, z1: float
+) -> Compound:
+    for x, z in p.retainer_screw_points(0.0):
+        shape -= z_cylinder(diameter, x, z, z0, z1)
+    return shape
+
+
+def build_retainer(p: MirrorCellParameters | None = None) -> Compound:
+    """One PLA tab, centered on +x about the mirror axis; its rear face at z=0 faces the felt, +z toward the
+    front of the cell."""
+    p = p or MirrorCellParameters()
+    tab = _retainer_outline(p, p.retainer_thickness, 0.0)
+    return _retainer_holes(
+        p, tab, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_thickness + CUT_OVERRUN
+    )
+
+
+def build_retainer_felt(p: MirrorCellParameters | None = None) -> Compound:
+    """The adhesive felt under one tab, the tab's outline: rear face at z=0 (on the plate), +z forward."""
+    p = p or MirrorCellParameters()
+    felt = _retainer_outline(p, p.retainer_felt_thickness, 0.0)
+    return _retainer_holes(
+        p, felt, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_felt_thickness + CUT_OVERRUN
+    )
+
+
 def build_spring(p: MirrorCellParameters, x: float, y0: float, z: float) -> Part:
     """A plain helix of round wire, axis +y from y0 at (x, z), as long as the spring is when installed.
 
@@ -596,6 +722,30 @@ def _bracket_fasteners(p: MirrorCellParameters, name: str, side: int) -> list[Pa
     return parts
 
 
+def _retainer_parts(p: MirrorCellParameters) -> list[Part]:
+    """The felt, tab, and two screws of each safety retainer, standing on the front face of the mirror plate.
+
+    Built in a frame with +z toward the front of the cell and local (x, y) = cell (x, z) about the mirror
+    axis, then rotated to the tab's angle and stood on the plate.
+    """
+    tab, felt, screw = build_retainer(p), build_retainer_felt(p), mcmaster_91555a101()
+    seat = p.retainer_felt_thickness + p.retainer_thickness  # Of the screw heads, above the plate face.
+    parts = []
+    for i, angle in enumerate(p.retainer_angles, 1):
+        frame = Location((0, p.mirror_plate_front_y, p.mirror_center_z)) * Rot(X=90) * Rot(Z=angle)
+        parts.append(labeled(felt, f"Retainer felt {i}", FELT, frame))
+        parts.append(
+            labeled(
+                tab, f"Retainer {i}", PRINTED_BLACK_PLA, frame * Location((0, 0, p.retainer_felt_thickness))
+            )
+        )
+        for j, (x, z) in enumerate(p.retainer_screw_points(0.0), 1):
+            parts.append(
+                labeled(screw, f"Retainer screw {i}.{j}", BLACK_OXIDE, frame * Location((x, z, seat)))
+            )
+    return parts
+
+
 def build_mirror_cell_assembly(p: MirrorCellParameters | None = None) -> Compound:
     p = p or MirrorCellParameters()
     p.validate()
@@ -615,6 +765,7 @@ def build_mirror_cell_assembly(p: MirrorCellParameters | None = None) -> Compoun
         children += _bracket_fasteners(p, name, side)
     for i in range(p.rtv_pad_count):
         children.append(labeled(build_rtv_pad(p, i), f"RTV pad {i + 1}", RTV))
+    children += _retainer_parts(p)
     qr_screw = build_qr_screw(p)
     for (station, side), (x, y) in p.qr_screw_positions().items():
         loc = Location((x, y, -p.qr_head_recess))
@@ -697,12 +848,16 @@ def adjuster_section(cell: Compound, p: MirrorCellParameters, name: str) -> Comp
 # Mass estimate. Densities in g/cm³ by label prefix (the longest matching prefix wins); every leaf of the
 # assembly must match one.
 PLYWOOD_DENSITY = 0.485  # Calibrated on the measured 318 g of the 11.5 × 7.0 × 1/2 in base plate.
+STANDARD_GRAVITY = 9.80665  # m/s², for the tip torque.
 MIRROR_MASS = 1560.0  # g, measured; the mirror's glass and its envelope's volume are not known well.
 DENSITIES = {
     "Base plate": PLYWOOD_DENSITY,
     "Stationary plate": PLYWOOD_DENSITY,
     "Mirror plate": PLYWOOD_DENSITY,
     "Quick-release plate": 2.70,  # Aluminum.
+    "Retainer felt": 0.26,  # Assumed, F1 wool felt.
+    "Retainer screw": 7.85,  # McMaster 91555A101, black-oxide steel.
+    "Retainer": 1.24,  # PLA.
     "Bracket screw": 8.00,  # McMaster 98164A527, 316 stainless.
     "Bracket washer": 7.93,  # McMaster 96659A134, 18-8 stainless.
     "Bracket": 2.70,  # McMaster 8681N11, 6061 aluminum.
@@ -724,12 +879,14 @@ MEASURED_MASSES = {"Mirror": MIRROR_MASS}  # g, by exact label.
 class MassProperties(NamedTuple):
     """Mass in g and center of mass in cell coordinates in mm, and the center's offset from the geometric
     center of the quick-release plate (in plan) in mm: lateral positive right (+x), fore/aft positive
-    forward (-y)."""
+    forward (-y). The tip torque is the weight's moment about the plate's center, in N·m: the pitch load on
+    the tripod head's leveling base, positive nose-down (the mirror side forward of the center)."""
 
     mass: float
     center: tuple[float, float, float]
     lateral_offset: float
     forward_offset: float
+    tip_torque: float
 
 
 def part_mass(part: Compound) -> float:
@@ -745,7 +902,11 @@ def part_mass(part: Compound) -> float:
 def mass_properties(cell: Compound, p: MirrorCellParameters | None = None) -> MassProperties:
     """Mass and center of mass of the whole mirror-cell assembly, from CAD volumes and handbook densities
     (plywood calibrated on a measured plate, the mirror measured), and where it sits relative to the
-    quick-release plate's center. The tripod balance depends on the plan offsets."""
+    quick-release plate's center. The tripod balance depends on the plan offsets. The weight is vertical,
+    so its moment about the plate center depends only on the fore/aft offset, not on the height of the
+    center of gravity or of the axis."""
     p = p or MirrorCellParameters()
     mass, c = mass_and_center((part, part_mass(part)) for part in leaves(cell))
-    return MassProperties(mass, (c.X, c.Y, c.Z), c.X, p.qr_plate_length / 2 - c.Y)
+    forward_offset = p.qr_plate_length / 2 - c.Y
+    tip_torque = mass / 1000 * STANDARD_GRAVITY * forward_offset / 1000
+    return MassProperties(mass, (c.X, c.Y, c.Z), c.X, forward_offset, tip_torque)

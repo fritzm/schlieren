@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="431.8mm" height="279.4mm" viewBox="0 0 431.8 279.4">
+<svg xmlns="http://www.w3.org/2000/svg" width="324.1mm" height="231.3mm" viewBox="0 0 324.1 231.3">
 <style>
 text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 .outline { fill: #f4ead6; stroke: #000; stroke-width: 0.5; }
@@ -8,91 +8,85 @@ text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 .centerline { stroke: #555; stroke-width: 0.2; stroke-dasharray: 8 1.5 1.5 1.5; }
 .hidden { fill: none; stroke: #555; stroke-width: 0.25; stroke-dasharray: 2 1.2; }
 </style>
-<rect width="431.8" height="279.4" fill="#fff"/>
-<text x="69.850" y="9.000" font-size="4.6" text-anchor="start">Mirror-cell base plate: drilling layout, seen from above</text>
-<text x="69.850" y="15.500" font-size="2.7" text-anchor="start">292.1 × 177.8 × 12.7 mm (11.5 × 7.0 × 1/2 in) Baltic birch. Four Ø4.5 mm through holes, countersunk 90° to Ø8.4 mm on this (top) face, for the M4 quick-release plate screws;</text>
-<text x="69.850" y="19.500" font-size="2.7" text-anchor="start">four Ø8.332 mm through holes for the bracket screws. Dimensions in mm: x from the plate centerline, y from the front edge.</text>
-<text x="69.850" y="24.000" font-size="2.7" text-anchor="start">Full scale when printed at 100% on 11 × 17 in: check the plate width against a rule before using the sheet as a template.</text>
-<text x="69.850" y="28.500" font-size="2.7" text-anchor="start">Transfer to the sliding plate: with the plate's camera face against the underside, spot through the Ø4.5 mm holes and tap M4 × 0.7 (3.3 mm tap drill).</text>
-<rect class="outline" x="69.85" y="38.0" width="292.100" height="177.800"/>
-<text x="359.950" y="42.700" font-size="2.7" text-anchor="end">rear edge</text>
-<text x="359.950" y="213.800" font-size="2.7" text-anchor="end">front edge</text>
-<rect class="hidden" x="191.008" y="38.000" width="49.784" height="177.800"/>
-<text x="215.900" y="50.000" font-size="2.7" text-anchor="middle">sliding plate (underside)</text>
-<rect class="hidden" x="69.850" y="114.200" width="292.100" height="12.700"/>
-<text x="215.900" y="110.200" font-size="2.7" text-anchor="middle">stationary plate</text>
-<rect class="hidden" x="69.850" y="126.900" width="33.274" height="76.200"/>
-<text x="86.487" y="198.100" font-size="2.7" text-anchor="middle">bracket</text>
-<rect class="hidden" x="328.676" y="126.900" width="33.274" height="76.200"/>
-<text x="345.313" y="198.100" font-size="2.7" text-anchor="middle">bracket</text>
-<line class="centerline" x1="215.900" y1="34.000" x2="215.900" y2="219.800"/>
-<text x="217.090" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 217.090 221.300)">0 CL</text>
-<line class="extension" x1="69.850" y1="215.800" x2="69.850" y2="219.800"/>
-<text x="71.040" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 71.040 221.300)">-146.05</text>
-<line class="extension" x1="361.950" y1="215.800" x2="361.950" y2="219.800"/>
-<text x="363.140" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 363.140 221.300)">+146.05</text>
-<line class="extension" x1="69.850" y1="215.800" x2="65.850" y2="215.800"/>
-<text x="64.350" y="216.990" font-size="3.4" text-anchor="end">0</text>
-<line class="extension" x1="69.850" y1="38.000" x2="65.850" y2="38.000"/>
-<text x="64.350" y="39.190" font-size="3.4" text-anchor="end">177.8</text>
-<line class="extension" x1="203.200" y1="168.175" x2="203.200" y2="219.800"/>
-<text x="204.390" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 204.390 221.300)">-12.7</text>
-<line class="extension" x1="203.200" y1="168.175" x2="65.850" y2="168.175"/>
-<text x="64.350" y="169.365" font-size="3.4" text-anchor="end">47.625</text>
-<line class="extension" x1="228.600" y1="168.175" x2="228.600" y2="219.800"/>
-<text x="229.790" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 229.790 221.300)">+12.7</text>
-<line class="extension" x1="228.600" y1="168.175" x2="365.950" y2="168.175"/>
-<text x="367.450" y="169.365" font-size="3.4" text-anchor="start">47.625</text>
-<line class="extension" x1="203.200" y1="85.625" x2="65.850" y2="85.625"/>
-<text x="64.350" y="86.815" font-size="3.4" text-anchor="end">130.175</text>
-<line class="extension" x1="228.600" y1="85.625" x2="365.950" y2="85.625"/>
-<text x="367.450" y="86.815" font-size="3.4" text-anchor="start">130.175</text>
-<line class="extension" x1="86.487" y1="184.050" x2="86.487" y2="219.800"/>
-<text x="87.677" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 87.677 221.300)">-129.413</text>
-<line class="extension" x1="86.487" y1="145.950" x2="65.850" y2="145.950"/>
-<text x="64.350" y="147.140" font-size="3.4" text-anchor="end">69.85</text>
-<line class="extension" x1="86.487" y1="184.050" x2="65.850" y2="184.050"/>
-<text x="64.350" y="185.240" font-size="3.4" text-anchor="end">31.75</text>
-<line class="extension" x1="345.313" y1="184.050" x2="345.313" y2="219.800"/>
-<text x="346.503" y="221.300" font-size="3.4" text-anchor="end" transform="rotate(-90 346.503 221.300)">+129.413</text>
-<line class="extension" x1="345.313" y1="145.950" x2="365.950" y2="145.950"/>
-<text x="367.450" y="147.140" font-size="3.4" text-anchor="start">69.85</text>
-<line class="extension" x1="345.313" y1="184.050" x2="365.950" y2="184.050"/>
-<text x="367.450" y="185.240" font-size="3.4" text-anchor="start">31.75</text>
-<circle class="hidden" cx="203.200" cy="168.175" r="4.200"/>
-<circle class="hole" data-hole="QR front left" cx="203.200" cy="168.175" r="2.250"/>
-<line class="mark" x1="198.200" y1="168.175" x2="208.200" y2="168.175"/>
-<line class="mark" x1="203.200" y1="163.175" x2="203.200" y2="173.175"/>
-<text x="203.200" y="176.375" font-size="2.7" text-anchor="middle">QR front left</text>
-<circle class="hidden" cx="228.600" cy="168.175" r="4.200"/>
-<circle class="hole" data-hole="QR front right" cx="228.600" cy="168.175" r="2.250"/>
-<line class="mark" x1="223.600" y1="168.175" x2="233.600" y2="168.175"/>
-<line class="mark" x1="228.600" y1="163.175" x2="228.600" y2="173.175"/>
-<text x="228.600" y="176.375" font-size="2.7" text-anchor="middle">QR front right</text>
-<circle class="hidden" cx="203.200" cy="85.625" r="4.200"/>
-<circle class="hole" data-hole="QR rear left" cx="203.200" cy="85.625" r="2.250"/>
-<line class="mark" x1="198.200" y1="85.625" x2="208.200" y2="85.625"/>
-<line class="mark" x1="203.200" y1="80.625" x2="203.200" y2="90.625"/>
-<text x="203.200" y="93.825" font-size="2.7" text-anchor="middle">QR rear left</text>
-<circle class="hidden" cx="228.600" cy="85.625" r="4.200"/>
-<circle class="hole" data-hole="QR rear right" cx="228.600" cy="85.625" r="2.250"/>
-<line class="mark" x1="223.600" y1="85.625" x2="233.600" y2="85.625"/>
-<line class="mark" x1="228.600" y1="80.625" x2="228.600" y2="90.625"/>
-<text x="228.600" y="93.825" font-size="2.7" text-anchor="middle">QR rear right</text>
-<circle class="hole" data-hole="bracket left 1" cx="86.487" cy="145.950" r="4.166"/>
-<line class="mark" x1="81.487" y1="145.950" x2="91.487" y2="145.950"/>
-<line class="mark" x1="86.487" y1="140.950" x2="86.487" y2="150.950"/>
-<text x="86.487" y="154.150" font-size="2.7" text-anchor="middle">bracket left 1</text>
-<circle class="hole" data-hole="bracket left 2" cx="86.487" cy="184.050" r="4.166"/>
-<line class="mark" x1="81.487" y1="184.050" x2="91.487" y2="184.050"/>
-<line class="mark" x1="86.487" y1="179.050" x2="86.487" y2="189.050"/>
-<text x="86.487" y="192.250" font-size="2.7" text-anchor="middle">bracket left 2</text>
-<circle class="hole" data-hole="bracket right 1" cx="345.313" cy="145.950" r="4.166"/>
-<line class="mark" x1="340.313" y1="145.950" x2="350.313" y2="145.950"/>
-<line class="mark" x1="345.313" y1="140.950" x2="345.313" y2="150.950"/>
-<text x="345.313" y="154.150" font-size="2.7" text-anchor="middle">bracket right 1</text>
-<circle class="hole" data-hole="bracket right 2" cx="345.313" cy="184.050" r="4.166"/>
-<line class="mark" x1="340.313" y1="184.050" x2="350.313" y2="184.050"/>
-<line class="mark" x1="345.313" y1="179.050" x2="345.313" y2="189.050"/>
-<text x="345.313" y="192.250" font-size="2.7" text-anchor="middle">bracket right 2</text>
+<rect width="324.1" height="231.3" fill="#fff"/>
+<rect class="outline" x="16.0" y="8.0" width="292.100" height="177.800"/>
+<text x="306.100" y="12.700" font-size="2.7" text-anchor="end">rear edge</text>
+<text x="306.100" y="183.800" font-size="2.7" text-anchor="end">front edge</text>
+<rect class="hidden" x="137.158" y="8.000" width="49.784" height="177.800"/>
+<text x="162.050" y="20.000" font-size="2.7" text-anchor="middle">QR plate (underside)</text>
+<rect class="hidden" x="16.000" y="84.200" width="292.100" height="12.700"/>
+<text x="162.050" y="91.450" font-size="2.7" text-anchor="middle">stationary plate</text>
+<rect class="hidden" x="16.000" y="96.900" width="33.274" height="76.200"/>
+<text x="32.637" y="168.100" font-size="2.7" text-anchor="middle">bracket</text>
+<rect class="hidden" x="274.826" y="96.900" width="33.274" height="76.200"/>
+<text x="291.463" y="168.100" font-size="2.7" text-anchor="middle">bracket</text>
+<line class="centerline" x1="162.050" y1="4.000" x2="162.050" y2="189.800"/>
+<text x="163.240" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 163.240 191.300)">0 CL</text>
+<line class="extension" x1="16.000" y1="185.800" x2="16.000" y2="189.800"/>
+<text x="17.190" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 17.190 191.300)">-5-3/4</text>
+<line class="extension" x1="308.100" y1="185.800" x2="308.100" y2="189.800"/>
+<text x="309.290" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 309.290 191.300)">+5-3/4</text>
+<line class="extension" x1="16.000" y1="185.800" x2="12.000" y2="185.800"/>
+<text x="10.500" y="186.990" font-size="3.4" text-anchor="end">0</text>
+<line class="extension" x1="16.000" y1="8.000" x2="12.000" y2="8.000"/>
+<text x="10.500" y="9.190" font-size="3.4" text-anchor="end">7</text>
+<line class="extension" x1="149.350" y1="138.175" x2="149.350" y2="189.800"/>
+<text x="150.540" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 150.540 191.300)">-1/2</text>
+<line class="extension" x1="149.350" y1="138.175" x2="12.000" y2="138.175"/>
+<text x="10.500" y="139.365" font-size="3.4" text-anchor="end">1-7/8</text>
+<line class="extension" x1="174.750" y1="138.175" x2="174.750" y2="189.800"/>
+<text x="175.940" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 175.940 191.300)">+1/2</text>
+<line class="extension" x1="174.750" y1="138.175" x2="312.100" y2="138.175"/>
+<text x="313.600" y="139.365" font-size="3.4" text-anchor="start">1-7/8</text>
+<line class="extension" x1="149.350" y1="55.625" x2="12.000" y2="55.625"/>
+<text x="10.500" y="56.815" font-size="3.4" text-anchor="end">5-1/8</text>
+<line class="extension" x1="174.750" y1="55.625" x2="312.100" y2="55.625"/>
+<text x="313.600" y="56.815" font-size="3.4" text-anchor="start">5-1/8</text>
+<line class="extension" x1="32.637" y1="154.050" x2="32.637" y2="189.800"/>
+<text x="33.827" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 33.827 191.300)">-5-3/32≈ (5.0950)</text>
+<line class="extension" x1="32.637" y1="115.950" x2="12.000" y2="115.950"/>
+<text x="10.500" y="117.140" font-size="3.4" text-anchor="end">2-3/4</text>
+<line class="extension" x1="32.637" y1="154.050" x2="12.000" y2="154.050"/>
+<text x="10.500" y="155.240" font-size="3.4" text-anchor="end">1-1/4</text>
+<line class="extension" x1="291.463" y1="154.050" x2="291.463" y2="189.800"/>
+<text x="292.653" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 292.653 191.300)">+5-3/32≈ (5.0950)</text>
+<line class="extension" x1="291.463" y1="115.950" x2="312.100" y2="115.950"/>
+<text x="313.600" y="117.140" font-size="3.4" text-anchor="start">2-3/4</text>
+<line class="extension" x1="291.463" y1="154.050" x2="312.100" y2="154.050"/>
+<text x="313.600" y="155.240" font-size="3.4" text-anchor="start">1-1/4</text>
+<circle class="hidden" cx="149.350" cy="138.175" r="4.200"/>
+<circle class="hole" data-hole="QR front left" cx="149.350" cy="138.175" r="2.250"/>
+<line class="mark" x1="144.350" y1="138.175" x2="154.350" y2="138.175"/>
+<line class="mark" x1="149.350" y1="133.175" x2="149.350" y2="143.175"/>
+<circle class="hidden" cx="174.750" cy="138.175" r="4.200"/>
+<circle class="hole" data-hole="QR front right" cx="174.750" cy="138.175" r="2.250"/>
+<line class="mark" x1="169.750" y1="138.175" x2="179.750" y2="138.175"/>
+<line class="mark" x1="174.750" y1="133.175" x2="174.750" y2="143.175"/>
+<circle class="hidden" cx="149.350" cy="55.625" r="4.200"/>
+<circle class="hole" data-hole="QR rear left" cx="149.350" cy="55.625" r="2.250"/>
+<line class="mark" x1="144.350" y1="55.625" x2="154.350" y2="55.625"/>
+<line class="mark" x1="149.350" y1="50.625" x2="149.350" y2="60.625"/>
+<circle class="hidden" cx="174.750" cy="55.625" r="4.200"/>
+<circle class="hole" data-hole="QR rear right" cx="174.750" cy="55.625" r="2.250"/>
+<line class="mark" x1="169.750" y1="55.625" x2="179.750" y2="55.625"/>
+<line class="mark" x1="174.750" y1="50.625" x2="174.750" y2="60.625"/>
+<circle class="hole" data-hole="bracket left 1" cx="32.637" cy="115.950" r="4.166"/>
+<line class="mark" x1="27.637" y1="115.950" x2="37.637" y2="115.950"/>
+<line class="mark" x1="32.637" y1="110.950" x2="32.637" y2="120.950"/>
+<circle class="hole" data-hole="bracket left 2" cx="32.637" cy="154.050" r="4.166"/>
+<line class="mark" x1="27.637" y1="154.050" x2="37.637" y2="154.050"/>
+<line class="mark" x1="32.637" y1="149.050" x2="32.637" y2="159.050"/>
+<circle class="hole" data-hole="bracket right 1" cx="291.463" cy="115.950" r="4.166"/>
+<line class="mark" x1="286.463" y1="115.950" x2="296.463" y2="115.950"/>
+<line class="mark" x1="291.463" y1="110.950" x2="291.463" y2="120.950"/>
+<circle class="hole" data-hole="bracket right 2" cx="291.463" cy="154.050" r="4.166"/>
+<line class="mark" x1="286.463" y1="154.050" x2="296.463" y2="154.050"/>
+<line class="mark" x1="291.463" y1="149.050" x2="291.463" y2="159.050"/>
+<text x="162.050" y="116.175" font-size="2.7" text-anchor="middle">QR plate holes</text>
+<text x="162.050" y="121.675" font-size="2.7" text-anchor="middle">4 × Ø4.5 mm thru</text>
+<text x="162.050" y="127.175" font-size="2.7" text-anchor="middle">90° csk Ø8.4 mm</text>
+<text x="32.637" y="125.229" font-size="2.7" text-anchor="middle">left bracket holes</text>
+<text x="32.637" y="130.729" font-size="2.7" text-anchor="middle">2 × 21/64 in thru</text>
+<text x="291.463" y="125.229" font-size="2.7" text-anchor="middle">right bracket holes</text>
+<text x="291.463" y="130.729" font-size="2.7" text-anchor="middle">2 × 21/64 in thru</text>
 </svg>

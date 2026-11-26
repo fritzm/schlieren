@@ -25,7 +25,8 @@ FIGURES := $(addprefix $(FIG)/,\
   rail-shoe.png cassette.png cutoff.png camera-support.png slit-stage.png baffle.png field-lens.png \
   frame.png frame-pivot-plate.svg \
   light-source.png light-source-section.png light-source-holes.svg led-drill-fixture.png \
-  mirror-cell.png mirror-cell-below.png mirror-cell-adjuster.png mirror-cell-base-plate.svg \
+  mirror-cell.png mirror-cell-adjuster.png mirror-cell-base-plate.svg mirror-cell-mirror-plate.svg \
+  mirror-cell-stationary-plate.svg \
   condenser-unfolded.svg)
 
 DOC := exports/docs/schlieren-design.md
@@ -100,7 +101,8 @@ $(FIG)/led-drill-fixture.png: $(CLI)/led_drill_fixture.py $(PARTS)/led_drill_fix
 $(FIG)/mirror-cell.png: $(CLI)/mirror_cell.py $(PARTS)/mirror_cell.py $(PARTS)/mirror_cell_drawing.py \
     $(PARTS)/frame_drawing.py $(PARTS)/frame.py $(PARTS)/rail.py $(CORE)
 	uv run mirror-cell --figure --drawing
-$(foreach f,mirror-cell-below.png mirror-cell-adjuster.png mirror-cell-base-plate.svg mirror-cell-mirror-plate.svg,\
+$(foreach f,mirror-cell-adjuster.png mirror-cell-base-plate.svg mirror-cell-mirror-plate.svg \
+    mirror-cell-stationary-plate.svg,\
     $(eval $(call extra,$(FIG)/$(f),$(FIG)/mirror-cell.png)))
 
 # --- design document -------------------------------------------------------------------------------------

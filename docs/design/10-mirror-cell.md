@@ -2,104 +2,75 @@
 
 The mirror cell is fabricated from Baltic-birch plywood panels, and uses a three-point fine-adjustment
 architecture with compression springs and spherical washer interfaces. It attaches to a camera tripod with a
-quick-release bracket.  The model is `src/schlieren/parts/mirror_cell.py`.
+photographic quick-release fixture. The model is `src/schlieren/parts/mirror_cell.py`.
 
 <p align="center">
   <img src="figures/mirror-cell.png" width="500" style="max-width: 90%"
        alt="Mirror cell seen from the front: the base plate, the stationary plate, the mirror plate
-       with its 203 mm mirror and three adjuster tips, and the two angle brackets with their screws">
+       with its 203 mm mirror, three adjuster tips and three safety retainers, and the two angle brackets
+       with their screws">
   <br>
-  <em>Fig. 15. Mirror cell from the mirror side: base plate, stationary plate, mirror plate with
-    mirror, and angle brackets</em>
+  <em>Fig. 15. Mirror cell</em>
 </p>
 
-### 10.1 Plates and basic architecture
+The mirror cell is constructed from three plywood plates:
 
-The mirror cell is constructed from three Baltic-birch plywood plates:
-
-- base plate: 11.5 in wide × 7.0 in front-to-back × 1/2 in;
-- stationary plate: 11.5 in wide × 11.0 in high × 1/2 in;
+- base plate: 11-1/2 in wide × 7 in front-to-back × 1/2 in;
+- stationary plate: 11-1/2 in wide × 11 in high × 1/2 in;
 - mirror plate: 3/4 in cut to the truncated-hex geometry below.
 
-The base plate provides structural support and the tripod interface, and is joined to the stationary plate by
-angle brackets. The stationary plate carries three fine-adjustment stations which couple it to the mirror
-plate. The 3/4 in mirror plate carries the mirror and moves relative to the stationary plate.
+The base plate (horizontal) provides structural support for the stationary plate (vertical), and mounting for
+the tripod interface.  The stationary plate is joined to the base plate by angle brackets and carries three
+fine-adjustment stations which further couple it to the mirror plate. The mirror plate carries the mirror and
+moves (tip/tilt) relative to the stationary plate.
 
-The front face of the 1/2 in stationary plate is 3.5 in aft of the front edge of the 7.0 in-deep base plate,
-leaving 3.0 in of base behind the plate. Two McMaster 8681N11 angle brackets face forward, on the mirror side
-of the stationary plate; their forward footprint is 3.0 in, leaving approximately 0.5 in of base margin at the
-front edge.
+### 10.1 Base plate
+
+The front face of the stationary plate is positioned vertically 3-1/2 in aft of the front edge of the 7 in
+deep base plate, leaving 3 in of base to the rear beyond its 1/2 in thickness. Two aluminum angle brackets
+join the two plates, facing forward on the mirror side. Each bracket is flush with the side edges of the
+plates. The forward footprint of the brackets is 3 in, leaving approximately 1/2 in of base margin at the
+front edge of the base.  The brackets attach to both plates with Ø5/16 in hardware through Ø21/64 in clearance
+holes.
+
+The mirror cell mounts on the tripod through a CAMVATE Manfrotto-type quick-release assembly with sliding
+plate (Amazon B0B2WBC921) on a Sunwayfoto LB-68R leveling base, whose top mounting stud is Ø3/8 in-16. The
+receiver stays on the LB-68R and the sliding plate stays attached to the underside of the mirror-cell base.
+
+The sliding plate is 7 in long, mounted flush with the front and rear edges of the 7 in-deep base.  The
+plate is attached by four countersunk M4 flat-head screws, through Ø4.5 mm clearance holes in the plywood into
+drilled and tapped holes on the plate (Ø3.3 mm tap hole).
+
+The screws are in a two-front / two-rear rectangular pattern. Each screw center is 1-7/8 in in from its
+nearest longitudinal plate end, and the two screws at each longitudinal station are ±1/2 in from the plate
+centerline.  These locations lie in solid aluminum, clear of the sliding/clamping bearing surfaces and the
+central camera-screw slot.
+
+Hardware:
+
+- 2 × McMaster 8681N11 3 in-long aluminum angle brackets (3 in legs, 1/4 in thick, Ø8.33 mm holes)
+- 8 × McMaster 98164A527, 5/16 in-18 × 1-3/8 in 316 stainless button-head hex-drive screws
+- 8 × McMaster 90099A030 5/16 in-18 18-8 stainless heavy-profile nylon-insert locknuts
+- 8 × McMaster 96659A134 5/16 in stainless washers
+- 4 × McMaster 92125A196 M4 × 0.7 × 18 mm 90° flat-head hex-drive screws, 18-8 stainless
 
 <p align="center">
   <img src="figures/mirror-cell-base-plate.svg" width="640" style="max-width: 95%"
        alt="Drilling layout of the mirror-cell base plate seen from above: four countersunk quick-release
-       screw holes and four bracket-screw holes, dimensioned in x from the plate centerline and in y from the
-       front edge, with the front edge at the bottom">
+       screw holes and four bracket-screw holes, dimensioned in fractional inches in x from the plate
+       centerline and in y from the front edge, with the front edge at the bottom">
   <br>
   <em>Fig. 18. Drilling layout of the base plate, seen from above, in cell coordinates (front edge at the
     bottom)</em>
 </p>
 
-The mirror-plate is a truncated hexagonal ring, 11.000 in / 279.4 mm vertex-to-vertex, oriented with one
-vertex upward:
-
-<p align="center">
-  <img src="figures/mirror-cell-mirror-plate.svg" width="480" style="max-width: 90%"
-       alt="Layout of the mirror plate seen from the front: the truncated hexagon with one vertex up, the
-       8-1/8 in aperture, and six corner diagonals from the mirror center with radial dimensions to the
-       adjuster bores, aperture, corner and trimmed edge">
-  <br>
-  <em>Fig. 16. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals
-    (mm)</em>
-</p>
-
-- the corresponding normal flat radius / apothem is 4.7631 in / 120.98 mm;
-- three alternating vertices lie on the three 120° adjuster axes, with the top vertex occupied by one adjuster
-  axis and the two lower-side occupied vertices by the other two;
-- the three adjuster-hole centers lie on a 4.750 in / 120.65 mm radius from the mirror center;
-- the mirror aperture is 8-1/8 in / 206.38 mm diameter, providing approximately 1/16 in radial clearance
-  around the nominal 203 mm mirror;
-- clip the unused bottom hex vertex with a horizontal chord whose midpoint is 4.7631 in / 120.98 mm below the
-  mirror center, matching the hexagon's apothem, removing approximately 0.7369 in / 18.72 mm of the lower
-  vertex and producing a lower edge approximately 2.553 in / 64.8 mm long;
-- the resulting trimmed mirror-plate height is approximately 10.263 in / 260.7 mm from the truncated lower
-  edge to the top vertex.
-
-The nominal clearance from the bottom trimmed edge of the mirror plate to the top surface of the base plate is
-3/8 in / 9.53 mm. This places the mirror center approximately 5.138 in / 130.51 mm above the base top. The top
-mirror-plate vertex then lies approximately 10.638 in / 270.21 mm above the base top, leaving approximately
-0.362 in / 9.2 mm of stationary-plate height above it within the 11.0 in-high stationary plate.
-
-This truncated-hex geometry preserves the same approximately 0.701 in / 17.8 mm radial plywood width between
-the 8-1/8 in mirror aperture and the truncated bottom edge as exists between the aperture and each hexagon
-flat. It therefore improves base clearance without introducing a uniquely narrow section.
-
-Fig. 16 lays the plate out at full scale, seen from the front, in the order it is marked out: the mirror
-center; the six diagonals from the center through the hexagon corners, three of which carry the adjusters;
-the aperture radius along a diagonal; the adjuster centers at the adjuster radius along their diagonals; and
-the trimmed lower edge, marked at the apothem along the bottom diagonal and square to it. Every dimension is
-radial from the center; the trimmed edge is 64.835 mm long. The drawing is generated from the model at full
-scale. The dashed Ø15.875 mm circles around the bores are the spring-seat counterbores in the rear face.
-
-
-Using measured masses of 1.56 kg for the approximately 18 mm-thick mirror, 840 g for the assembled stationary
-and mirror plates and adjuster hardware, 318 g for the 11.5 × 7.0 × 1/2 in base plate, and 79 g each for the
-two aluminum brackets, the estimated completed mirror-cell fore/aft center of gravity is approximately 3.0 in
-aft of the front edge of the base. A working uncertainty of approximately ±0.2 in is conservative. This places
-the expected center of gravity approximately 0.5 in forward of the stationary plate.
-
-
-
-
 ### 10.2 Adjuster stations
 
-There are three equivalent adjuster stations.  The adjusters are Kozak parts:
-
-- TS250-80-2500 1/4 in-80 adjuster
-- TB250-80-625 bushing
-- KB250-80 adjustment knob
-
-Use one adjuster, one bushing, and one knob at each of the three stations.
+There are three equivalent adjuster stations.  Each consists of an adjustment knob on an 80 TPI fine
+adjustment screw through a clearance hole on the stationary plate into a threaded brass bushing on the mirror
+plate.  Each carries a concentric compression spring bearing between two seat washers between the plates.  On
+the rear of the stationary plate, the adjustment knob shoulders bear against the outer surfaces of spherical
+washer pairs set in shallow counterbores.
 
 <p align="center">
   <img src="figures/mirror-cell-adjuster.png" width="500" style="max-width: 90%"
@@ -110,220 +81,170 @@ Use one adjuster, one bushing, and one knob at each of the three stations.
     washers, bushing, and adjuster screw</em>
 </p>
 
-Each adjuster station includes a concentric compression spring.
+Each of the bushings is bonded directly into the mirror plate, with the bushing's narrow flange on the
+outboard face of the mirror plate so spring/adjuster load tends to seat the flange.  The bushings are bonded
+into their mirror plate bores with epoxy (WEST SYSTEM G/flex 650) along their full barrel length.
 
-The adjuster bolt passes through the spring and therefore positively retains and laterally locates it. There
-is no separate spring pocket or spring bore in the plywood.
+The spring seat washers are seated in shallow registration counterbores on the facing surfaces of the
+stationary and mirror plates, approximately flush with each plate surface.  Each is tacked in place with a
+small amount of the G/Flex epoxy.
 
-#### Adjuster-bushing mounting
+A thin film of Dynatex NLGI Grade 2 white lithium grease is used only on the mating concave/convex spherical
+bearing surfaces of each spherical washer set to reduce friction and stick-slip as the mirror plate
+tilts during fine adjustment.
 
-Each Kozak TB250-80-625 bushing is bonded directly into the 3/4 in mirror plate.
+The nominal inter-plate gap is 1/2 in at the neutral mirror position; the McMaster 2022N186 springs exert
+about 14.5 N of restoring force at each station under these conditions. This provides about a 2.5x margin over
+calculated axial force necessary to resist vertical decentering of the spherical washer halves due to
+transferred gravity load from the mirror plate.
 
-Mounting details:
+Hardware, per station:
 
-- the bushing's narrow flange is on the mirror-facing / outboard face of the mirror plate, opposite the
-  inter-plate spring space; spring/adjuster load therefore tends to seat the flange against the plywood rather
-  than pull it away;
-- drill the bushing bore 8.0 mm through the Baltic birch, preferably in a drill press with a sharp brad-point
-  bit and sacrificial backing to minimize breakout;
-- the bushing's 15.6 mm barrel (0.625 in overall including the flange) is fully contained within the 3/4 in
-  plate, its rear end 3.4 mm below the rear face, and is bonded over its full cylindrical length;
-- use WEST SYSTEM G/flex 650 epoxy for the wood-to-metal structural bond;
-- bond directly to clean, fresh Baltic-birch bore surfaces; do not CA-harden or pre-seal the bushing bore;
-- degrease and lightly abrade the outside of the bushing barrel before bonding without materially reducing its
-  diameter;
-- wet both the bore and bushing barrel with a thin continuous epoxy film, while keeping epoxy out of the
-  internal 1/4 in-80 thread;
-- seat the flange fully against the outboard face, remove squeeze-out from both faces, and cure with the
-  bushing axis held square to the plate;
-- the thin bushing flange is treated primarily as a seating/depth-stop feature; structural retention is
-  provided by the full-barrel epoxy bond and cylindrical bearing of the bushing in the plywood.
-
-This arrangement adds no hardware thickness to the inter-plate gap.
-
-### 10.3 Compression springs and seat washers
-
-Components:
-
-- McMaster 2022N186 compression springs
-- McMaster 98017A199 stainless spring-seat washers
-
-Each of the three springs is captured between two seat washers, producing:
-
-- 3 springs
-- 6 spring-seat washers
-- 6 shallow spring-seat-washer counterbores
-
-The counterbores register the washers; they are not spring pockets. Each washer is tacked into its counterbore
-with a small amount of G/Flex epoxy.
-
-The nominal wood-face-to-wood-face inter-plate gap is 0.500 in / 12.7 mm at the neutral mirror position.
-
-The spring-seat washer counterbores are:
-
-- diameter: 5/8 in (Forstner cutter);
-- nominal depth: 1/32 in / 0.03125 in / 0.794 mm;
-- use the same nominal depth for all three seats in the mirror plate and all three corresponding seats in the
-  stationary plate.
-
-The McMaster 98017A199 washers are approximately 0.028–0.036 in thick, so the 1/32 in recess places them
-approximately flush with the plywood surfaces across their thickness tolerance. With the 0.750 in-free-length
-McMaster 2022N186 springs and the 0.500 in nominal inter-plate gap, the springs operate at approximately 0.250
-in nominal compression before small washer-thickness and adjustment-position variations.
-
-### 10.4 Spherical washer interfaces
-
-Each of the three adjuster locations uses:
-
+- Kozak TS250-80-2500 1/4 in-80 adjuster
+- Kozak TB250-80-625 bushing
+- Kozak KB250-80 adjustment knob
+- McMaster 2022N186 compression spring
+- 2 × McMaster 98017A199 stainless spring-seat washers
 - McMaster 91131A028 spherical washer set
-- one shallow close-fitting plywood socket/counterbore
 
-Total:
+### 10.3 Stationary plate
 
-- 3 spherical-washer counterbores
+The stationary plate is a fairly straightforward 11 in × 11-1/2 in × 1/2 in plywood panel, with bores for the
+angle bracket hardware and mirror plate adjuster stations.
 
-These sockets participate in the mirror-cell gravity load path. The washer OD bears against the counterbore
-wall, transferring gravity load from the 3/4 in mirror plate/adjuster assembly to the 1/2 in stationary plate.
+<p align="center">
+  <img src="figures/mirror-cell-stationary-plate.svg" width="640" style="max-width: 95%"
+       alt="Drilling layout of the mirror-cell stationary plate seen from the front: three adjuster holes
+       with their counterbores and sockets, and two bracket holes at each side, dimensioned in fractional
+       inches in x from the plate centerline and in z from the bottom edge">
+  <br>
+  <em>Fig. 19. Drilling layout of the stationary plate, seen from the front (mirror side), in cell
+    coordinates</em>
+</p>
 
-Target depth:
+The bracket bores are plain through Ø21/64 in clearance holes for the Ø5/16 in bracket hardware listed above.
+The adjuster station bores have different shallow counterbores on each plate face:
 
-- approximately 1/16 in / 1.6 mm
+- Spring seat washer counterbores, inboard side: Ø5/8 in, 1/32 in depth
+- Spherical washer counterbores, outboard side: Ø1/2 in, 1/16 in depth
 
-Each socket is cut with a 1/2 in Forstner bit and lightly dressed with a file to a close free fit on the
-washer OD, not a loose retention pocket.
-
-#### Stationary-plate adjuster through-hole
-
-At each adjuster station, use a 1/8 in / 3.175 mm initial alignment guide hole through the 1/2 in stationary
-plate. This guide hole establishes a common center for the spring-seat counterbore on the mirror-facing face,
-the spherical-washer socket on the rear face, and the final adjuster clearance hole.
-
-After machining both counterbores, enlarge the guide hole to a final 5/16 in / 0.3125 in / 7.94 mm
-through-hole. This is intentionally oversized relative to the 1/4 in Kozak TS250-80-2500 adjuster so the
-plywood does not become the angular bearing as the mirror plate tilts. A 5/16 in hole provides 0.03125 in
-radial clearance around a 0.250 in adjuster. Across a conservative full 0.500 in plate thickness, a 3°
-adjuster-axis tilt produces approximately 0.0262 in lateral displacement (0.500 × tan 3°), so the clearance
-accommodates approximately the full ±3° angular capability of the McMaster 91131A028 spherical-washer
-interface. The actual effective constraining thickness is somewhat less because of the shallow counterbores.
-
-The machining sequence is: 1/8 in alignment guide hole → shallow counterbores from both faces → 5/16 in final
-through-hole. The spherical washer, rather than the plywood through-hole, remains the intended angular bearing
-and load-transfer interface.
+At each adjuster station, start with a Ø1/8 in initial alignment guide hole through the plate.  Drill both
+counterbores per above with Forstner bits, then enlarge the guide hole to a final Ø5/16 in. This is
+intentionally oversized relative to the Ø1/4 in Kozak TS250-80-2500 adjuster so the plywood does not become
+the angular bearing as the mirror plate tilts.
 
 #### CA conditioning
 
-After cutting and fitting each spherical-washer socket:
+The spherical washer counterbores participate in the mirror-cell gravity load path; the washer OD bears
+against the counterbore wall, transferring gravity load from the mirror plate to the stationary plate.  To
+that end, it is advantageous to somewhat harden these plywood interfaces.
 
-1. wick a small amount of McMaster 1818A45 / Loctite 4061 low-viscosity CA into the exposed Baltic-birch
-   fibers;
-2. allow it to cure fully;
-3. if the hardened socket is tight, lightly dress it back to the free fit.
+After cutting each spherical-washer socket, a small amount of Loctite 4061 low-viscosity CA is wicked into the
+exposed Baltic-birch fibers and allowed to cure fully. The thus-hardened socketes are then lightly dressed
+back to a close free fit if necessary. The CA hardens the wood; it is not used to glue the washers in place.
 
-The CA hardens the wood; it is not used to glue the washer in place.
+### 10.4 Mirror plate
 
-#### Spherical-interface lubrication
+The mirror-plate is a truncated hexagonal ring, 11 in vertex-to-vertex, oriented with one vertex upward:
 
-Apply a very thin film of light grease only to the mating concave/convex spherical bearing surfaces of each
-McMaster 91131A028 washer set. Work the pair through its angular range and wipe away excess. This reduces
-friction and stick-slip as the mirror plate tilts during fine adjustment.
+<p align="center">
+  <img src="figures/mirror-cell-mirror-plate.svg" width="480" style="max-width: 90%"
+       alt="Layout of the mirror plate seen from the front: the truncated hexagon with one vertex up, the
+       8-1/8 in aperture, and six corner diagonals from the mirror center with radial dimensions to the
+       adjuster bores, aperture, corner and trimmed edge">
+  <br>
+  <em>Fig. 16. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals
+      (in)</em>
+</p>
 
-Keep the outside diameter and lower/load-transfer surfaces dry so the lower washer half continues to bear
-directly against the close-fit CA-hardened plywood counterbore. Keep grease away from plywood,
-adhesive-bonding areas, and RTV bonding surfaces. The grease is Dynatex NLGI Grade 2 white lithium grease.
+This plate is most easily laid out from the center: scribe the mirror aperture at a radius of 4-1/16 in, then
+use the compass to do a six fold division starting at the intersection of the aperture and the plate
+centerline. The outer vertices are at a radius of 5-1/2 in, and the three adjuster stations lie on alternating
+vertex diagonals at a radius of 4-3/4 in.
 
-### 10.5 Mirror mounting
+Clip the unused bottom hex vertex with a horizontal chord whose midpoint is 4.7631 in below the mirror center,
+matching the hexagon's apothem.
 
-The mirror is compliantly supported in a plywood mirror plate by six radial silicone pads, which are cast and
-cured in place between the mirror edge and the inner surface of the mirror plate aperture.
+The nominal clearance from the bottom trimmed edge of the mirror plate to the top surface of the base plate is
+3/8 in. This places the mirror center approximately 5.138 in above the base top. The top mirror-plate vertex
+then lies approximately 10.638 in above the base top, leaving approximately 0.362 in of stationary-plate
+height above it within the 11 in-high stationary plate.
 
-The 203 mm mirror is carried within the 3/4 in mirror-plate aperture. Its back surface is flush with the rear
-face of the plate, since both rest on the cure surface during
-bonding; its front surface is therefore recessed about 1 mm below the front face of the plate.
+The adjuster station bores each receive the same Ø5/8 in, 1/32 in depth spring seat washer counterbore at the
+rear of the plate as their facing bores on front of the stationary plate.  The same drilling strategy (Ø1/8 in
+alignment hole, followed by countersink with Forstner bit, followed by widening to Ø5/16) is recommended.
+Relieve the finished bores with a file until the bushing barrels slide in with light resistance, leaving room
+for the epoxy bond line.
 
-Six DOWSIL 737 RTV pads are placed radially between:
+#### Mirror mounting
 
-- the plywood aperture inner surface; and
-- the mirror's outer glass edge.
+The mirror is compliantly supported within the mirror plate apperture by six radial DOWSIL 737 RTV silicone
+pads which are cast and cured in place in the gap between the mirror and plate aperture edges. The back
+surface of the mirror is flush with the rear face of the plate, since both rest on the cure surface during
+bonding; the front surface of the mirror is therefore recessed about 1 mm below the front face of the plate.
 
-These are compliant radial support/bond pads. Nominal pad geometry is approximately 18 mm circumferential
-length × 7 mm axial depth × the full approximately 1.7 mm radial bond-line thickness. Place the six pads at
-60° intervals. Maintain the approximately 1.7 mm radial gap during cure with temporary non-stick centering
-shims positioned between pads; do not squeeze the mirror against the plywood or use the RTV pads themselves to
-force centering. The pad dimensions are practical build targets rather than precision-machined features. No
-counterbores or pockets are specified for the RTV pads.
+The six pads are at 60° intervals, aligned circumferentially with the flats between the mirror plate vertices.
+Nominal pad geometry is approximately 18 mm circumferential length × 7 mm axial depth × the full 1.7 mm radial
+bond-line thickness. These pad dimensions are practical build targets rather than precision-machined features.
+No counterbores or pockets are specified for the RTV pads.
 
-**Provisional:** test adhesion to properly prepared Baltic birch before bonding, to decide whether an adhesion
-primer is necessary.
+For mirror-plate glue-up and bench-top cure, maintain centering with temporary 1/16 in shims around the
+mirror/plate gap. The use of a non-stick polyethylene-family release surface beneath the assembly is also
+recommended to prevent accidental bonding to the workbench from RTV creep or squeeze-out.
 
-### 10.6 RTV glue-up cure surface
+### 10.5 Transport and safety
 
-For mirror-plate glue-up and bench-top cure, use a non-stick polyethylene-family release surface beneath the
-assembly.
+#### Front safety retainers
 
-- approximately 12 × 12 in UHMW sheet
-- large enough for the mirror plate (about 279 × 261 mm)
-- flat, clean, dry
-- no release spray required
+Three felt-backed printed PLA tabs (MIR-021) capture the mirror against forward escape from its plate if the
+RTV pads let go. They are a permanent installation on the front face of the mirror plate and are intentionally
+non-stressing, applying no deliberate optical preload. Any surface that could touch glass is soft and
+non-marring.
 
-This protects the workbench from accidental RTV creep or squeeze-out.
+One tab is positioned at each of the three hexagon vertices that carry no adjuster.
 
-The release sheet is a shop supply rather than part of the finished instrument.
+- **Shape:** a flat kidney bean, an annular sector concentric with the mirror, 2 mm thick, with round ends. Its
+  inner edge overhangs the nominal 203 mm glass edge by 3 mm; that is more than the 1.7 mm radial gap, so a
+  mirror shoved fully to the far side of the gap is still covered. Its outer edge stays about 3 mm inside the
+  hexagon flat. The parameters are `retainer_*` in `mirror_cell.py`.
+- **Felt:** the adhesive-backed F1 felt (MIR-020, 1/16 in) is stuck under each tab, cut to the tab's
+  outline, and bears on the plywood. The felt's face is then in the plane of the plywood face, so over the glass
+  it stands off by the glass recess (about 1 mm) and never preloads it. It is a soft stop, not a spring.
+- **Fastening:** two #6 × 1/2 in black-oxide pan-head wood screws (MIR-028) per tab, at 111 mm from the mirror
+  axis (the middle of the ring between the aperture and the flats) and 20 mm apart, so a tab cannot pivot.
+  Each passes through a 3.7 mm clearance hole in the tab and felt, into a 1/16 in pilot hole about 10 mm deep in
+  the mirror plate. The screw reaches about 9 mm into the 3/4 in plate and stops about 10 mm short of the rear
+  face. The tabs can be unscrewed to service the mirror.
+- **Height:** a tab stands about 3.6 mm proud of the plywood, and a screw head about 2 mm more.
 
-### 10.7 Angle brackets
+**Provisional:** the 3 mm overhang is taken from the mirror's edge, not from the beam footprint. Confirm that
+the beam does not fill the mirror out to its rim; if it does, the overhang can shrink to about 2 mm.
 
-Hardware joining the 1/2 in stationary plate to the 1/2 in base plate:
-
-- 2 × McMaster 8681N11 3 in-long aluminum angle brackets (3 in legs, 1/4 in thick, Ø8.33 mm holes)
-- 8 × McMaster 98164A527, 5/16 in-18 × 1-3/8 in 316 stainless button-head hex-drive screws
-- 8 × McMaster 90099A030 5/16 in-18 18-8 stainless heavy-profile nylon-insert locknuts
-- 8 × McMaster 96659A134 5/16 in stainless washers
-
-Each bracket is flush with a side edge of the plates, with its base leg on the base top extending forward and
-its upright leg against the front face of the stationary plate. Each leg has two holes, centered across the
-leg, 0.75 in and 2.25 in from the outer corner. The screws are pushed through from the bracket side, with the
-button heads on the bracket's inner faces; the washers and locknuts are on the opposite faces of the plywood,
-the rear face of the stationary plate and the underside of the base. Each bracket therefore takes four screws,
-two through the plate and two through the base, eight in all. The plywood holes match the bracket holes.
-
-The button heads (Ø0.547 in × 0.166 in) are low enough that the heads of the two holes nearest the inside
-corner clear each other by more than 6 mm, so all four holes are used. The washer and locknut stacks are on
-the far sides of the plywood and cannot meet.
-
-The 1-3/8 in screw suits the 1/2 in plywood + 1/4 in bracket + washer + 7/16 in locknut stack of about 1.25
-in: the thread projects approximately 0.12 in, about 2 threads, beyond the locknut, preserving full locknut
-engagement without excessive overhang under the base or behind the stationary plate.
-
-The bracket attachments are through-bolted rather than relying on wood screws. The locknut stacks under the
-base lie near its side edges, well outside the quick-release screw pattern on the underside.
-
-### 10.8 Mirror safety and transport retention
-
-Front safety retention is intentionally non-stressing:
-
-- loose retainers/fingers prevent escape of the mirror;
-- they apply no deliberate optical preload;
-- any surface that could touch glass should be soft/non-marring; adhesive-backed F1 felt (McMaster 8334K15) is
-  the facing.
-
-#### Transport sandwich
+#### Transport covers
 
 For shipping or travel the cell is disassembled and the mirror plate, with its mirror and bonded bushings, is
-held between two covers. The adjusters and springs are removed, and the stationary plate, with its seat
-washers, stays with the base plate and brackets.
+held between two covers. The adjusters and springs are removed and replaced with a through hardware stack
+to retain the covers.
 
-- Each cover is 1/8 in hardboard (masonite or similar) cut to the profile of the mirror plate, with a
-  clearance hole at each of the three adjuster-bushing centers. There is one cover on the front and one on the
-  rear. The foam bears across the whole plate face, so the cover is supported over its area and needs no
-  particular stiffness.
-- The mirror's back surface is flush with the rear face of the plate, so the
-  rear cover carries a full-profile sheet of thin closed-cell foam, which bears evenly on the glass and the
-  plywood.
-- The front glass is recessed about 1 mm below the plywood face, and the bushing flanges stand 0.254 mm proud
-  of it. The front cover carries a full-profile foam gasket with a 206.4 mm opening (the mirror-plate
-  aperture, so the glass floating in its radial gap is never overlapped) and a clearance hole at each bushing
-  center. The gasket bears on the plywood only and never touches the glass, so the recess does not affect its
-  preload and nothing contacts the reflective surface. It also seals the cavity over the mirror as a dust
-  gasket.
+Each cover is 1/8 in hardboard (masonite or similar) cut to the profile of the mirror plate, with a
+clearance hole at each of the three adjuster-bushing centers. There is one cover on the front and one on the
+rear.
+
+The mirror's back surface is flush with the rear face of the plate, so the rear cover carries a full-profile
+sheet of thin closed-cell foam, which bears evenly on the glass and the plywood.
+
+The front glass is recessed about 1 mm below the plywood face, and the bushing flanges stand 0.254 mm proud of
+it. The front cover carries a full-profile foam gasket with a 206.4 mm opening (the mirror-plate aperture, so
+the glass floating in its radial gap is never overlapped) with a clearance hole at each bushing center, and a
+notch at each safety retainer. The gasket bears on the plywood only and never touches the glass, so the recess
+does not affect its preload and nothing contacts the reflective surface. It also seals the cavity over the
+mirror as a dust gasket.
+
+- The safety retainers stay on for transport. They stand about 3.6 mm proud of the plywood, more than the
+  compressed gasket, so a notch through the cover, its felt, and the gasket clears each one. A notch is the
+  tab's outline plus about 2 mm all round, which also takes the screw heads. The notches interrupt the dust
+  seal where each tab crosses the aperture edge; the wrap described below covers that.
+
 - Adhesive-backed F1 felt covers the inside face of the front cover, and the foam gasket is stuck to the felt.
   The felt is a backstop: its surface stands off the glass by the compressed foam thickness plus the 1 mm
   recess, about 3 mm, so a mirror that breaks free of its RTV pads travels only that far before meeting a soft
@@ -353,39 +274,12 @@ washers, stays with the base plate and brackets.
   glass against rearward motion; forward motion is resisted by the RTV pads alone, with the front felt as the
   backstop. The sandwich is then wrapped in bubble wrap or boxed.
 
-**Provisional:** the safety retainers are not yet designed, including the felt facing. For the transport
-sandwich: the foam material and thickness (about 3 mm uniform, holding the felt standoff at 2 mm or more); and
-the through-bolt size and length, the sheath material and wall, and the nuts, including the felt's thickness
-in the clamp stack. Measure a bushing bore before choosing the bolt and sheath.
+**Provisional:** for the transport sandwich, the foam material and thickness (about 3 mm uniform, holding the
+felt standoff at 2 mm or more); the through-bolt size and length, the sheath material and wall, and the nuts,
+including the felt's 1/16 in in the clamp stack; and the notch clearance around the safety retainers. Measure
+a bushing bore before choosing the bolt and sheath.
 
-### 10.9 Tripod interface
+#### Center of gravity estimate
 
-The mirror cell mounts on the tripod through a CAMVATE Manfrotto-type quick-release assembly with sliding
-plate (Amazon B0B2WBC921) on a Sunwayfoto LB-68R leveling base, whose top mounting stud is 3/8 in-16. The
-receiver stays on the LB-68R; the removable 577/501/504-compatible sliding plate stays attached to the
-underside of the 1/2 in Baltic-birch mirror-cell base.
-
-The 130 g sliding plate is 7.00 in / 177.8 mm long, mounted flush with the front and rear edges of the 7.0
-in-deep base, so it spans 0–7.00 in / 0–177.8 mm aft of the front edge and its geometric center lies 3.50 in /
-88.9 mm aft of that edge. This is 0.5 in / 12.7 mm aft of the estimated mirror-cell center of gravity, a small
-offset that the quick-release system's fore/aft sliding travel trims during final balancing.
-
-The plate is attached by four McMaster 92125A196 M4 × 0.7 × 18 mm 90° flat-head screws:
-
-flush flat-head M4 screw → countersunk 1/2 in Baltic-birch base → M4 × 0.7 tapped hole in solid aluminum of
-the sliding plate.
-
-The screws are in a two-front / two-rear rectangular pattern. Each screw center is 1.875 in / 47.625 mm in
-from its nearest longitudinal plate end, and the two screws at each longitudinal station are ±0.500 in / ±12.7
-mm from the plate centerline. The longitudinal stations are therefore 1.875 in and 5.125 in / 47.625 mm and
-130.175 mm aft of the base front edge, with 1.000 in / 25.4 mm transverse spacing within each pair and 3.250
-in / 82.55 mm between pairs. These locations lie in solid aluminum, clear of the sliding/clamping bearing
-surfaces and the central camera-screw slot. The heads finish flush with or slightly below the plywood top
-surface. The holes are tapped with an M4 × 0.7 tap (3.3 mm tap drill), and the screws are retained with
-Loctite 243 medium-strength removable threadlocker.
-
-The sliding plate is used without its camera screws. Its camera face, with the slot, goes against the
-underside of the base. In the base, each screw has a Ø4.5 mm through hole, countersunk 90° to Ø8.4 mm at the
-top surface, which seats the Ø8 mm head about 0.2 mm below the surface. The 18 mm screw then reaches about 5.5
-mm into the plate, roughly eight threads. The base is drilled from the layout below; the plate holes are then
-marked through the base holes with the plate held against the underside, and tapped.
+The CAD model estimates the completed mirror cell's center of gravity at approximately 0.5 in forward of the
+geometric center of the quick-release plate, on its centerline, with a nose-down tip torque of about 0.4 N·m.

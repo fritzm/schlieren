@@ -23,8 +23,9 @@ Design areas marked **Provisional** in the sections above:
   photograph.
 - **Cassette razor-blade clamping**: how the clamp bars bear on a blade whose 7.04 mm fold lies under them,
   and the resulting bar height.
-- **Mirror cell**: RTV adhesion primer decision; safety
-  retainers; transport sandwich foam, through-bolts, sheaths, and nuts.
+- **Mirror cell**: RTV adhesion primer decision; the safety retainers' overhang against the beam footprint;
+  transport sandwich foam, through-bolts, sheaths, nuts, and retainer
+  notches.
 
 ### 11.2 Next steps
 
@@ -33,5 +34,5 @@ Design areas marked **Provisional** in the sections above:
 2. Bond the mirror into the mirror plate after an adhesion test.
 3. Test the lens alignment procedure, then write a consolidated setup and alignment procedure for the
    apparatus.
-4. Design the mirror-cell safety retainers and settle the transport sandwich.
+4. Settle the mirror-cell transport sandwich, and print and fit the safety retainers.
 5. Paint and wrap the baffle.
