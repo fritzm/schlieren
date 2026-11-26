@@ -172,7 +172,5 @@ points:
 - one foot beneath each rear rail-support block.
 
 Moderate static compression of the feet is acceptable; the resulting small pitch and roll effects can be
-corrected with fine mirror alignment.  The selected feet are:
-
-- McMaster 8215K2, adhesive-back sorbothane bumper, 1-1/4" OD, 4 lbs. max load
-- McMAster 8215K6, adhesive-back sorbothane bumper, 1-1/4" OD, 10 lbs. max load (alternate, stiffer)
+corrected with fine mirror alignment.  The feet are McMaster 8215K6 adhesive-back sorbothane bumpers, 1-1/4" OD, 10 lbs. max
+load.

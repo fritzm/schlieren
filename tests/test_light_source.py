@@ -39,9 +39,7 @@ from schlieren.vendor_cad import (
 
 USEFUL_GAP = (13.0, 17.0)  # Useful emitter-to-plano range
 # Required gap travel either side of the optimum. Relaxed from 1.0 mm: with exact Thorlabs dimensions the
-# white module has 0.93 mm on the long-gap side. Accepted pending the build; if the white module cannot reach
-# focus, space its cap flange off the SMR1/M face with a thin shim (moving the emitter away from the lens; a
-# shim under the star board would shorten the gap and make this worse).
+# white module has 0.93 mm on the long-gap side. The built white module focuses without a shim.
 FOCUS_MARGIN = 0.9
 MODEL_MATCH = 0.001  # Parameters taken from vendor STEP models
 # The TR50/M STEP model is rounded to inches (1.969 in long, 0.499 in diameter); the metric nominal is exact.

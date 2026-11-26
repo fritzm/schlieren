@@ -2,7 +2,7 @@
 
 **Design Description**
 
-Revision: Nov 7, 2026
+Revision: Nov 21, 2026
 
 This document describes the design of the apparatus, and is maintained authoritatively as Markdown fragments
 in the project repo on GitHub at <https://github.com/fritzm/schlieren/tree/main/docs/design>.  It serves as
@@ -14,11 +14,11 @@ durable context for AI assistants to reason about the design, as well as being a
   settled.
 - **Provisional** marks a design area, dimension, or method that is still open or evolving, typically pending
   a physical fit check, measurement, or further design. Provisional areas are rolled up with next steps in the
-  final section, on provisional areas and next steps.
+  final section.
 - Measured values, manufacturer specifications, and calculated values are identified as such where the
   distinction matters; a measured value takes precedence over a catalog value.
-- Quantities, vendors, part numbers beyond those needed to define the design, procurement state, and the CAD
-  state of printed parts are recorded in the associated BOM at (`bom/bom.csv`), not here.
+- Quantities, vendors, procurement state, and the CAD state of printed parts are recorded in the associated
+  BOM at (`bom/bom.csv`), not here.
 
 ## 1. Project context and design constraints
 
@@ -134,7 +134,7 @@ the mirror, where outgoing and returning beams remain close together.
 
 The returned slit image defines the cutoff plane.
 
-### 2.3 Source cone
+### 2.4 Source cone
 
 At 3200 mm, the mirror subtends a half-angle of approximately:
 
@@ -156,7 +156,7 @@ Some beam diameters of the nominal ±1.82° cone for reference:
 The mirror's approximately f/7.9 focal ratio should not be confused with this source cone. The source operates
 near 2f, at approximately the mirror center of curvature.
 
-### 2.4 Source/imager offset
+### 2.5 Source/imager offset
 
 The two rail pivot centers are separated by 95 mm at the mirror-facing front plate. At 3.2 m this gives
 approximately 1.70° total chief-ray separation, or rail yaw of 0.85° from the mirror normal.
@@ -345,13 +345,12 @@ shorter gap would add about 0.3 mm to the along-slit centering margin.
 | Frame at 1×, 4K 16:9, through the lens          | about 9.9° × 6.1°       |
 | Mirror in the frame                             | 3.6° of the 6.1° height |
 
-The rear glass also limits the field. A ray at image-space angle φ (about 7× the
-object-space angle) crosses the rear glass about D tan φ from the axis, where D is the distance from the rear
-glass to the Main camera's entrance pupil, and the bundle through the pupil is clipped once D tan φ plus its
-footprint radius of about 1.9 mm reaches the 6 mm glass radius (calculated). The mirror region (±1.8°) stays
-clear up to D of about 18 mm, the frame half-height (±3.05°) up to about 10 mm, and the frame half-width
-(±4.95°) up to about 6 mm, beyond which the left and right edges and corners darken. **Provisional:** D is the
-3.18 mm seat offset plus the depth of the camera's entrance pupil behind the cover's outer face, which is not
-yet known; about 6–8 mm is assumed. A flat-field photograph through the lens would give D from the position of
-the vignetting edge. At D of 8 mm, the mirror edge leaves about 2 mm of decentering between the phone and the
-lens axis.
+The rear glass also limits the field. A ray at image-space angle φ (about 7× the object-space angle) crosses
+the rear glass about D tan φ from the axis, where D is the distance from the rear glass to the Main camera's
+entrance pupil, and the bundle through the pupil is clipped once D tan φ plus its footprint radius of about
+1.9 mm reaches the 6 mm glass radius (calculated). The mirror region (±1.8°) stays clear up to D of about 18
+mm, the frame half-height (±3.05°) up to about 10 mm, and the frame half-width (±4.95°) up to about 6 mm,
+beyond which the left and right edges and corners darken. **Provisional:** D is the 3.18 mm seat offset plus
+the depth of the camera's entrance pupil behind the cover's outer face, which is not yet known; about 6–8 mm
+is assumed. A flat-field photograph through the lens would give D from the position of the vignetting edge. At
+D of 8 mm, the mirror edge leaves about 2 mm of decentering between the phone and the lens axis.

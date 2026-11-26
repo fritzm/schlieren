@@ -66,8 +66,7 @@ Power leads drop past the star board's flat edges and pass out through two Ø2.0
 heatsink base, positioned inside the cap thread relief.
 
 The white LED dissipates about 2 W at 700 mA, for a predicted steady state temperature rise roughly 14 °C
-above ambient. The green module at 350 mA dissipates about 1.1 W. **Provisional:** bench-test the predicted
-temperature rises.
+above ambient. The green module at 350 mA dissipates about 1.1 W.
 
 #### Heatsink
 
@@ -213,11 +212,7 @@ range:
 
 Focus margin about the 14.91 mm optimum gap is about 1.3 mm (long-gap side) and 1.7 mm (short-gap side) for
 the green module, and about 1.1 mm and 2.0 mm for the white module. The white module's long-gap margin is the
-smallest, its travel limited by the SM1V05 minimum engagement. **Provisional:** the white module's long-gap
-margin is to be confirmed on the build. If it cannot reach a sharp emitter image on the slit, space its cap
-flange off the SMR1/M face with a thin shim; each 0.1 mm of shim adds about 0.1 mm of long-gap margin. The
-shim moves the whole module away from the lens and keeps the flange as the axial stop; a shim under the star
-board would instead shorten the gap and make the shortfall worse.
+smallest, its travel limited by the SM1V05 minimum engagement.
 
 To set up, thread the SM1V05 in to the engagement above for the module in use, set the iris to about Ø10.0 mm,
 and place the slit head about 150 mm from the iris leaves (159 mm from the lens vertex). The blades of the

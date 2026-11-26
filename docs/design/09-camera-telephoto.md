@@ -1,4 +1,4 @@
-## 9. Camera and telephoto support
+## 9. Camera and telephoto
 
 The camera and lens are described first. Their support is a lens cradle
 and a phone rest, with an alignment procedure. **Provisional:** the alignment procedure.

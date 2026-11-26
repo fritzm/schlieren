@@ -25,7 +25,8 @@ FIGURES := $(addprefix $(FIG)/,\
   rail-shoe.png cassette.png cutoff.png camera-support.png slit-stage.png baffle.png field-lens.png \
   frame.png frame-pivot-plate.svg \
   light-source.png light-source-section.png light-source-holes.svg led-drill-fixture.png \
-  mirror-cell.png mirror-cell-below.png mirror-cell-adjuster.png mirror-cell-base-plate.svg)
+  mirror-cell.png mirror-cell-below.png mirror-cell-adjuster.png mirror-cell-base-plate.svg \
+  condenser-unfolded.svg)
 
 DOC := exports/docs/schlieren-design.md
 PDF := docs/schlieren-design.pdf
