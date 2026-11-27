@@ -48,6 +48,7 @@ from build123d import (
     Sphere,
     Vector,
     Wire,
+    chamfer,
     extrude,
 )
 
@@ -214,6 +215,9 @@ class MirrorCellParameters:
     retainer_outer_radius: float = 118.0  # From the mirror axis; inside the 120.98 mm hexagon flat.
     retainer_end_spacing: float = 25.0  # Between the end-circle centers, along the center line.
     retainer_thickness: float = 2.0  # PLA.
+    retainer_chamfer: float = (
+        0.5  # On the tab's front perimeter edge; softens it where it overhangs the glass.
+    )
     retainer_felt_thickness: float = 1 / 16 * INCH  # McMaster 8334K15.
     retainer_screw_radius: float = 111.0  # Middle of the ring between the aperture and the hexagon flats.
     retainer_screw_spacing: float = 20.0  # Between the two screws of a tab, along the screw circle.
@@ -643,9 +647,11 @@ def _retainer_holes(
 
 def build_retainer(p: MirrorCellParameters | None = None) -> Compound:
     """One PLA tab, centered on +x about the mirror axis; its rear face at z=0 faces the felt, +z toward the
-    front of the cell."""
+    front of the cell, its front perimeter edge chamfered."""
     p = p or MirrorCellParameters()
     tab = _retainer_outline(p, p.retainer_thickness, 0.0)
+    front = [e for e in tab.edges() if abs(e.center().Z - p.retainer_thickness) < 1e-6]
+    tab = chamfer(front, p.retainer_chamfer)
     return _retainer_holes(
         p, tab, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_thickness + CUT_OVERRUN
     )

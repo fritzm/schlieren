@@ -587,6 +587,20 @@ class MirrorCellTests(unittest.TestCase):
                 gap = self.parts[name].bounding_box().max.Y - glass.bounding_box().min.Y
                 self.assertLess(gap, 0.0)  # Bears no closer than the recess.
 
+    def test_retainer_front_edge_is_chamfered_without_changing_the_footprint(self):
+        p = self.p
+        tab = build_retainer(p)
+        self.assertEqual(p.retainer_chamfer, 0.5)
+        # The rear (felt) face keeps the full outline; the front face is inset by the chamfer.
+        rear = [v for v in tab.vertices() if abs(v.Z) < 1e-6]
+        front = [v for v in tab.vertices() if abs(v.Z - p.retainer_thickness) < 1e-6]
+        self.assertTrue(rear and front)
+        self.assertAlmostEqual(min(hypot(v.X, v.Y) for v in rear), p.retainer_inner_radius, delta=0.01)
+        self.assertAlmostEqual(
+            min(hypot(v.X, v.Y) for v in front), p.retainer_inner_radius + p.retainer_chamfer, delta=0.01
+        )
+        self.assertAlmostEqual(tab.bounding_box().size.Z, p.retainer_thickness, delta=TOLERANCE)
+
     def test_retainers_stay_on_the_plate_and_screws_stay_inside_the_wood(self):
         p = self.p
         plate = self.parts["Mirror plate"]
