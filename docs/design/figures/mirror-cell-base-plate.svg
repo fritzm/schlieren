@@ -23,37 +23,37 @@ text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 <line class="centerline" x1="162.050" y1="4.000" x2="162.050" y2="189.800"/>
 <text x="163.240" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 163.240 191.300)">0 CL</text>
 <line class="extension" x1="16.000" y1="185.800" x2="16.000" y2="189.800"/>
-<text x="17.190" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 17.190 191.300)">-5-3/4</text>
+<text x="17.190" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 17.190 191.300)">-5.750</text>
 <line class="extension" x1="308.100" y1="185.800" x2="308.100" y2="189.800"/>
-<text x="309.290" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 309.290 191.300)">+5-3/4</text>
+<text x="309.290" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 309.290 191.300)">+5.750</text>
 <line class="extension" x1="16.000" y1="185.800" x2="12.000" y2="185.800"/>
-<text x="10.500" y="186.990" font-size="3.4" text-anchor="end">0</text>
+<text x="10.500" y="186.990" font-size="3.4" text-anchor="end">0.000</text>
 <line class="extension" x1="16.000" y1="8.000" x2="12.000" y2="8.000"/>
-<text x="10.500" y="9.190" font-size="3.4" text-anchor="end">7</text>
+<text x="10.500" y="9.190" font-size="3.4" text-anchor="end">7.000</text>
 <line class="extension" x1="149.350" y1="138.175" x2="149.350" y2="189.800"/>
-<text x="150.540" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 150.540 191.300)">-1/2</text>
+<text x="150.540" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 150.540 191.300)">-0.500</text>
 <line class="extension" x1="149.350" y1="138.175" x2="12.000" y2="138.175"/>
-<text x="10.500" y="139.365" font-size="3.4" text-anchor="end">1-7/8</text>
+<text x="10.500" y="139.365" font-size="3.4" text-anchor="end">1.875</text>
 <line class="extension" x1="174.750" y1="138.175" x2="174.750" y2="189.800"/>
-<text x="175.940" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 175.940 191.300)">+1/2</text>
+<text x="175.940" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 175.940 191.300)">+0.500</text>
 <line class="extension" x1="174.750" y1="138.175" x2="312.100" y2="138.175"/>
-<text x="313.600" y="139.365" font-size="3.4" text-anchor="start">1-7/8</text>
+<text x="313.600" y="139.365" font-size="3.4" text-anchor="start">1.875</text>
 <line class="extension" x1="149.350" y1="55.625" x2="12.000" y2="55.625"/>
-<text x="10.500" y="56.815" font-size="3.4" text-anchor="end">5-1/8</text>
+<text x="10.500" y="56.815" font-size="3.4" text-anchor="end">5.125</text>
 <line class="extension" x1="174.750" y1="55.625" x2="312.100" y2="55.625"/>
-<text x="313.600" y="56.815" font-size="3.4" text-anchor="start">5-1/8</text>
+<text x="313.600" y="56.815" font-size="3.4" text-anchor="start">5.125</text>
 <line class="extension" x1="32.637" y1="154.050" x2="32.637" y2="189.800"/>
-<text x="33.827" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 33.827 191.300)">-5-3/32≈ (5.0950)</text>
+<text x="33.827" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 33.827 191.300)">-5.095</text>
 <line class="extension" x1="32.637" y1="115.950" x2="12.000" y2="115.950"/>
-<text x="10.500" y="117.140" font-size="3.4" text-anchor="end">2-3/4</text>
+<text x="10.500" y="117.140" font-size="3.4" text-anchor="end">2.750</text>
 <line class="extension" x1="32.637" y1="154.050" x2="12.000" y2="154.050"/>
-<text x="10.500" y="155.240" font-size="3.4" text-anchor="end">1-1/4</text>
+<text x="10.500" y="155.240" font-size="3.4" text-anchor="end">1.250</text>
 <line class="extension" x1="291.463" y1="154.050" x2="291.463" y2="189.800"/>
-<text x="292.653" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 292.653 191.300)">+5-3/32≈ (5.0950)</text>
+<text x="292.653" y="191.300" font-size="3.4" text-anchor="end" transform="rotate(-90 292.653 191.300)">+5.095</text>
 <line class="extension" x1="291.463" y1="115.950" x2="312.100" y2="115.950"/>
-<text x="313.600" y="117.140" font-size="3.4" text-anchor="start">2-3/4</text>
+<text x="313.600" y="117.140" font-size="3.4" text-anchor="start">2.750</text>
 <line class="extension" x1="291.463" y1="154.050" x2="312.100" y2="154.050"/>
-<text x="313.600" y="155.240" font-size="3.4" text-anchor="start">1-1/4</text>
+<text x="313.600" y="155.240" font-size="3.4" text-anchor="start">1.250</text>
 <circle class="hidden" cx="149.350" cy="138.175" r="4.200"/>
 <circle class="hole" data-hole="QR front left" cx="149.350" cy="138.175" r="2.250"/>
 <line class="mark" x1="144.350" y1="138.175" x2="154.350" y2="138.175"/>
@@ -86,7 +86,7 @@ text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 <text x="162.050" y="121.675" font-size="2.7" text-anchor="middle">4 × Ø4.5 mm thru</text>
 <text x="162.050" y="127.175" font-size="2.7" text-anchor="middle">90° csk Ø8.4 mm</text>
 <text x="32.637" y="125.229" font-size="2.7" text-anchor="middle">left bracket holes</text>
-<text x="32.637" y="130.729" font-size="2.7" text-anchor="middle">2 × 21/64 in thru</text>
+<text x="32.637" y="130.729" font-size="2.7" text-anchor="middle">2 × Ø0.328 in (21/64 drill) thru</text>
 <text x="291.463" y="125.229" font-size="2.7" text-anchor="middle">right bracket holes</text>
-<text x="291.463" y="130.729" font-size="2.7" text-anchor="middle">2 × 21/64 in thru</text>
+<text x="291.463" y="130.729" font-size="2.7" text-anchor="middle">2 × Ø0.328 in (21/64 drill) thru</text>
 </svg>

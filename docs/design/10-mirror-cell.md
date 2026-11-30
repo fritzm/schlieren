@@ -57,7 +57,7 @@ Hardware:
 <p align="center">
   <img src="figures/mirror-cell-base-plate.svg" width="640" style="max-width: 95%"
        alt="Drilling layout of the mirror-cell base plate seen from above: four countersunk quick-release
-       screw holes and four bracket-screw holes, dimensioned in fractional inches in x from the plate
+       screw holes and four bracket-screw holes, dimensioned in decimal inches in x from the plate
        centerline and in y from the front edge, with the front edge at the bottom">
   <br>
   <em>Fig. 18. Drilling layout of the base plate, seen from above, in cell coordinates (front edge at the
@@ -115,7 +115,7 @@ angle bracket hardware and mirror plate adjuster stations.
 <p align="center">
   <img src="figures/mirror-cell-stationary-plate.svg" width="640" style="max-width: 95%"
        alt="Drilling layout of the mirror-cell stationary plate seen from the front: three adjuster holes
-       with their counterbores and sockets, and two bracket holes at each side, dimensioned in fractional
+       with their counterbores and sockets, and two bracket holes at each side, dimensioned in decimal
        inches in x from the plate centerline and in z from the bottom edge">
   <br>
   <em>Fig. 19. Drilling layout of the stationary plate, seen from the front (mirror side), in cell
@@ -206,7 +206,7 @@ for mirror servicing.
 **Provisional:** Check the overhang and axial clearance on the mounted mirror, since there could be plywood
 dimensional variation in serveral close fit parameters.
 
-#### Transport covers
+### 10.5 Transport covers
 
 For shipping or travel the cell is disassembled and the mirror plate, with its mirror, bonded bushings, and
 safety retainers is held between two covers.  Each cover is 1/8 in hardboard (masonite or similar) cut to the

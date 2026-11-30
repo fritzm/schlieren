@@ -6,7 +6,7 @@ The base-plate drawing is described first; the mirror-plate layout follows it (s
 Drilling layout drawing of the mirror-cell base plate.
 
 A plan view from above as an SVG (one user unit is 1 mm), cropped to the plate, for the design document. The
-plate is plywood laid out and drilled in inches, so the hole positions are dimensioned in fractional inches as
+plate is plywood laid out and drilled in inches, so the hole positions are dimensioned in decimal inches as
 ordinates in the cell frame: x from the plate centerline and y from the front edge. Holes are noted by
 region (the quick-release plate screws, each bracket's bolts) rather than one by one.
 
@@ -15,7 +15,7 @@ right, as seen from above. The footprints of the sliding plate, the stationary p
 drawn dashed as an aid to checking the layout.
 """
 
-from fractions import Fraction
+from decimal import ROUND_HALF_UP, Decimal
 from math import cos, radians, sin
 from xml.sax.saxutils import escape
 
@@ -34,29 +34,22 @@ from schlieren.vendor_cad import MCMASTER_8681N11_WIDTH
 SIDE_MARGIN = 16.0  # Beside the plate: room for the y figures.
 TOP_MARGIN = ORDINATE_GAP + 4.0  # Above the plate: the centerline's end.
 BOTTOM_MARGIN = ORDINATE_GAP + TEXT_GAP + 40.0  # Below the plate: the rotated x figures.
-STATIONARY_SIDE_MARGIN = 42.0  # Beside the stationary plate: room for the z figures, some in decimals.
+STATIONARY_SIDE_MARGIN = 42.0  # Beside the stationary plate: room for the z figures, in decimals.
 LINE_PITCH = 5.5  # Between the lines of a region note.
-FRACTION_DENOMINATOR = 64  # Finest fraction of an inch in a figure.
-FRACTION_TOLERANCE = 0.0005  # Inches; a figure within this of a fraction is shown as exactly that fraction.
-BRACKET_BOLT_NOTE = "21/64 in"  # Standard close-fit drill for 5/16 in bolts.
+THOUSANDTH = Decimal("0.001")  # Resolution of an inch figure.
+# The standard close-fit drill for 5/16 in bolts.
+BRACKET_BOLT_NOTE = "Ø0.328 in (21/64 drill)"
 
 
 def inch_figure(value: float, signed: bool = False) -> str:
-    """A length in millimeters as fractional inches, such as 1-7/8, to the nearest 1/64 in.
+    """A length in millimeters as decimal inches to the thousandth, such as 1.875 (drawing practice).
 
-    A value not within FRACTION_TOLERANCE of that fraction shows it marked ≈ with the decimal inches.
+    Halves round up, so 4-1/16 in shows as 4.063, not the binary float's 4.062.
     """
-    inches = value / INCH
-    fraction = Fraction(round(abs(inches) * FRACTION_DENOMINATOR), FRACTION_DENOMINATOR)
-    whole, rest = divmod(fraction.numerator, fraction.denominator)
-    parts = [str(whole)] if whole or not rest else []
-    if rest:
-        parts.append(f"{rest}/{fraction.denominator}")
-    text = "-".join(parts)
-    if abs(abs(inches) - float(fraction)) > FRACTION_TOLERANCE:
-        text += f"≈ ({abs(inches):.4f})"
-    sign = "-" if inches < 0 and fraction else ("+" if signed and fraction else "")
-    return sign + text
+    inches = Decimal(repr(round(value / INCH, 9))).quantize(THOUSANDTH, ROUND_HALF_UP)
+    if not inches:
+        inches = abs(inches)  # No "-0.000".
+    return f"{inches:+}" if signed and inches else f"{inches}"
 
 
 def base_plate_holes(p: MirrorCellParameters) -> dict[str, tuple[float, float, float]]:
@@ -71,7 +64,7 @@ def base_plate_holes(p: MirrorCellParameters) -> dict[str, tuple[float, float, f
 
 
 def base_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
-    """The dimensioned drilling layout of the base plate, in fractional inches, as SVG text."""
+    """The dimensioned drilling layout of the base plate, in decimal inches, as SVG text."""
     p = p or MirrorCellParameters()
     p.validate()
     width, depth = p.plate_width, p.base_depth
@@ -242,7 +235,7 @@ def stationary_plate_holes(p: MirrorCellParameters) -> dict[str, tuple[float, fl
 
 
 def stationary_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
-    """The dimensioned drilling layout of the stationary plate, in fractional inches, as SVG text.
+    """The dimensioned drilling layout of the stationary plate, in decimal inches, as SVG text.
 
     Seen from the front (the mirror side), full scale, one user unit 1 mm, cropped to the plate. Hole
     positions are ordinates in the plate frame: x from the plate centerline and z up from its bottom edge,
@@ -364,7 +357,8 @@ def stationary_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
             f"Ø{inch_figure(p.stationary_hole_diameter)} in thru",
             f"front: Ø{inch_figure(p.seat_counterbore_diameter)} in × "
             f"{inch_figure(p.seat_counterbore_depth)} in deep",
-            f"rear (dashed): Ø1/2 in × {inch_figure(p.socket_depth)} in deep, CA conditioned, filed to fit",
+            f"rear (dashed): Ø{inch_figure(0.5 * INCH)} in × {inch_figure(p.socket_depth)} in deep, "
+            "CA conditioned, filed to fit",
         ],
     )
     bracket_zs = p.upright_hole_z()
@@ -386,7 +380,7 @@ MIRROR_PLATE_TOP = MIRROR_PLATE_MARGIN + ORDINATE_GAP  # Sheet y of the plate's 
 def mirror_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     """The dimensioned layout of the mirror plate, seen from the front (mirror side), as SVG text.
 
-    Full scale, one user unit 1 mm, cropped to the plate. Dimensions are radial, in fractional inches, from
+    Full scale, one user unit 1 mm, cropped to the plate. Dimensions are radial, in decimal inches, from
     the mirror center along the six corner diagonals, the way the plate is marked out. The hexagon the plate is cut from,
     the circle through the adjuster axes, the mirror and the spring-seat counterbores (in the rear face) are
     dashed.

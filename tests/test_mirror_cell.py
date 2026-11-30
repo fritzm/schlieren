@@ -252,9 +252,19 @@ class MirrorCellTests(unittest.TestCase):
             self.assertAlmostEqual(bottom - float(svg_attr(circle, "cy")), y, delta=0.01)
             self.assertAlmostEqual(float(svg_attr(circle, "r")) * 2, diameter, delta=0.01)
         figures = [e.text for e in svg.iter(f"{ns}text")]
-        for value in ("1-7/8", "5-1/8", "+1/2", "-1/2", "2-3/4", "1-1/4", "-5-3/4", "+5-3/4", "7"):
+        for value in (
+            "1.875",
+            "5.125",
+            "+0.500",
+            "-0.500",
+            "2.750",
+            "1.250",
+            "-5.750",
+            "+5.750",
+            "7.000",
+        ):
             self.assertIn(value, figures)
-        self.assertIn("-5-3/32≈ (5.0950)", figures)  # Not on a 1/64 in mark.
+        self.assertIn("-5.095", figures)
         for label in ("QR plate holes", "left bracket holes", "right bracket holes"):
             self.assertIn(label, figures)
         self.assertEqual(sum(1 for f in figures if f and "plate (underside)" in f), 1)
@@ -283,15 +293,24 @@ class MirrorCellTests(unittest.TestCase):
             x, z = p.station_center(name)
             self.assertEqual(holes[f"{name} adjuster"][:2], (x, z))
         figures = [e.text for e in svg.iter(f"{ns}text")]
-        for value in ("3/4", "2-1/4", "+5-3/4", "-5-3/4", "11", "left bracket holes", "right bracket holes"):
+        for value in (
+            "0.750",
+            "2.250",
+            "+5.750",
+            "-5.750",
+            "11.000",
+            "left bracket holes",
+            "right bracket holes",
+        ):
             self.assertIn(value, figures)
 
-    def test_inch_figures_are_dashed_fractions(self):
-        self.assertEqual(inch_figure(47.625), "1-7/8")
-        self.assertEqual(inch_figure(-12.7, signed=True), "-1/2")
-        self.assertEqual(inch_figure(12.7, signed=True), "+1/2")
-        self.assertEqual(inch_figure(0.0, signed=True), "0")
-        self.assertEqual(inch_figure(7.0 * INCH), "7")
+    def test_inch_figures_are_decimal_thousandths(self):
+        self.assertEqual(inch_figure(47.625), "1.875")
+        self.assertEqual(inch_figure(-12.7, signed=True), "-0.500")
+        self.assertEqual(inch_figure(12.7, signed=True), "+0.500")
+        self.assertEqual(inch_figure(0.0, signed=True), "0.000")
+        self.assertEqual(inch_figure(-0.0001, signed=True), "0.000")
+        self.assertEqual(inch_figure(7.0 * INCH), "7.000")
 
     def test_mirror_plate_drawing_is_full_scale_and_places_the_adjusters(self):
         p = self.p
@@ -320,10 +339,10 @@ class MirrorCellTests(unittest.TestCase):
             self.assertAlmostEqual(float(svg_attr(circle, "r")) * 2, p.bushing_bore, delta=0.01)
         figures = [e.text for e in svg.iter(f"{ns}text")]
         for value in (
-            "4-3/4",
-            "4-1/16 aperture radius",
-            "5-1/2 to corner",
-            "4-49/64≈ (4.7631) to trimmed edge",
+            "4.750",
+            "4.063 aperture radius",
+            "5.500 to corner",
+            "4.763 to trimmed edge",
         ):
             self.assertIn(value, figures)
 
