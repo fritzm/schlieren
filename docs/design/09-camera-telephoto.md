@@ -14,7 +14,7 @@ printed PLA lateral bracket.  The model is `src/schlieren/parts/camera_support.p
   <em>Fig. 14. Lens cradle and phone rest on the imaging rail, with the phone and the lens</em>
 </p>
 
-### 9.3 Alignment requirements
+### 9.1 Alignment requirements
 
 The beam geometry at the telephoto, and the vignetting limit set by its rear glass, are in the telephoto and
 camera optics section of the optical layout. The resulting tolerances on the camera and lens as one body are
@@ -32,7 +32,7 @@ favors centering well inside the vignetting limit.
 The rear glass also limits the field, which adds a further, smaller allowance for decentering between the
 phone and the lens axis.
 
-### 9.4 Support
+### 9.2 Support
 
 The phone and the lens threaded onto its case are one rigid body. The lens barrel is its datum: the lens is
 held at two stations along its barrel, and the phone hangs from its lens mount. Two separate rail fixtures
@@ -57,7 +57,7 @@ adjustment needs. Holding the lens, not the phone, takes the lens weight off the
 about 1.3 N in shear (calculated), against roughly 170 N·mm of bending if the lens were cantilevered from the
 phone.
 
-### 9.5 Lens cradle
+### 9.3 Lens cradle
 
 The cradle is five printed parts and two bands. Two split collars clamp the barrel; two yokes carry the
 adjusting screws; one shoe straddles the rail and carries both yokes.
@@ -135,7 +135,7 @@ prints on its side and the shoe prints without supports:
 
 The fitting and removal sequence is set by the bands.
 
-### 9.6 Phone rest
+### 9.4 Phone rest
 
 The phone hangs from the lens with its body to the outboard side of the optical axis. Its weight, centered
 about 43 mm from the lens axis, would turn the lens in its collars. The phone rest stops that: the phone's
@@ -156,7 +156,7 @@ side-channel screw station.
 - The rest holds no optical alignment, so its dimensions are not critical.
 - Because the rod lies along the rail, the rest needs to be only roughly under the phone.
 
-### 9.7 Adjuster hardware
+### 9.5 Adjuster hardware
 
 There are four adjusting screws, two under each collar. Each is a ball-tip set screw in a heat-set insert in
 its yoke arm, with a thumb nut threadlocked mid-screw as a handwheel.
@@ -179,7 +179,7 @@ Hardware:
 - the common M3 split-clamp screw and nut, one pair per
   collar
 
-### 9.8 Retaining bands
+### 9.6 Retaining bands
 
 The collars sit on their pads under gravity alone, so each pad pair is held down by an elastic band. The pairs
 carry only the lens and phone weight, and the fore pair least of all: contact loads, calculated from the
@@ -212,7 +212,7 @@ the peg under the lip.
   refitting one afterwards means stretching it around the other collar and its ear. A band stays on the lens
   when the lens is lifted out with the peg end unhooked.
 
-### 9.9 Lens alignment
+### 9.7 Lens alignment
 
 This is the alignment the cradle must make possible, kept here as a feasibility check on the adjusters.
 **Provisional:** the procedure is untested, and its targets assume that the printed shoe seats fully on the
