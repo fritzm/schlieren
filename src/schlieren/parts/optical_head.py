@@ -20,11 +20,11 @@ from build123d import Compound, Pos, Shape
 from schlieren.cad import assembly, place, recolored
 from schlieren.palette import PRINTED_BLACK_PLA, PRINTED_COLORS
 from schlieren.parts.camera_support import (
+    LENS_TO_SPLIT_RING,
     CameraSupportParameters,
     build_camera_support_assembly,
-    cutoff_post_station,
 )
-from schlieren.parts.carriage import CarriageParameters
+from schlieren.parts.carriage import CarriageParameters, build_carriage, support_location
 from schlieren.parts.field_lens import FieldLensParameters, build_field_lens_station
 from schlieren.parts.frame import FrameParameters, build_frame_assembly
 from schlieren.parts.light_source import (
@@ -36,9 +36,9 @@ from schlieren.parts.light_source import (
 from schlieren.parts.slit_stage import SlitStageParameters, build_slit_stage_assembly, head_location
 from schlieren.standards import IMAGING_SIDE, SOURCE_SIDE
 
-# Parts of the camera support's stand-alone model that exist only to stand it alone; the head has the frame's
-# rails.
-STAND_ALONE_LABELS = ("Rail", "Optical axis")
+# The part of the camera support's stand-alone model that exists only to stand it alone; the head has the
+# frame's rails.
+STAND_ALONE_RAIL_LABEL = "Rail"
 
 
 @dataclass(frozen=True)
@@ -101,7 +101,13 @@ class OpticalHeadParameters:
     @property
     def phone_back_station(self) -> float:
         """The back of the phone, the camera support model's y=0, on the imaging rail."""
-        return self.cutoff_post_station - cutoff_post_station(self.camera, self.carriage)
+        return self.cutoff_post_station - self.phone_back_to_cutoff_post
+
+    @property
+    def phone_back_to_cutoff_post(self) -> float:
+        """Along the rail, from the back of the phone to the cutoff post axis: the lens front, the assumed
+        gap to the split ring's rear face, and half the ring."""
+        return self.camera.lens_length + LENS_TO_SPLIT_RING + self.carriage.ring_thickness / 2
 
     def validate(self) -> None:
         self.frame.validate()
@@ -140,18 +146,17 @@ def build_source_fixtures(h: OpticalHeadParameters, rotation: float = 0.0) -> Co
 
 def build_imaging_fixtures(h: OpticalHeadParameters) -> Compound:
     """Lens cradle, phone, phone rest, and cutoff carriage in the imaging rail frame."""
-    stand_alone = build_camera_support_assembly(
-        h.camera, include_cutoff=True, side_screws=True, include_cassette=True
+    camera = build_camera_support_assembly(h.camera, side_screws=True)
+    support = assembly(
+        camera.label, [child for child in camera.children if child.label != STAND_ALONE_RAIL_LABEL]
     )
-    children = []
-    for group in stand_alone.children:
-        if group.children:  # The lens cradle and phone rest group.
-            kept = [child for child in group.children if child.label not in STAND_ALONE_LABELS]
-            children.append(assembly(group.label, kept))
-        else:
-            children.append(group)
+    carriage = build_carriage(
+        h.carriage, include_support=True, include_hardware=True, side_screws=True, include_cassette=True
+    )
+    on_post = Pos(0, h.cutoff_post_station, 0) * support_location(h.carriage).inverse()
     return assembly(
-        "Imaging rail fixtures", [place(Pos(0, h.phone_back_station, 0), group) for group in children]
+        "Imaging rail fixtures",
+        [place(Pos(0, h.phone_back_station, 0), support), place(on_post, carriage)],
     )
 
 

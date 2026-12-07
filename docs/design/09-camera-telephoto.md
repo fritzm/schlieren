@@ -1,79 +1,18 @@
 ## 9. Camera and telephoto
 
-The camera and lens are described first. Their support is a lens cradle
-and a phone rest, with an alignment procedure. **Provisional:** the alignment procedure.
+The imaging system is an Apple iPhone 17, preceded by an iOgrapher proSnap 7x telephoto lens.  A printed PLA
+cradle fixture supports and retains the lens, providing fine centering and pointing adjustment.  The phone
+hangs from the rear of the lens in landscape mode, with its outboard lower corner supported by a
+printed PLA lateral bracket.  The model is `src/schlieren/parts/camera_support.py`.
 
-### 9.1 Camera
-
-- Apple iPhone 17, base model, in an OtterBox Commuter case
-- held in landscape, with the rear cameras toward the mirror and the camera end of the phone toward the
-  optical axis
-- the Main camera is used, at 1× (or its 2× crop); it is the lower of the two rear apertures with the phone in
-  portrait, "rear camera 2" on Apple's drawing (`docs/reference/Apple-iPhone-17.pdf`); the upper aperture is
-  the Ultra Wide, used only at 0.5×
-- measured camera optical axis approximately 60.6 mm above the lower long edge, in the case
-- measured Main camera axis approximately 1.350 in / 34.3 mm from the near short edge, in the case; the case
-  shape makes this hard to measure accurately with calipers
-- measured case depth, flat back to front, 0.540 in / 13.72 mm (bare phone 7.95 mm), and back plate thickness
-  0.125 in / 3.18 mm; the case corners are rounded
-- measured mass 188.7 g bare, with its glass screen protector, and 238.6 g in the case
-
-Manufacturer dimensions of the bare phone, from the drawing:
-
-- both rear cameras are 13.62 mm from the nearer long edge, on a line parallel to it, so the measured axis
-  height applies to either aperture
-- the Main camera is 31.34 mm from the top short edge, 17.72 mm beyond the Ultra Wide at 13.62 mm
-- body 149.61 × 71.45 × 7.95 mm; the camera glass stands 3.45 mm above the back glass
-
-The drawing and the two measurements agree. The cameras are 57.83 mm from the farther long edge of the bare
-phone, so the measured 60.6 mm implies a case wall of about 2.8 mm at that edge; the 31.34 mm and the measured
-34.3 mm imply about 3.0 mm at the short edge (both calculated).
-
-The phone is modeled in `src/schlieren/parts/phone.py`, whose comments describe the bare phone, the case, and
-the camera cover in detail. The case's measured outside is 155.5 × 77.0 mm. A clear adhesive polycarbonate
-cover supplied with the case sits on the camera plateau. The lens reaches through the opening in the case back
-and seats on the cover top, which is the back plane of the cased phone, and the cased phone is 14.35 mm thick
-behind it. The lens seats on the cover's measured outer face, so the cover's inner details, such as its
-counterbores, do not affect the spacing.
-
-Initial recording modes:
-
-- 4K/30 for normal work;
-- 4K/60 for faster flow phenomena;
-- SDR / HDR off as a stable starting point.
-
-### 9.2 Telephoto
-
-- iOgrapher proSnap 7×
-- 17 mm camera-standard mount
-- approximately 37.0 mm barrel diameter
-- measured mass approximately 215 g
-
-Measured sections, from the aft end forward:
-
-| Section                    | Length              | Outside diameter  |
-| -------------------------- | ------------------- | ----------------- |
-| threaded boss ring (17 mm) | 0.10 in / 2.5 mm    | 17 mm thread      |
-| shoulder                   | 0.40 in / 10.2 mm   | 1.26 in / 32.0 mm |
-| main barrel                | 4.285 in / 108.8 mm | about 37.0 mm     |
-
-The overall length is 4.785 in / 121.5 mm, the sum of the sections; a direct end-to-end measurement agrees
-within 0.3 mm. The boss threads into the lens mount on the phone case, and the shoulder seats against the
-mount; the model takes the aft end of the boss to be on the camera cover, at the back plane of the cased
-phone. The main barrel is 1.457 in / 37.01 mm in diameter at its rear end and 1.459 in / 37.06 mm further
-forward. The focus ring, 0.455 in / 11.6 mm long, ends 0.175 in / 4.4 mm behind the front of the barrel, so it
-starts 105.5 mm from the aft end. The barrel is clampable from 12.7 mm to the focus ring, about 93 mm, and the
-focus ring must stay clear. The front glass is a clear aperture of 0.845 in / 21.5 mm at the bottom of a
-stepped recess. The focus ring moves the glass, and at the working focus of about 3.2 m the ring is fully
-forward and the glass is 0.5 in / 12.7 mm behind the front of the barrel, 108.8 mm from the aft end.
-
-The lens's optics are described in the telephoto and camera optics section of the optical layout. With the
-lens seated in its clamp, the center of the rear glass is 0.125 in / 3.18 mm from the camera cover.
-
-The lens is modeled in `src/schlieren/parts/lens.py`, for visualization only.
-
-The lens barrel, rather than the phone shell, is the preferred transverse optical datum because accurate lens
-centering minimizes vignetting.
+<p align="center">
+  <img src="figures/camera-support.png" width="500" style="max-width: 90%"
+       alt="Lens cradle and phone rest on the imaging rail: two collars on the lens barrel, each on a pair of
+       inclined screws in a yoke bolted to the cradle shoe, a retaining band around the barrel beside each
+       yoke, and the phone hanging from the lens with its lower edge on the rest arm">
+  <br>
+  <em>Fig. 14. Lens cradle and phone rest on the imaging rail, with the phone and the lens</em>
+</p>
 
 ### 9.3 Alignment requirements
 
@@ -104,15 +43,6 @@ carry them:
 - the phone rest, specific to the phone, supports the phone's lower edge at one point, so a different phone
   needs only this part redesigned.
 
-<p align="center">
-  <img src="figures/camera-support.png" width="500" style="max-width: 90%"
-       alt="Lens cradle and phone rest on the imaging rail: two collars on the lens barrel, each on a pair of
-       inclined screws in a yoke bolted to the cradle shoe, a retaining band around the barrel beside each
-       yoke, and the phone hanging from the lens with its lower edge on the rest arm">
-  <br>
-  <em>Fig. 14. Lens cradle and phone rest on the imaging rail, with the phone and the lens</em>
-</p>
-
 The body is located by six contacts and no more, so adjusting one station does not strain the lens mount:
 
 - four screw tips, two at each station, fix the lens axis in $x$ and $z$ at both stations, and so its
@@ -127,10 +57,6 @@ adjustment needs. Holding the lens, not the phone, takes the lens weight off the
 about 1.3 N in shear (calculated), against roughly 170 N·mm of bending if the lens were cantilevered from the
 phone.
 
-The model is `src/schlieren/parts/camera_support.py`. It holds the printed parts, with their fits, pockets,
-fillets, and wall thicknesses, and checks contacts, clearances, and the lens and band loads; purchased
-hardware is envelopes or vendor models.
-
 ### 9.5 Lens cradle
 
 The cradle is five printed parts and two bands. Two split collars clamp the barrel; two yokes carry the
@@ -140,45 +66,32 @@ adjusting screws; one shoe straddles the rail and carries both yokes.
 
 Each collar is a thin ring on the barrel with a clamp ear on top and a flat pad platform at each screw:
 
-- the aft collar centered about 24 mm from the lens aft end, which leaves finger room for its thumb nuts ahead
-  of the phone; the fore collar centered about 96.5 mm from the aft end, with its front face about 3 mm behind
-  the focus ring; about 72.5 mm between them;
-- 12 mm wide, with a 3 mm wall around a bore of 37.3 mm, the measured 37.0 mm barrel plus a 0.3 mm diametral
-  allowance, so a collar is 43.3 mm across; the wall is thin because the pad platforms carry the local
-  thickness; the pad loads are a few newtons, so stiffness is not limiting;
-- the ear takes the common M3 split-clamp hardware with the rail shoe's split and ear thicknesses: the screw
-  passes through the thin ear, and the hex nut is captured in a pocket in the thicker ear across the split,
-  open to the outside, with a roof of at least 1.5 mm over it; the screw axis stands 4.25 mm above the ring
-  top, so the screw head clears the ear's root fillet; the printed collar has the thin ear on its left, seen
-  from the aft end looking forward; each collar is installed turned half a turn about the vertical axis, which
-  puts the screw ear and head on the outboard (right) side, facing away from the source rail for the hex key;
-- inside corners, the ear and pad platform roots, are filleted at 2 mm for stress control; the outside
-  corners and the outer edges of both ring ends at 1 mm, for the fingers; the faces of the split stay sharp so
-  that the gap stays fixed.
+- the aft collar sits far enough ahead of the phone to leave finger room for its thumb nuts, and the fore
+  collar just behind the focus ring, about 72.5 mm apart;
+- the ring wall is thin because the pad platforms carry the local thickness, and the pad loads are only a few
+  newtons, so stiffness is not limiting;
+- the ear takes the common M3 split-clamp screw and nut, with the nut captured in a pocket in the ear across
+  the split from the screw head;
+- each collar is installed with the screw head outboard (right), facing away from the source rail for the hex
+  key;
+- inside corners are filleted against stress and outside ones rounded for the fingers, while the faces of the
+  split stay sharp so that the gap stays fixed.
 
-The two collars are the same part except that the aft collar's printed left pad is a rod seat in place of a
-flat bearing insert (below). Installed turned half a turn, it is the aft collar's right, outboard pad.
+The two collars are the same part except that one pad of the aft collar, the outboard one as installed, is a
+rod seat in place of a flat bearing insert (below).
 
 #### Pads and pockets
 
-Each screw tip bears on a flat pad on the collar, tangent to the ring at the screw: the pad face stands one
-bearing-insert thickness outside the ring, and the pocket floor is tangent to the ring's outside. Each pad
-sits in a pocket with a rim around it, so a ball end that wanders reaches a wall instead of the edge of the
-pad:
+Each screw tip bears on a flat pad on the collar, tangent to the ring at the screw. Each pad sits in a pocket
+with a rim around it, so a ball end that wanders reaches a wall instead of the edge of the pad:
 
 - Three pads are flat bearing inserts, the 10 × 5 × 2 mm N52 bar magnets, set with the 10 mm side across the
-  rail, bonded with low-viscosity CA wicked in, into pockets 0.2 mm larger across each dimension (0.1 mm per
-  side, the allowance every printed bearing-insert pocket in the design uses).
-- The fourth, at the aft right (outboard) screw, is a groove between two dowel pins of 3 mm diameter and 10 mm
-  length, lying across the rail on the pocket floor. The ball sits between them, free to slide across the rail
-  but not along it. A printed rib 1.0 mm high and about 1.7 mm wide runs between the pins along the pocket,
-  and each pin lies against its top corner: the rib sets the pins' spacing (4.5 mm between axes) and keeps
-  them parallel, so bonding them needs no spacer. The ball stays 1.0 mm clear of the rib.
-- The rim stands 0.8 mm above the pad face. The ball-tip screw's end face is 1.2 mm behind the ball apex, so
-  the rim stays below it.
-- Above the pad face the pocket opens outward by 0.23 mm per side, so that the rim edge stops the ball apex 1
-  mm short of the pad edge, the margin the travel limits below assume. The walls around the pockets are 1.5
-  mm.
+  rail and bonded into their pockets with low-viscosity CA wicked in.
+- The fourth, at the aft right (outboard) screw, is a groove between two 3 × 10 mm dowel pins lying across the
+  rail on the pocket floor. The ball sits between them, free to slide across the rail but not along it. A
+  printed rib between the pins sets their spacing and keeps them parallel, so bonding them needs no spacer.
+- The rim is low enough to stay below the end face of the screw, and is opened out above the pad face so that
+  it stops the ball apex 1 mm short of the pad edge, the margin the travel limits below assume.
 
 The two screws of a station are at right angles, so advancing one slides the collar across the other's pad by
 the same distance. Pad size, not screw travel, limits the adjustment. Calculated, keeping each ball 1 mm
@@ -191,24 +104,19 @@ inside the pad edges, which the rim enforces:
 | Lens tilt, pitch or yaw              | about ±2°                   |
 | One turn of both screws of a station | about 1.1 mm, or about 0.9° |
 
-The tilt limit comes from the 5 mm side of the pads, on the pads that slide along the rail as the lens yaws
-about the groove. These ranges cover the alignment tolerances and the
-expected build errors.
+The tilt limit comes from the short side of the pads, on the pads that slide along the rail as the lens yaws
+about the groove. These ranges cover the alignment tolerances and the expected build errors.
 
 #### Yokes
 
-Each yoke is one printed part, 14 mm thick along the rail, in the shape of a T with an inclined arm either
-side, printed on its side so that every layer lies in the plane of the loads:
+Each yoke is one printed part, a T with an inclined arm either side, printed on its side so that every layer
+lies in the plane of the loads:
 
-- a column 20 mm wide, the width of the rail, rising from the shoe to a crossbar 10 mm thick whose top stands
-  13 mm below the bottom of the collar, clear of the thumb nuts;
-- each arm is a slab 10.5 mm thick, square to its screw; its lens-side face carries the insert and runs down
-  to the crossbar top; its back face runs down to the crossbar underside, so there is no stub or step;
-- fillets of 5 mm at the column root, 4 mm where the arm blends into the crossbar, and 2 mm around the outer
-  arm corners;
-- each arm holds a heat-set insert in a 6.4 mm hole from the lens-side face
-  with the flange recessed flush; the wall around each insert and its flange recess is at least 2.9 mm, and a
-  5.5 mm bore carries on through the back of the arm for the screw and its hex key.
+- a column the width of the rail rises from the shoe to a crossbar that stands well below the collar, clear of
+  the thumb nuts;
+- each arm is square to its screw and holds a heat-set insert from its lens-side face, with the flange
+  recessed flush and a bore through the back of the arm for the screw and its hex key;
+- the column root, where the arm blends into the crossbar, and the outer arm corners are filleted.
 
 Under the adjuster reactions of about 8 N the crossbar root sees about 0.6 MPa and the arm tip moves about
 0.01 mm (calculated, with a PLA modulus of about 3000 MPa assumed), so stiffness and strength are not
@@ -216,18 +124,14 @@ limiting; the fillets are margin.
 
 #### Shoe and joint
 
-The shoe's lower section is that of the common rail shoe: a
-20.4 mm rail opening, 5 mm side walls, 18 mm skirts, a 5 mm deck, and 2 mm rounded outside corners. M5
-clearance holes cross the skirts at rail mid-height for the side-channel screws, two of them 36 mm apart
-midway between the collars. The shoe extends 9 mm beyond each collar face, so it is symmetric about the middle
-of the two stations. Each yoke is bolted to the deck, so that it prints on its side and the shoe prints
-without supports:
+The shoe's lower section is that of the common rail shoe, with two side-channel screws midway between the
+collars. It is symmetric about the middle of the two stations. Each yoke is bolted to the deck, so that it
+prints on its side and the shoe prints without supports:
 
-- one 90° countersunk M5 screw from the underside of the deck, on the rail centerline, with its head flush
-  with the underside, into a heat-set insert in the column foot, with the insert's flange bearing on the deck;
-- two straight walls on the deck across the rail, ahead of and behind the column, 1.6 mm thick and 3 mm high,
-  with 0.2 mm clearance to the column faces; they locate the yoke along the rail and stop it twisting;
-- the screw ends inside the insert with about 5 mm of engagement.
+- one countersunk M5 screw from the underside of the deck, on the rail centerline, with its head flush, into a
+  heat-set insert in the column foot, with the insert's flange bearing on the deck;
+- two low walls on the deck across the rail, ahead of and behind the column, locate the yoke along the rail
+  and stop it twisting.
 
 The fitting and removal sequence is set by the bands.
 
@@ -236,22 +140,15 @@ The fitting and removal sequence is set by the bands.
 The phone hangs from the lens with its body to the outboard side of the optical axis. Its weight, centered
 about 43 mm from the lens axis, would turn the lens in its collars. The phone rest stops that: the phone's
 lower long edge sits on one dowel pin lying along the rail, about 100 mm outboard of the axis, on the arm of a
-short printed shoe of its own. The shoe's lower section is that of the cradle shoe, with a single pair of M5
-clearance holes for the side-channel screw.
+short printed shoe of its own. The shoe's lower section is that of the cradle shoe, with a single
+side-channel screw station.
 
-- The shoe is 22 mm long and centered under the rod. The arm runs across the rail from the shoe's outboard
-  wall to 8 mm beyond the rod, 10 mm deep and as long as the shoe. The rod lies half sunk in a half-round seat
-  in its top, with 0.1 mm radial clearance, and is bonded with low-viscosity CA wicked in.
+- The shoe is centered under the rod, and its arm runs outboard as long as the shoe. The rod lies half sunk in
+  a half-round seat in the arm top and is bonded with low-viscosity CA wicked in.
 - The part is printed on its side, like the yokes: it is one profile in the plane of the load, extruded along
-  the rail, so every layer is that profile and the arm needs no bridge or support. Only the side-channel screw
-  bores are horizontal. The shoe's vertical corners on the arm side are left sharp, where the arm joins the
-  wall.
-- The arm's inside corners are filleted against stress: 3 mm under the arm where it meets the shoe wall, the
-  largest because it takes the bending, and 2 mm where the arm top steps up from the deck. The outside corners
-  at the tip and the step are rounded 2 mm, and the seat edges 0.5 mm. The arm is kept 10 mm deep so that the
-  root fillet stays at least 1 mm above the side-channel screw head on the outside of the skirt.
-
-- With the measured 60.6 mm camera-axis height, the phone's lower edge is about 11.75 mm above the rail top.
+  the rail, so the arm needs no bridge or support.
+- The arm's inside corners are filleted against stress, most generously where it meets the shoe wall and
+  takes the bending, while keeping clear of the side-channel screw head below.
 - The rest carries about 1.0 N (calculated, same assumptions as the contact loads on the retaining bands). It
   matters to the cradle, because it keeps the fore pad load from falling toward zero.
 - The rest is fixed. Raising or lowering the aft collar rolls the phone slightly about the lens axis, which
@@ -266,16 +163,11 @@ its yoke arm, with a thumb nut threadlocked mid-screw as a handwheel.
 
 Hardware:
 
-- McMaster 93339A252, M5 × 0.8 × 25 mm ball-tip set screws: alloy steel, 25.0 mm overall including the ball,
-  2.5 mm hex socket, and a 3.0 mm ball (ball size from the vendor model, `cad/vendor/McMaster-93339A252.step`;
-  drawing `docs/reference/McMaster-93339A252.gif`)
-- McMaster 94459A797, M5 flanged heat-set inserts: 6.73 mm long overall, with a 7.92 mm flange 1.02 mm thick,
-  a 7.11 mm knurled body, and a 6.32 mm pilot (drawing `docs/reference/McMaster-94459A797.gif`; vendor model
-  `cad/vendor/McMaster-94459A797.step`); the drawing calls for a 6.40 mm hole and at least 6.48 mm of
-  material; each is set from the lens-side face of its arm, flange outward and recessed, so the screw's
-  reaction presses it into its hole; two more are set in the yoke feet for the joint screws
-- McMaster 92125A208, M5 × 0.8 × 10 mm 18-8 stainless hex-drive flat-head screws (90°, 10 mm head), two for
-  the yoke joints
+- McMaster 93339A252, M5 × 0.8 × 25 mm ball-tip set screws, alloy steel, 2.5 mm hex socket
+- McMaster 94459A797, M5 flanged heat-set inserts: each is set from the lens-side face of its arm, flange
+  outward and recessed, so the screw's reaction presses it into its hole; two more are set in the yoke feet
+  for the joint screws
+- McMaster 92125A208, M5 × 0.8 × 10 mm 18-8 stainless hex-drive flat-head screws, two for the yoke joints
 - McMaster 92815A202, M5 thumb nuts used as threadlocked mid-screw handwheels
 - Loctite 271, McMaster 91458A160
 - McMaster 8915N111 heat-set insert installation tip set (M5 tip), on a Hakko iron
@@ -303,10 +195,10 @@ fore pair's load, about 1.3 N unaided, and a sideways nudge unseats a pad when i
 pair. The alloy-steel screw tips are attracted to the magnetic bearing inserts, which adds some preload; it is
 not relied upon until measured.
 
-Each band is an endless O-ring, 2 mm in section, of oil-resistant 70A Buna-N with an inside diameter of about
-40 mm, lying around the bare barrel beside its yoke on the side toward the other collar, 11.8 mm from the
-collar's center. Its two legs run down inboard of the thumb nuts to a peg on the center of the yoke's crossbar
-face. The peg has a 4 mm stem and a 6 mm lip; the band lies on the stem under the lip.
+Each band is an endless O-ring (McMaster 9262K203, oil-resistant 70A Buna-N, 2 mm section, 40 mm inside
+diameter), lying around the bare barrel beside its yoke on the side toward the other collar. Its two legs run
+down inboard of the thumb nuts to a lipped peg on the center of the yoke's crossbar face, and the band lies on
+the peg under the lip.
 
 - The band acts on the barrel, which the collar's clamp carries to the pads, exactly as it carries the lens
   weight. The band needs no groove on the collar and settles into the plane through the peg.
@@ -315,7 +207,7 @@ face. The peg has a 4 mm stem and a 6 mm lip; the band lies on the stem under th
 - With one band beside each yoke, between the collars, each pad pair receives the hold-down of 5 N in total
   from the two bands (calculated), about 4.2 N from its own band and about 0.8 N from the other. That raises
   the tap threshold at the fore end to roughly 14 N.
-- The legs clear the thumb nuts by more than 5 mm, so the band stays out of the way of the fingers.
+- The legs pass well clear of the thumb nuts, so the band stays out of the way of the fingers.
 - To fit, slide the bands over the front of the lens onto the bare barrel before clamping the collars on;
   refitting one afterwards means stretching it around the other collar and its ear. A band stays on the lens
   when the lens is lifted out with the peg end unhooked.

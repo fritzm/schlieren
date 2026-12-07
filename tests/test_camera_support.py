@@ -125,14 +125,10 @@ class LensCradleTests(unittest.TestCase):
     def yokes(cls):
         return [build_cradle_yoke(cls.p, station) for station in cls.p.stations]
 
-    @shared
-    def parts_with_cutoff(cls):
-        return parts_by_name(build_camera_support_assembly(cls.p))
-
     @classmethod
     def setUpClass(cls):
         cls.p = CameraSupportParameters()
-        cls.assembly = build_camera_support_assembly(cls.p, include_cutoff=False)
+        cls.assembly = build_camera_support_assembly(cls.p)
         cls.parts = parts_by_name(cls.assembly)
 
     def test_collars_sit_on_the_clampable_barrel_clear_of_the_focus_ring(self):
@@ -548,6 +544,7 @@ class LensCradleTests(unittest.TestCase):
             self.assertFalse(part.is_inside((0, part.center().Y, -10)))
 
     def test_cradle_groups_its_parts_and_shares_one_yoke_assembly(self):
+        self.assertEqual(self.assembly.label, "Lens cradle and phone rest")
         top = children_by_label(self.assembly)
         self.assertLessEqual({"Lens cradle", "Phone rest", "Phone", "Telephoto lens"}, set(top))
         cradle = children_by_label(top["Lens cradle"])
@@ -593,7 +590,7 @@ class LensCradleTests(unittest.TestCase):
 
     def test_side_screws_are_default_and_cross_the_rest_at_its_clamp_station(self):
         p = self.p
-        plain = build_camera_support_assembly(p, include_cutoff=False, side_screws=False)
+        plain = build_camera_support_assembly(p, side_screws=False)
         labels = {part.label for part in leaves(plain)}
         self.assertFalse(any(label.startswith("Phone rest side screw") for label in labels))
         parts = self.parts
@@ -698,16 +695,15 @@ class LensCradleTests(unittest.TestCase):
                 self.assertGreater(bounded_distance(nut, yoke, 4.0), 4.0)
 
     @slow
-    def test_parts_clear_each_other_and_the_cutoff_station(self):
-        own = set(self.parts)
-        parts = self.parts_with_cutoff
+    def test_parts_clear_each_other(self):
         printed = ("Cradle shoe", "Aft yoke", "Fore yoke", "Phone rest", "Aft collar", "Fore collar")
         let_in = (" screw", " bearing insert", " rod")  # Threaded into, or let into, a printed part.
         optics = {"Lens body", "Focus ring"}
-        for a, b in near_pairs_among(parts.values()):
-            labels = (a.label, b.label)
-            if not own.intersection(labels) or "Optical axis" in labels or set(labels) == optics:
-                continue  # The cutoff station's own fits are covered by its tests.
+        names = {id(part): name for name, part in self.parts.items()}
+        for a, b in near_pairs_among(self.parts.values()):
+            labels = (names[id(a)], names[id(b)])
+            if set(labels) == optics:
+                continue
             if any(label.endswith(" insert") for label in labels):
                 # Inserts are checked in their bosses above; their knurled model is slow to intersect.
                 continue
@@ -716,8 +712,6 @@ class LensCradleTests(unittest.TestCase):
                 continue
             with self.subTest(pair=labels):
                 self.assertLess(intersect(a, b).volume, 0.01)
-        gap = parts["Rail shoe"].bounding_box().min.Y - parts["Cradle shoe"].bounding_box().max.Y
-        self.assertGreater(gap, 5.0)
 
     def test_rejects_collars_off_the_clampable_barrel(self):
         for bad in (

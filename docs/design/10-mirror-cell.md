@@ -21,8 +21,13 @@ The mirror cell is constructed from three plywood plates:
 
 The base plate (horizontal) provides structural support for the stationary plate (vertical), and mounting for
 the tripod interface.  The stationary plate is joined to the base plate by angle brackets and carries three
-fine-adjustment stations which further couple it to the mirror plate. The mirror plate carries the mirror and
-moves (tip/tilt) relative to the stationary plate.
+fine-adjustment stations which couple it to the mirror plate. The mirror plate carries the mirror and moves
+(tip/tilt) relative to the stationary plate.
+
+#### Center of gravity estimate
+
+The CAD model estimates the completed mirror cell's center of gravity at approximately 0.5 in forward of the
+geometric center of the quick-release plate, on its centerline, with a nose-down tip torque of about 0.4 N·m.
 
 ### 10.1 Base plate
 
@@ -190,7 +195,7 @@ No counterbores or pockets are specified for the RTV pads.
 
 For mirror-plate glue-up and bench-top cure, maintain centering with temporary 1/16 in shims around the
 mirror/plate gap. The use of a non-stick polyethylene-family release surface beneath the assembly is also
-recommended to prevent inadvertent bonding to the workbench from RTV creep or squeeze-out.
+recommended to prevent inadvertent bonding with the workbench.
 
 #### Front safety retainers
 
@@ -243,8 +248,3 @@ Thumb nuts make the assembly tool-free.
 felt standoff at 2 mm or more); the through-bolt size and length, the sheath material and wall, and the nuts,
 including the felt's 1/16 in in the clamp stack; and the notch clearance around the safety retainers. Measure
 a bushing bore before choosing the bolt and sheath.
-
-#### Center of gravity estimate
-
-The CAD model estimates the completed mirror cell's center of gravity at approximately 0.5 in forward of the
-geometric center of the quick-release plate, on its centerline, with a nose-down tip torque of about 0.4 N·m.

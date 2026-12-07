@@ -71,7 +71,6 @@ from schlieren.cad import (
 )
 from schlieren.hardware import MAGNET_LENGTH, MAGNET_THICKNESS, MAGNET_WIDTH
 from schlieren.palette import (
-    AXIS_RED,
     BLACK_ANODIZED,
     BLACK_OXIDE,
     BRASS,
@@ -82,7 +81,6 @@ from schlieren.palette import (
     RUBBER,
     STEEL,
 )
-from schlieren.parts.carriage import CarriageParameters, build_carriage, support_location
 from schlieren.parts.lens import LensParameters, build_lens
 from schlieren.parts.phone import PhoneParameters, build_phone
 from schlieren.parts.rail import build_rail
@@ -104,12 +102,9 @@ from schlieren.vendor_cad import (
 )
 
 YOKE_BOSS_OVERRUN = 0.5  # Arm material behind the end of the screw at nominal.
-# The stand-alone model's rail and optical-axis marker, drawn for the viewer only.
-STAND_ALONE_RAIL_LENGTH = 300.0
-STAND_ALONE_RAIL_PAST_LENS = 80.0  # Rail beyond the lens front, toward the mirror.
-AXIS_MARKER_DIAMETER = 0.8
-AXIS_MARKER_BEHIND_PHONE = 60.0
-AXIS_MARKER_PAST_LENS = 90.0
+# The stand-alone model's rail, drawn for the viewer only.
+STAND_ALONE_RAIL_LENGTH = 240.0
+STAND_ALONE_RAIL_PAST_LENS = 20.0  # Rail beyond the lens front, toward the mirror.
 LENS_TO_SPLIT_RING = 10.0  # Assumed gap, lens front to the cutoff split ring's rear face.
 
 
@@ -206,7 +201,9 @@ class CameraSupportParameters:
     locating_wall_thickness: float = 1.6  # Along the rail: four perimeters at a 0.4 mm nozzle.
     locating_wall_height: float = 3.0  # Above the deck.
     locating_clearance_per_side: float = 0.20  # Wall to column face, PLA fabrication allowance.
-    insert_hole_diameter: float = 6.40  # McMaster 94459A797 drawing.
+    # McMaster 94459A797 drawing, which also gives a 7.11 mm knurled body, a 6.32 mm pilot, and at least
+    # 6.48 mm of material.
+    insert_hole_diameter: float = 6.40
     insert_flange_thickness: float = 1.02  # McMaster 94459A797 drawing.
     insert_hole_relief: float = 1.0  # Hole depth beyond the insert, for the screw tip and melt.
     joint_screw_length: float = 10.0  # M5 countersunk, overall including the head.
@@ -1029,12 +1026,6 @@ def build_phone_rest_for_print(p: CameraSupportParameters | None = None) -> Shap
     return moved(rest, Pos(-(box.min.X + box.max.X) / 2, -(box.min.Y + box.max.Y) / 2, -box.min.Z))
 
 
-def cutoff_post_station(p: CameraSupportParameters, c) -> float:
-    """Cutoff post axis along the rail, from the back of the phone (y=0): the lens front, the assumed gap to
-    the split ring's rear face, and half the ring."""
-    return p.lens_length + LENS_TO_SPLIT_RING + c.ring_thickness / 2
-
-
 def _collar_assembly(p: CameraSupportParameters, where: str, station: float) -> Compound:
     """A collar with its clamp screw and nut and its pad magnets; the aft one also carries the groove rods.
 
@@ -1107,15 +1098,10 @@ def _lens_cradle(p: CameraSupportParameters, side_screws: bool) -> Compound:
 
 
 def build_camera_support_assembly(
-    p: CameraSupportParameters | None = None,
-    include_cutoff: bool = True,
-    side_screws: bool = True,
-    include_cassette: bool = False,
+    p: CameraSupportParameters | None = None, side_screws: bool = True
 ) -> Compound:
-    """The support on the imaging rail, with the phone and the lens and, optionally, the cutoff station.
-     side_screws adds the side-channel screws and washers that fix the cradle shoe, the phone rest, and the
-    cutoff
-    post's rail shoe to the rail; include_cassette seats the cassette in the cutoff carriage."""
+    """The support on a stretch of the imaging rail, with the phone and the lens. side_screws adds the
+    side-channel screws and washers that fix the cradle shoe and the phone rest to the rail."""
     p = p or CameraSupportParameters()
     p.validate()
     axis_z = p.optical_height
@@ -1123,28 +1109,11 @@ def build_camera_support_assembly(
     lens = build_lens(p.lens)
     rail_center = p.lens_length + STAND_ALONE_RAIL_PAST_LENS - STAND_ALONE_RAIL_LENGTH / 2
     rail = moved(build_rail(STAND_ALONE_RAIL_LENGTH), Pos(0, rail_center, 0))
-    axis = y_cylinder(
-        AXIS_MARKER_DIAMETER, 0, axis_z, -AXIS_MARKER_BEHIND_PHONE, p.lens_length + AXIS_MARKER_PAST_LENS
-    )
     children = [
         labeled(rail, "Rail", BLACK_ANODIZED),
         _lens_cradle(p, side_screws),
         _phone_rest(p, side_screws),
         place(Pos(0, 0, axis_z), phone),
         place(Pos(0, 0, axis_z), lens),
-        labeled(axis, "Optical axis", AXIS_RED),
     ]
-    support = assembly("Lens cradle and phone rest", children)
-    if not include_cutoff:
-        return support
-    c = CarriageParameters()
-    post_y = cutoff_post_station(p, c)
-    carriage = build_carriage(
-        c,
-        include_support=True,
-        include_hardware=True,
-        side_screws=side_screws,
-        include_cassette=include_cassette,
-    )
-    on_rail = Pos(0, post_y, 0) * support_location(c).inverse()
-    return assembly("Imaging rail", [support, place(on_rail, carriage)])
+    return assembly("Lens cradle and phone rest", children)

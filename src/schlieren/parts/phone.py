@@ -137,7 +137,8 @@ class PhoneParameters:
     flash_diameter: float = 6.28
     flash_depth: float = 0.5  # Display only: the flash is flush with the back glass; this is its drawn disc.
 
-    # Measured in the case
+    # Measured in the case. The camera's inset from the end is hard to caliper because of the case's shape.
+    # Mass, measured: 188.7 g bare with its glass screen protector, 238.6 g in the case.
     camera_height_above_edge: float = 60.6  # Main camera above the lower long edge.
     camera_inset_from_end: float = 34.3  # Main camera from the near short edge.
     case_depth: float = 0.540 * INCH  # Flat back of the case to its front.

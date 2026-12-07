@@ -374,6 +374,7 @@ def stationary_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
 
 
 MIRROR_PLATE_MARGIN = 10.0  # Around the plate and its diagonals.
+MIRROR_NOTE_ANGLE = 300.0  # Where the mirror note sits (degrees counterclockwise from +x).
 MIRROR_PLATE_TOP = MIRROR_PLATE_MARGIN + ORDINATE_GAP  # Sheet y of the plate's top vertex.
 
 
@@ -441,7 +442,14 @@ def mirror_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     out.append(f'<polygon class="outline" points="{points}"/>')
     circle("hole", 0.0, 0.0, p.aperture_diameter, "aperture")
     circle("hidden", 0.0, 0.0, p.mirror_diameter)
-    text(sx(8), sy(-18), f"Ø{p.mirror_diameter:g} mm mirror (dashed)", "start", SMALL_FONT_SIZE)
+    # The mirror note runs along the inside of its circle, in the clear sector between two diagonals.
+    note_radius = p.mirror_diameter / 2 - 2.5
+    x, y = (
+        sx(note_radius * cos(radians(MIRROR_NOTE_ANGLE))),
+        sy(note_radius * sin(radians(MIRROR_NOTE_ANGLE))),
+    )
+    note = f"Ø{p.mirror_diameter:g} mm mirror (dashed)"
+    text(x, y, note, size=SMALL_FONT_SIZE, turn=270 - MIRROR_NOTE_ANGLE)
     cross(0.0, 0.0)
 
     stations = {name: p.station_center(name) for name in STATIONS}
@@ -484,6 +492,10 @@ def mirror_plate_drawing_svg(p: MirrorCellParameters | None = None) -> str:
     radial(30.0, p.aperture_diameter / 2, f"{inch_figure(p.aperture_diameter / 2)} aperture radius")
     radial(150.0, radius, f"{inch_figure(radius)} to corner")
     radial(270.0, apothem, f"{inch_figure(apothem)} to trimmed edge")
+    # That end tick lies along the edge, so the target also gets a slanted one, like the aperture radius's.
+    x, y = polar(270.0, apothem)
+    dx, dy = 3 * cos(radians(60)), 3 * sin(radians(60))
+    line(x - dx, y + dy, x + dx, y - dy, "mark")
 
     out.append("</svg>")
     return "\n".join(out) + "\n"

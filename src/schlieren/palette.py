@@ -75,4 +75,3 @@ CAMERA_COVER = (0.62, 0.74, 0.80, 0.15)
 # Telephoto lens body: lighter than LENS_BLACK so it stands apart from the printed parts.
 TELEPHOTO_BARREL = (0.27, 0.27, 0.3)
 FOCUS_RING_GRAY = (0.42, 0.42, 0.45)
-AXIS_RED = (0.9, 0.1, 0.1)  # Optical-axis marker line.

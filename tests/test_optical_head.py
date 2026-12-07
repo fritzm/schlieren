@@ -151,7 +151,6 @@ class OpticalHeadTests(unittest.TestCase):
 
     def test_imaging_fixtures_do_not_carry_their_own_rail(self):
         self.assertEqual(by_label(self.imaging, "Rail"), [])
-        self.assertEqual(by_label(self.imaging, "Optical axis"), [])
 
     def test_head_has_frame_and_both_fixture_groups(self):
         self.assertEqual(
@@ -162,6 +161,20 @@ class OpticalHeadTests(unittest.TestCase):
             set(children_by_label(self.groups["Tabletop frame"])),
             {"Pivot plate assembly", "Left rail assembly", "Right rail assembly"},
         )
+
+    @slow
+    def test_camera_support_clears_the_cutoff_station(self):
+        groups = children_by_label(self.imaging)
+        support = leaves(groups.pop("Lens cradle and phone rest"))
+        (carriage,) = groups.values()
+        for s, c in near_pairs(support, leaves(carriage), INTERFERENCE_TOLERANCE):
+            if s.label.endswith("nsert"):
+                continue  # Inserts' knurled models are slow to intersect.
+            with self.subTest(pair=(s.label, c.label)):
+                self.assertLess(intersect(s, c).volume, INTERFERENCE_TOLERANCE)
+        (shoe,) = by_label(carriage, "Rail shoe")
+        (cradle,) = [leaf for leaf in support if leaf.label == "Cradle shoe"]
+        self.assertGreater(shoe.bounding_box().min.Y - cradle.bounding_box().max.Y, 5.0)
 
     @slow
     def test_source_and_imaging_fixtures_clear_each_other(self):

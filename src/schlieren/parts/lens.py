@@ -34,7 +34,15 @@ from schlieren.validation import require_positive_dimensions
 
 @dataclass(frozen=True)
 class LensParameters:
-    # Measured
+    # Measured. Also measured, and not used by the geometry:
+    # - mass about 215 g, balance point about 60 mm behind the front;
+    # - overall length, end to end, within 0.3 mm of the sum of the sections;
+    # - front clear aperture 0.845 in (the optics calculations use it; front_glass_diameter below differs);
+    # - front glass 0.5 in behind the front of the barrel at the working focus of about 3.2 m, where the focus
+    #   ring is fully forward (front_staircase_depth below differs);
+    # - rear glass clear aperture 0.471 in;
+    # - center of the rear glass 0.125 in from the camera cover with the lens seated (glass_inset below, from
+    #   the aft end of the boss, differs).
     thread_diameter: float = 17.0  # Major diameter of the 17 mm camera-standard thread.
     boss_length: float = 0.10 * INCH
     glass_inset: float = 0.05 * INCH  # Aft end of the boss to the glass optic's aft face.
