@@ -2,13 +2,14 @@
 
 import unittest
 import xml.etree.ElementTree as ET
-from math import atan2, degrees, hypot
+from math import atan2, degrees, hypot, radians
 
 from build123d import Box, Cylinder, Pos
 
 from schlieren.cad import ON_FLOOR, along_y, intersect, leaves
 from schlieren.parts.mirror_cell import (
     INCH,
+    RETAINER_FACES,
     STATIONS,
     MirrorCellParameters,
     build_base_plate,
@@ -38,7 +39,6 @@ from schlieren.vendor_cad import (
     KOZAK_TS250_LENGTH,
     MCMASTER_8681N11_WIDTH,
     MCMASTER_91131A028_HEIGHT,
-    MCMASTER_91555A101_HEAD_HEIGHT,
 )
 
 TOLERANCE = 1e-3  # mm
@@ -121,7 +121,7 @@ class MirrorCellTests(unittest.TestCase):
         self.assertAlmostEqual(stationary.size.Z, 11.0 * INCH, delta=TOLERANCE)
         self.assertAlmostEqual(stationary.size.Y, 0.5 * INCH, delta=TOLERANCE)
         self.assertAlmostEqual(stationary.max.Y, 4.0 * INCH, delta=TOLERANCE)
-        self.assertAlmostEqual(self.box("Mirror plate").size.Y, 0.75 * INCH, delta=TOLERANCE)
+        self.assertAlmostEqual(self.box("Mirror plate").size.Y, 0.713 * INCH, delta=TOLERANCE)  # Measured.
         self.assertAlmostEqual(
             p.base_depth - stationary.max.Y, 3.0 * INCH, delta=TOLERANCE
         )  # Base behind the plate.
@@ -375,9 +375,8 @@ class MirrorCellTests(unittest.TestCase):
     def test_mirror_back_is_flush_with_the_plate_rear_face(self):
         mirror, plate = self.box("Mirror"), self.box("Mirror plate")
         self.assertAlmostEqual(mirror.max.Y, plate.max.Y, delta=TOLERANCE)
-        self.assertAlmostEqual(
-            plate.min.Y - mirror.min.Y, -(19.05 - 18.0), delta=TOLERANCE
-        )  # Front recessed 1.05 mm.
+        # Measured thicknesses: the front is recessed 0.008 in.
+        self.assertAlmostEqual(mirror.min.Y - plate.min.Y, (0.713 - 0.705) * INCH, delta=TOLERANCE)
 
     def test_stations_lie_on_three_axes_120_degrees_apart(self):
         p = self.p
@@ -570,82 +569,137 @@ class MirrorCellTests(unittest.TestCase):
                 )
                 self.assertLess(intersect(probe, stationary).volume, TOLERANCE)
 
-    def test_three_retainers_sit_at_the_vertices_without_an_adjuster(self):
+    def retainer_labels(self):
+        """(face, index, tab label, felt label, screw labels) of every safety retainer."""
+        for face in RETAINER_FACES:
+            for i in (1, 2, 3):
+                screws = [f"Retainer screw {face} {i}.{j}" for j in (1, 2)]
+                yield face, i, f"Retainer {face} {i}", f"Retainer felt {face} {i}", screws
+
+    def test_three_retainers_on_each_face_sit_near_the_vertices_without_an_adjuster(self):
         p = self.p
-        self.assertEqual(len(p.retainer_angles), 3)
         stations = sorted(STATIONS.values())
-        for angle in p.retainer_angles:
-            # 60° from the nearest adjuster axis, so clear of the bushings and their flanges.
-            self.assertGreater(min(abs((angle - s + 180) % 360 - 180) for s in stations), 59.0)
-        for i in range(3):
-            tab, felt = self.parts[f"Retainer {i + 1}"], self.parts[f"Retainer felt {i + 1}"]
+        for angles in (p.front_retainer_angles, p.rear_retainer_angles):
+            self.assertEqual(len(angles), 3)
+            for angle in angles:
+                # Near a vertex without an adjuster, so clear of the bushings, their flanges and the seats.
+                self.assertGreater(min(abs((angle - s + 180) % 360 - 180) for s in stations), 55.0)
+        for _, _, tab, _, _ in self.retainer_labels():
             for bushing in ("top", "left", "right"):
-                self.assertLess(intersect(tab, self.parts[f"Bushing {bushing}"]).volume, TOLERANCE)
-            # The felt stands on the plate's front face, the tab on the felt, both toward -y.
-            self.assertAlmostEqual(felt.bounding_box().max.Y, p.mirror_plate_front_y, delta=TOLERANCE)
-            self.assertAlmostEqual(tab.bounding_box().max.Y, felt.bounding_box().min.Y, delta=TOLERANCE)
+                self.assertLess(
+                    intersect(self.parts[tab], self.parts[f"Bushing {bushing}"]).volume, TOLERANCE
+                )
+
+    def test_retainer_bosses_bear_on_the_plate_and_the_felt_floats(self):
+        p = self.p
+        for face, _, tab, felt, _ in self.retainer_labels():
+            tab_box, felt_box = self.box(tab), self.box(felt)
+            if face == "front":  # Toward -y from the front face.
+                self.assertAlmostEqual(tab_box.max.Y, p.mirror_plate_front_y, delta=TOLERANCE)
+                self.assertAlmostEqual(
+                    felt_box.max.Y, p.mirror_plate_front_y - p.retainer_felt_clearance, delta=TOLERANCE
+                )
+            else:  # Toward +y from the rear face.
+                self.assertAlmostEqual(tab_box.min.Y, p.mirror_plate_rear_y, delta=TOLERANCE)
+                self.assertAlmostEqual(
+                    felt_box.min.Y, p.mirror_plate_rear_y + p.retainer_felt_clearance, delta=TOLERANCE
+                )
 
     def test_retainers_overhang_the_glass_without_touching_it(self):
         p = self.p
         glass = self.parts["Mirror"]
-        self.assertGreater(p.retainer_glass_gap, 0.5)  # Standoff of the felt from the glass edge: the recess.
+        glass_box = glass.bounding_box()
+        # About 1 mm of clearance either side, enough for the plywood's thickness and flatness variation.
+        self.assertGreater(p.front_retainer_glass_gap, 0.9)
+        self.assertGreater(p.rear_retainer_glass_gap, 0.9)
         tab = build_retainer(p)
-        self.assertAlmostEqual(
-            min(hypot(v.X, v.Y) for v in tab.vertices() if abs(v.Z) < 1e-6),
-            p.retainer_inner_radius,
-            delta=0.01,
-        )
+        body = [v for v in tab.vertices() if abs(v.Z - p.retainer_standoff) < 1e-6]
+        self.assertAlmostEqual(min(hypot(v.X, v.Y) for v in body), p.retainer_inner_radius, delta=0.01)
         self.assertAlmostEqual(
             p.mirror_diameter / 2 - p.retainer_inner_radius, p.retainer_overhang, delta=TOLERANCE
         )
         # Even with the glass shoved fully to the far side of its radial gap, the tab still covers its edge.
         self.assertGreater(p.retainer_overhang, p.rtv_gap)
-        for i in range(3):
-            for name in (f"Retainer {i + 1}", f"Retainer felt {i + 1}"):
+        for face, _, tab_label, felt_label, _ in self.retainer_labels():
+            for name in (tab_label, felt_label):
                 self.assertLess(intersect(self.parts[name], glass).volume, TOLERANCE)
-                gap = self.parts[name].bounding_box().max.Y - glass.bounding_box().min.Y
-                self.assertLess(gap, 0.0)  # Bears no closer than the recess.
+            felt = self.box(felt_label)
+            if face == "front":
+                self.assertAlmostEqual(
+                    glass_box.min.Y - felt.max.Y, p.front_retainer_glass_gap, delta=TOLERANCE
+                )
+            else:
+                self.assertAlmostEqual(
+                    felt.min.Y - glass_box.max.Y, p.rear_retainer_glass_gap, delta=TOLERANCE
+                )
 
-    def test_retainer_front_edge_is_chamfered_without_changing_the_footprint(self):
+    def test_retainer_outer_edge_is_chamfered_without_changing_the_footprint(self):
         p = self.p
         tab = build_retainer(p)
         self.assertEqual(p.retainer_chamfer, 0.5)
-        # The rear (felt) face keeps the full outline; the front face is inset by the chamfer.
-        rear = [v for v in tab.vertices() if abs(v.Z) < 1e-6]
-        front = [v for v in tab.vertices() if abs(v.Z - p.retainer_thickness) < 1e-6]
-        self.assertTrue(rear and front)
-        self.assertAlmostEqual(min(hypot(v.X, v.Y) for v in rear), p.retainer_inner_radius, delta=0.01)
+        # The body's underside keeps the full outline; its outer face is inset by the chamfer.
+        under = [v for v in tab.vertices() if abs(v.Z - p.retainer_standoff) < 1e-6]
+        outer = [v for v in tab.vertices() if abs(v.Z - p.retainer_height) < 1e-6]
+        self.assertTrue(under and outer)
+        self.assertAlmostEqual(min(hypot(v.X, v.Y) for v in under), p.retainer_inner_radius, delta=0.01)
         self.assertAlmostEqual(
-            min(hypot(v.X, v.Y) for v in front), p.retainer_inner_radius + p.retainer_chamfer, delta=0.01
+            min(hypot(v.X, v.Y) for v in outer), p.retainer_inner_radius + p.retainer_chamfer, delta=0.01
         )
-        self.assertAlmostEqual(tab.bounding_box().size.Z, p.retainer_thickness, delta=TOLERANCE)
+        self.assertAlmostEqual(tab.bounding_box().size.Z, p.retainer_height, delta=TOLERANCE)
 
     def test_retainers_stay_on_the_plate_and_screws_stay_inside_the_wood(self):
         p = self.p
-        plate = self.parts["Mirror plate"]
-        outline = plate.bounding_box()
-        for i in range(3):
-            tab = self.parts[f"Retainer {i + 1}"]
-            # The tab's outer edge stays inside the hexagon flats (here the trimmed lower edge, at the apothem).
-            self.assertLess(p.retainer_outer_radius, p.apothem - 2.0)
-            self.assertLess(tab.bounding_box().max.Z, outline.max.Z)
-            self.assertGreater(tab.bounding_box().min.Z, outline.min.Z)
-            for j in (1, 2):
-                screw = self.parts[f"Retainer screw {i + 1}.{j}"]
-                self.assertLess(screw.bounding_box().max.Y, p.mirror_plate_rear_y - 5.0)  # No breakthrough.
-                self.assertLess(intersect(screw, self.parts["Mirror"]).volume, TOLERANCE)
+        outline = self.box("Mirror plate")
+        self.assertLess(p.retainer_outer_radius, p.apothem - 2.0)  # Inside the hexagon flats.
+        for face, _, tab, _, screws in self.retainer_labels():
+            self.assertLess(self.box(tab).max.Z, outline.max.Z)
+            self.assertGreater(self.box(tab).min.Z, outline.min.Z)
+            for label in screws:
+                screw = self.box(label)
+                if face == "front":
+                    self.assertLess(screw.max.Y, p.mirror_plate_rear_y - 5.0)  # No breakthrough.
+                else:
+                    self.assertGreater(screw.min.Y, p.mirror_plate_front_y + 5.0)
+                self.assertLess(intersect(self.parts[label], self.parts["Mirror"]).volume, TOLERANCE)
 
-    def test_retainer_screw_heads_seat_on_the_tab_faces(self):
-        for i in range(3):
-            tab = self.parts[f"Retainer {i + 1}"].bounding_box()
-            for j in (1, 2):
-                screw = self.parts[f"Retainer screw {i + 1}.{j}"].bounding_box()
-                # The head's top is MCMASTER_91555A101_HEAD_HEIGHT ahead of the seat on the tab's front face.
-                self.assertAlmostEqual(screw.min.Y, tab.min.Y - MCMASTER_91555A101_HEAD_HEIGHT, delta=0.01)
+    def test_retainer_screw_heads_sit_in_counterbores_below_the_tab_faces(self):
+        p = self.p
+        for face, _, tab_label, _, screws in self.retainer_labels():
+            tab = self.box(tab_label)
+            for label in screws:
+                screw = self.box(label)
+                if face == "front":
+                    self.assertAlmostEqual(screw.min.Y, tab.min.Y + p.retainer_head_recess, delta=0.01)
+                else:
+                    self.assertAlmostEqual(screw.max.Y, tab.max.Y - p.retainer_head_recess, delta=0.01)
+
+    def test_front_and_rear_retainer_screws_interleave(self):
+        p = self.p
+
+        def screw_angles(angles):
+            return [degrees(atan2(z, x)) for a in angles for x, z in p.retainer_screw_points(a)]
+
+        front, rear = screw_angles(p.front_retainer_angles), screw_angles(p.rear_retainer_angles)
+        # Evenly interleaved: each rear screw half a tab's screw pitch from its nearest front screw.
+        half_pitch = p.retainer_screw_spacing / 2
+        for r in rear:
+            nearest = min(abs((r - f + 180) % 360 - 180) for f in front)
+            self.assertAlmostEqual(radians(nearest) * p.retainer_screw_radius, half_pitch, delta=0.01)
+        # The pilots from the two faces overlap in depth, so they must be well apart.
+        self.assertGreater(2 * p.retainer_screw_hole_depth, p.mirror_plate_thickness)
+        self.assertGreater(half_pitch, 2 * p.retainer_screw_diameter)
+
+    def test_rear_retainers_clear_the_stationary_plate(self):
+        p = self.p
+        self.assertGreater(p.rear_retainer_clearance, 8.0)
+        for face, _, tab, _, screws in self.retainer_labels():
+            if face == "rear":
+                for label in (tab, *screws):
+                    self.assertLess(self.box(label).max.Y, p.stationary_plate_front_y - 8.0)
 
     def test_retainer_screws_lie_in_the_ring_between_the_aperture_and_the_flats(self):
         p = self.p
-        for angle in p.retainer_angles:
+        for angle in p.front_retainer_angles + p.rear_retainer_angles:
             for x, z in p.retainer_screw_points(angle):
                 radius = hypot(x, z)
                 self.assertAlmostEqual(radius, p.retainer_screw_radius, delta=TOLERANCE)

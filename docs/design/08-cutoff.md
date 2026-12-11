@@ -11,7 +11,7 @@ The carriage model is `src/schlieren/parts/carriage.py`; the cassette blank and 
        with its eight retaining screws, driven and spring plungers, FAS100 adjuster, and cassette with clamp
        bars">
   <br>
-  <em>Fig. 12. Cutoff carriage with a seated cassette: guide frame, keeper frame and its retaining screws,
+  <em>Fig. 14. Cutoff carriage with a seated cassette: guide frame, keeper frame and its retaining screws,
     driven and spring plungers, and the FAS100 fine adjuster</em>
 </p>
 
@@ -302,7 +302,7 @@ Cassette variants, all built on the common blank:
   <img src="figures/cassette.png" width="400" style="max-width: 90%"
        alt="Assembled cassette: 64 mm base with 24 mm aperture, two clamp bars with screws, washers and nuts">
   <br>
-  <em>Fig. 13. Cassette blank with its two clamp bars and hardware</em>
+  <em>Fig. 15. Cassette blank with its two clamp bars and hardware</em>
 </p>
 
 The common cassette blank carries one opposed pair of integral filament cleats on the front / non-datum face,
@@ -374,7 +374,7 @@ zone, are relieved to clear them.
 ### 8.8 Fine wire
 
 The dark-field filament set is enameled copper magnet wire in three readily available AWG sizes: 44, 34 and
-30. Their diameters and experimental roles are in the return beam and cutoff section of the optical layout.
+30. Their diameters and experimental roles are in the schlieren relay section of the optical layout.
 
 The common cassette blank's cleat pair, described under the common cassette, is the quick-change
 mounting for these wires and for dark sewing thread or other fibers. Apply only modest tension, particularly
@@ -386,5 +386,4 @@ span approximately on the aperture centerline.
 Filter material is cut from the Roscolux 3 × 6 in Designer Color Selector, which provides more useful material
 per color than very small swatches.
 
-The use of the filters for color schlieren is described in the return beam and cutoff section of the optical
-layout.
+The use of the filters for color schlieren is described in the schlieren relay section of the optical layout.

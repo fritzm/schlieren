@@ -10,7 +10,7 @@ illumination cone. The model is `src/schlieren/parts/light_source.py`.
        alt="Light source on its TR50/M post and rail shoe: pin-fin heatsink and LED cap behind the SMR1/M,
        with the SM1V05, SM1L03, and iris ahead of it">
   <br>
-  <em>Fig. 5. Light source on its post and rail shoe</em>
+  <em>Fig. 7. Light source on its post and rail shoe</em>
 </p>
 
 ### 5.1 Assembly and stack order
@@ -29,7 +29,7 @@ From the LED toward the slit:
        alt="Light source with the SMR1/M, SM1V05, SM1L03, and iris cut along the optical axis, and the
        heatsink, cap, star board with LED, and condenser lens shown whole">
   <br>
-  <em>Fig. 6. Light-source cutaway, showing internal position of LED carrier and condensing lens</em>
+  <em>Fig. 8. Light-source cutaway, showing internal position of LED carrier and condensing lens</em>
 </p>
 
 The LED modules and the condenser lens holder share opposite sides of the SMR1/M mount thread. The module
@@ -98,7 +98,7 @@ lattice:
        alt="Plan view from the LED side of the cap, the 20 mm star board, and the heatsink pins, with the M3,
        M2, and lead holes and their positions">
   <br>
-  <em>Fig. 7. Cap and heatsink hole layout, seen from the LED side.  Grey: heatsink; orange: cap; blue:
+  <em>Fig. 9. Cap and heatsink hole layout, seen from the LED side.  Grey: heatsink; orange: cap; blue:
   20 mm star; red: M3 hardware; green: M2 hardware</em>
 </p>
 
@@ -127,7 +127,7 @@ model for these is `src/schlieren/parts/led_drill_fixture.py`.
        alt="Two printed drilling setups side by side: the short cap nest with its bushing plate, and the tall
        heatsink nest, open at the sides, with its bushing plate">
   <br>
-  <em>Fig. 8. Drilling fixtures: bushing plate on the cap nest (left) and on the heatsink nest (right)</em>
+  <em>Fig. 10. Drilling fixtures: bushing plate on the cap nest (left) and on the heatsink nest (right)</em>
 </p>
 
 A single **bushing plate** serves both parts, so the lead exit holes and the M3 holes that fix the
@@ -179,8 +179,8 @@ The plate carries all seven bushings for both parts, but the M2 positions are no
 
 ### 5.3 Condenser stack and focus
 
-The condenser's optical design (conjugates, magnification, iris setting, and the prescription) is in the
-condenser and iris section of the optical layout, and the field lens's in its slit and field lens section.
+The optical design of the condenser and the field lens (conjugates, magnification, iris setting, and the
+prescription) is in the source illumination section of the optical layout.
 This section holds the stack that fixes the iris-to-slit distance and the focus adjustment.
 
 The iris-to-slit distance follows from the stack: the leaves of the

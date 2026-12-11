@@ -11,14 +11,14 @@ printed PLA lateral bracket.  The model is `src/schlieren/parts/camera_support.p
        inclined screws in a yoke bolted to the cradle shoe, a retaining band around the barrel beside each
        yoke, and the phone hanging from the lens with its lower edge on the rest arm">
   <br>
-  <em>Fig. 14. Lens cradle and phone rest on the imaging rail, with the phone and the lens</em>
+  <em>Fig. 16. Lens cradle and phone rest on the imaging rail, with the phone and the lens</em>
 </p>
 
 ### 9.1 Alignment requirements
 
-The beam geometry at the telephoto, and the vignetting limit set by its rear glass, are in the telephoto and
-camera optics section of the optical layout. The resulting tolerances on the camera and lens as one body are
-calculated from it. **Provisional:** they rest on the assumed values listed there.
+The beam geometry at the telephoto, and the vignetting limits set by its rear glass and the camera's pupil,
+are in the camera imaging section of the optical layout. The resulting tolerances on the camera and lens as
+one body are calculated from it. **Provisional:** they rest on the assumed values listed there.
 
 - centering on the beam: about ±3.5 mm along the slit direction and ±7 mm across it, before the beam footprint
   reaches the edge of the front aperture (calculated from the 21.5 mm clear aperture). The phone pupil

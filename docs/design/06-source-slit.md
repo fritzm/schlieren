@@ -28,7 +28,7 @@ Measured physical blade dimensions:
 The blade has a slot at mid-length and a notch in each end, approximated in the CAD from a photograph (about
 ±0.3 mm); the slit and cassette fixtures do not rely on them. The CAD model is `parts/razor_blade.py`.
 
-The working slit widths are in the slit and field lens section of the optical layout.
+The working slit widths are in the schlieren relay section of the optical layout.
 
 Each blade lies on its fold, flat on its seat, the stage table or the pedestal, cutting edge toward the slit
 and overhanging the seat edge by 2.9 mm. The fold's outer layers stand 0.38 mm proud of the plate's faces, so
@@ -65,7 +65,7 @@ light-source side of the blades. The source cone is ±2° about the chief ray an
        alt="Stage slit head from the mirror side: the stage plate, the linear stage with its micrometer, the
        pedestal, the two blades with their toe bars, and the baffle on the spigot, on the post and rail shoe">
   <br>
-  <em>Fig. 9. Stage slit head and baffle on its post and rail shoe, seen from the mirror side: the
+  <em>Fig. 11. Stage slit head and baffle on its post and rail shoe, seen from the mirror side: the
     movable blade on the stage table, the stationary blade on the pedestal, a toe bar over each, and the
     micrometer up</em>
 </p>
@@ -76,7 +76,7 @@ light-source side of the blades. The source cone is ±2° about the chief ray an
 - the slit is 0.2 mm in the model, within the working range.
 
 There is no centering stage. Only the movable blade moves, so a width change shifts the slit center by half
-the change; the effect on the illumination is in the slit and field lens section of the optical layout.
+the change; the effect on the illumination is in the source illumination section of the optical layout.
 
 Slit setup:
 
@@ -193,7 +193,7 @@ from the spigot out, so the posts, shoes, and optical-mechanical rings of the ot
        screw, the slit through the near rib, the net of crossed vanes, and the far rib, without the foil
        wrap">
   <br>
-  <em>Fig. 10. Baffle on the plate's spigot, seen from the source side, without its foil wrap: clamp ring,
+  <em>Fig. 12. Baffle on the plate's spigot, seen from the source side, without its foil wrap: clamp ring,
     near rib, net, far rib</em>
 </p>
 

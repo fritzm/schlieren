@@ -9,7 +9,7 @@ and budget-conscious alternative to an optical bench or breadboard.  The model i
        alt="Tabletop frame: two 2020 rails pivoted on the plywood front pivot plate under their pivot lugs and
        yaw clamps, each with a rear rail-support block">
   <br>
-  <em>Fig. 2. Tabletop frame: rails, front pivot plate with pivots and yaw clamps, and rear support
+  <em>Fig. 4. Tabletop frame: rails, front pivot plate with pivots and yaw clamps, and rear support
       blocks</em>
 </p>
 
@@ -63,7 +63,7 @@ bolt locations at approximately:
        holes, dimensioned in x from the plate centerline and in y from the aft edge, with the mirror-facing
        edge at the top">
   <br>
-  <em>Fig. 3. Drilling template for the front pivot plate, in plate coordinates</em>
+  <em>Fig. 5. Drilling template for the front pivot plate, in plate coordinates</em>
 </p>
 
 With 40 mm bolt spacing and 90 mm pivot-to-clamp distance, the achievable yaw adjustment range of each rail is

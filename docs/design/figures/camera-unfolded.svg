@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="404" viewBox="0 0 1000 404" role="img" aria-label="Camera imaging unfolded">
+<style>
+rect.bg { fill: #fff; }
+text { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #1b2127; }
+.m { fill: #5a6670; }
+.s { font-size: 10px; fill: #5a6670; }
+.ax { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 6 3; opacity: .55; fill: none; }
+.pl { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; fill: none; }
+.part { stroke: #1b2127; stroke-width: 1.4; fill: none; }
+.stop { stroke: #1b2127; stroke-width: 2.2; fill: none; }
+.mirror { stroke: #1b2127; stroke-width: 3; fill: none; }
+.glass { stroke: #1b2127; stroke-width: 1.4; fill: #cfd5da; fill-opacity: .55; }
+.dim { stroke: #5a6670; stroke-width: 1; fill: none; }
+.lead { stroke: #5a6670; stroke-width: .8; fill: none; }
+.b-axis { fill: #0d7d8c; fill-opacity: .22; stroke: #0d7d8c; stroke-width: .8; }
+.b-edge { fill: #b5651d; fill-opacity: .20; stroke: #b5651d; stroke-width: .8; }
+.f-axis { fill: #0d7d8c; fill-opacity: .10; stroke: #0d7d8c; stroke-width: .8; }
+.f-edge { fill: #b5651d; fill-opacity: .07; stroke: #b5651d; stroke-width: .8; }
+.r-axis { stroke: #0d7d8c; stroke-width: 1.2; fill: none; }
+.chief { stroke: #b5651d; stroke-width: 1.1; stroke-dasharray: 5 3; fill: none; }
+.virt { stroke: #5a6670; stroke-width: .9; stroke-dasharray: 2 2; fill: none; }
+.img { stroke: #b5651d; stroke-width: 3; }
+.shoulder { stroke: #b5651d; stroke-width: 3; opacity: .35; }
+.dev { stroke: #a4262c; stroke-width: 1.5; fill: none; }
+.dev-img { fill: none; stroke: #a4262c; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.test { fill: #8a96a0; fill-opacity: .10; stroke: #8a96a0; stroke-width: .9; stroke-dasharray: 4 3; }
+.blade { fill: #8a96a0; fill-opacity: .55; stroke: #1b2127; stroke-width: 1; }
+.barrel { fill: #8a96a0; fill-opacity: .06; stroke: #8a96a0; stroke-width: 1; }
+.inset { fill: #fff; stroke: #8a96a0; stroke-width: .9; }
+.slitimg { fill: #b5651d; fill-opacity: .55; stroke: #b5651d; stroke-width: .8; }
+</style>
+<rect class="bg" width="1000" height="404"/>
+<line class="ax" x1="30" y1="140" x2="800" y2="140"/>
+<rect class="barrel" x="370.8" y="66" width="292.8" height="148"/>
+<rect class="barrel" x="663.8" y="80" width="70" height="120"/>
+<polygon class="b-edge" points="46,50 270,118 270,162"/>
+<polygon class="b-edge" points="270,162 270,118 402,124.6 402,169.4"/>
+<polygon class="b-edge" points="402,169.4 402,124.6 660,140.4 660,146.7"/>
+<polygon class="b-edge" points="660,146.7 660,140.4 669.6,144 669.6,150.2"/>
+<polygon class="b-edge" points="669.6,147.4 669.6,144 676.6,144 717.8,162 676.6,147.4"/>
+<polygon class="b-edge" points="46,230 270,118 270,162"/>
+<polygon class="b-edge" points="270,162 270,118 402,110.6 402,155.4"/>
+<polygon class="b-edge" points="402,155.4 402,110.6 660,133.3 660,139.6"/>
+<polygon class="b-edge" points="660,139.6 660,133.3 669.6,129.8 669.6,136"/>
+<polygon class="b-edge" points="669.6,136 669.6,132.6 676.6,132.6 717.8,118 676.6,136"/>
+<polygon class="b-axis" points="46,140 270,118 270,162"/>
+<polygon class="b-axis" points="270,162 270,118 402,117.6 402,162.4"/>
+<polygon class="b-axis" points="402,162.4 402,117.6 660,136.9 660,143.1"/>
+<polygon class="b-axis" points="660,143.1 660,136.9 669.6,136.9 669.6,143.1"/>
+<polygon class="b-axis" points="669.6,143.1 669.6,136.9 676.6,136.9 717.8,140 676.6,143.1"/>
+<line class="mirror" x1="46" y1="50" x2="46" y2="230"/>
+<line class="img" x1="270" y1="118" x2="270" y2="162"/>
+<path class="glass" d="M402 97 Q412 140 402 183 Q392 140 402 97 Z"/>
+<path class="glass" d="M656.5 116.1 H663.5 Q659 140 663.5 163.9 H656.5 Q661 140 656.5 116.1 Z"/>
+<line class="stop" x1="669.6" y1="132.6" x2="669.6" y2="120.6"/>
+<line class="stop" x1="669.6" y1="147.4" x2="669.6" y2="159.4"/>
+<path class="glass" d="M676.6 131.2 Q681.6 140 676.6 148.8 Q671.6 140 676.6 131.2 Z"/>
+<line class="part" x1="717.8" y1="110" x2="717.8" y2="170"/>
+<text x="40" y="18" text-anchor="start">mirror and test region</text>
+<text x="40" y="32" text-anchor="start" class="s">field; Ø203 at ≈ 3200, ±1.82°</text>
+<line class="lead" x1="46" y1="37" x2="46" y2="46"/>
+<text x="270" y="52" text-anchor="middle">returned slit image</text>
+<text x="270" y="66" text-anchor="middle" class="s">stop for schlieren light: pupil</text>
+<line class="lead" x1="270" y1="71" x2="270" y2="114"/>
+<text x="398" y="18" text-anchor="start">front glass, CA 21.5</text>
+<text x="398" y="32" text-anchor="start" class="s">stop for room light</text>
+<line class="lead" x1="402" y1="37" x2="402" y2="63"/>
+<text x="551" y="58" text-anchor="middle" class="m">iOgrapher proSnap 7×, Galilean</text>
+<text x="662" y="230" text-anchor="end">rear glass, CA 11.96</text>
+<line class="lead" x1="660" y1="219" x2="660" y2="166"/>
+<text x="665.8" y="72" text-anchor="start">iPhone 17 Main camera</text>
+<text x="665.8" y="214" text-anchor="start" class="s">sensor: field</text>
+<text x="337.2" y="186" text-anchor="middle" class="m">±1.82°</text>
+<g class="dim"><line x1="46" y1="236" x2="270" y2="236" stroke-dasharray="2 4"/><line x1="46" y1="230" x2="46" y2="242"/><line x1="270" y1="230" x2="270" y2="242"/></g>
+<text x="158" y="254" text-anchor="middle">≈ 3200, not to scale</text>
+<g class="dim"><line x1="270" y1="236" x2="402" y2="236"/><line x1="270" y1="230" x2="270" y2="242"/><line x1="402" y1="230" x2="402" y2="242"/></g>
+<text x="336" y="254" text-anchor="middle">≈ 55</text>
+<g class="dim"><line x1="402" y1="236" x2="660" y2="236"/><line x1="402" y1="230" x2="402" y2="242"/><line x1="660" y1="230" x2="660" y2="242"/></g>
+<text x="531" y="254" text-anchor="middle">≈ 108, front to rear glass</text>
+<rect class="inset" x="470" y="266" width="520" height="132"/>
+<text x="478" y="281" text-anchor="start" class="s">telephoto exit and camera pupil, enlarged; equal scales</text>
+<line class="ax" x1="476" y1="340" x2="984" y2="340"/>
+<line class="virt" x1="630" y1="347.1" x2="666" y2="355.1"/>
+<line class="virt" x1="630" y1="332.9" x2="666" y2="340.9"/>
+<polygon class="b-edge" points="666,355.1 666,340.9 702,348.9 702,363.1"/>
+<polygon class="b-edge" points="702,356.6 702,348.9 729,354.9 729,362.6"/>
+<line class="virt" x1="630" y1="347.1" x2="666" y2="347.1"/>
+<line class="virt" x1="630" y1="332.9" x2="666" y2="332.9"/>
+<polygon class="b-axis" points="666,347.1 666,332.9 702,332.9 702,347.1"/>
+<polygon class="b-axis" points="702,347.1 702,332.9 729,332.9 729,347.1"/>
+<line class="virt" x1="630" y1="347.1" x2="666" y2="339.1"/>
+<line class="virt" x1="630" y1="332.9" x2="666" y2="324.9"/>
+<polygon class="b-edge" points="666,339.1 666,324.9 702,316.9 702,331.1"/>
+<polygon class="b-edge" points="702,331.1 702,323.4 729,317.4 729,325.1"/>
+<line class="virt" x1="630" y1="316.6" x2="630" y2="363.4"/>
+<line class="pl" x1="666" y1="286.2" x2="666" y2="393.8"/>
+<line class="stop" x1="702" y1="323.4" x2="702" y2="301.8"/>
+<line class="stop" x1="702" y1="356.6" x2="702" y2="378.2"/>
+<text x="624" y="300" text-anchor="end" class="s">reduced slit image ≈ exit pupil</text>
+<text x="624" y="312" text-anchor="end" class="s">(virtual, inside the barrel)</text>
+<line class="lead" x1="626" y1="308" x2="630" y2="314.6"/>
+<text x="670" y="300" text-anchor="middle" class="s">rear glass</text>
+<text x="710" y="318" text-anchor="start" class="s">camera pupil Ø3.7</text>
+<line class="lead" x1="708" y1="315" x2="702" y2="299.8"/>
+<text x="710" y="380" text-anchor="start" class="s">edge pencils offset (e + d) tan φ;</text>
+<text x="710" y="392" text-anchor="start" class="s">tan φ ≈ 0.22 at the mirror edge</text>
+<g class="dim"><line x1="630" y1="386" x2="666" y2="386"/><line x1="630" y1="380" x2="630" y2="392"/><line x1="666" y1="380" x2="666" y2="392"/></g>
+<text x="648" y="380" text-anchor="middle" class="m">e</text>
+<g class="dim"><line x1="666" y1="386" x2="702" y2="386"/><line x1="666" y1="380" x2="666" y2="392"/><line x1="702" y1="380" x2="702" y2="392"/></g>
+<text x="684" y="380" text-anchor="middle" class="m">d</text>
+<text x="478" y="390" text-anchor="start" class="s">e, d drawn short</text>
+</svg>

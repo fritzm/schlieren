@@ -12,11 +12,11 @@ The plates, with their holes, counterbores, and sockets, are modeled in detail, 
 spherical washers, the brackets, and the bracket fasteners (vendor models; the screw and locknut models are
 the unthreaded variants). Each bracket is flush with a side edge of the plates and takes four button-head
 screws, heads on the bracket, with a washer and locknut behind the plywood; the plywood holes match the Ø8.33
-mm bracket holes. The mirror is an envelope: Ø203 mm, f=1600 mm, edge thickness assumed 18 mm, its back flush
-with the plate's rear face. The springs are plain helices, an illustration with an approximate turn count, and
-the seat washers are catalog envelopes. The three front safety retainers (provisional) are flat kidney-bean
-PLA tabs, felt-backed and wood-screwed to the mirror plate's front face at the three vertices without an
-adjuster, overhanging the glass; the screws are envelopes. The CAMVATE sliding plate under the base is a rough model: its
+mm bracket holes. The mirror is an envelope: Ø203 mm, f=1600 mm, edge thickness measured, its back flush with
+the plate's rear face. The springs are plain helices, an illustration with an approximate turn count, and
+the seat washers are catalog envelopes. The safety retainers (provisional), three on each face of the mirror
+plate near the vertices without an adjuster, are kidney-bean PLA tabs standing on screw bosses, with felt
+floating a set clearance off the glass they overhang; the screws are envelopes. The CAMVATE sliding plate under the base is a rough model: its
 dovetail section from caliper measurements, its length, thickness, through slot, and rear V-notch from the
 seller's dimensioned image. Its screw hardware is removed in this application. Its four M4 screws are
 envelopes (catalog head and shank sizes) in countersunk base holes and tapped plate holes drawn at the nominal
@@ -30,8 +30,8 @@ adjuster axes are parallel to y.
 """
 
 from dataclasses import dataclass
-from math import cos, pi, radians, sin, sqrt
-from typing import NamedTuple
+from math import cos, degrees, pi, radians, sin, sqrt
+from typing import NamedTuple, cast
 
 from build123d import (
     Compound,
@@ -101,6 +101,8 @@ from schlieren.vendor_cad import (
     MCMASTER_8681N11_WIDTH,
     MCMASTER_91131A028_FEMALE_DIAMETER,
     MCMASTER_91131A028_HEIGHT,
+    MCMASTER_91555A101_HEAD_DIAMETER,
+    MCMASTER_91555A101_HEAD_HEIGHT,
     MCMASTER_91555A101_LENGTH,
     MCMASTER_96659A134_THICKNESS,
     kozak_kb250_80,
@@ -139,7 +141,7 @@ class MirrorCellParameters:
     stationary_plate_rear_from_front: float = (
         4.0 * INCH
     )  # Rear face of the stationary plate, aft of the base front edge.
-    mirror_plate_thickness: float = 0.75 * INCH
+    mirror_plate_thickness: float = 0.713 * INCH  # Measured on the 3/4 in panel (19.05 mm nominal).
     plate_gap: float = 0.5 * INCH  # Wood face to wood face at the neutral mirror position.
     hex_vertex_diameter: float = 11.0 * INCH  # Before the lower vertex is clipped.
     adjuster_radius: float = 4.75 * INCH
@@ -197,33 +199,42 @@ class MirrorCellParameters:
     qr_head_recess: float = 0.2
     qr_tapped_hole_depth: float = 8.0
 
-    # Mirror (Skyoptikst D203F1600): the 18 mm thickness is approximate and taken as the edge thickness.
+    # Mirror (Skyoptikst D203F1600).
     mirror_diameter: float = 203.0
     mirror_focal_length: float = 1600.0
-    mirror_edge_thickness: float = 18.0
+    mirror_edge_thickness: float = 0.705 * INCH  # Measured.
     rtv_pad_count: int = 6
     rtv_pad_length: float = 18.0  # Circumferential.
     rtv_pad_depth: float = 7.0  # Axial.
 
-    # Front safety retainers (provisional): a kidney-bean tab, an annular sector about the mirror axis with
-    # round ends, standing on adhesive felt on the plate's front face and overhanging the glass by a fixed
-    # amount. Placed at the vertices without an adjuster; the felt keeps the tab off the plywood's
-    # irregularities and over the glass leaves the glass recess as the standoff. Two #6 wood screws per tab,
-    # at the screw radius, either side of its center line.
-    retainer_angles: tuple[float, ...] = (30.0, 150.0, 270.0)  # Degrees counterclockwise from +x.
+    # Safety retainers (provisional): kidney-bean PLA tabs, three on each face of the mirror plate, each an
+    # annular sector about the mirror axis with round ends, overhanging the glass by a fixed amount. A tab
+    # stands on two printed bosses around its #6 wood screws; the bosses pass through holes in the felt pad
+    # stuck to the tab's underside and bear on the plywood, so the screws clamp PLA to wood and the felt floats
+    # a set clearance off the plate face plane, and so off the glass. The screw heads sit in counterbores in
+    # the bosses. On each face the tabs are 120° apart near the vertices without an adjuster; the front set is
+    # clocked one way and the rear set the other by a quarter of a tab's screw pitch, so the screws from the
+    # two faces interleave evenly.
+    retainer_vertex_angles: tuple[float, ...] = (30.0, 150.0, 270.0)  # Degrees counterclockwise from +x.
     retainer_overhang: float = 3.0  # Of the tab's inner edge past the centered glass edge, radially.
     retainer_outer_radius: float = 118.0  # From the mirror axis; inside the 120.98 mm hexagon flat.
     retainer_end_spacing: float = 25.0  # Between the end-circle centers, along the center line.
-    retainer_thickness: float = 2.0  # PLA.
+    retainer_thickness: float = 2.0  # PLA, of the tab's body over the felt.
     retainer_chamfer: float = (
         0.5  # On the tab's front perimeter edge; softens it where it overhangs the glass.
     )
     retainer_felt_thickness: float = 1 / 16 * INCH  # McMaster 8334K15.
+    # Of the felt's face from the plate face plane, axially: the felt-to-glass gap where the glass face is flush.
+    retainer_felt_clearance: float = 1.0
+    retainer_boss_diameter: float = 10.0
+    retainer_felt_hole_diametral_clearance: float = 0.5  # Felt hole about the boss.
     retainer_screw_radius: float = 111.0  # Middle of the ring between the aperture and the hexagon flats.
     retainer_screw_spacing: float = 20.0  # Between the two screws of a tab, along the screw circle.
     retainer_screw_diameter: float = 0.138 * INCH  # #6, drawn at the nominal thread (the pilot is 1/16 in).
-    retainer_screw_hole_depth: float = 10.0  # Pilot depth in the plate, provisional.
-    retainer_clearance_hole: float = 3.7  # Through the tab and felt: the #6 shank plus 0.2 mm.
+    retainer_pilot_overrun: float = 1.0  # Pilot depth past the screw's tip.
+    retainer_clearance_hole: float = 3.7  # Through the tab: the #6 shank plus 0.2 mm.
+    retainer_head_counterbore_diametral_clearance: float = 0.5
+    retainer_head_recess: float = 0.2  # Of the screw head's top below the tab's outer face.
 
     def bracket_center_x(self, side: int) -> float:
         """x of a bracket, flush with the side edge of the plates."""
@@ -338,9 +349,61 @@ class MirrorCellParameters:
         return (self.retainer_outer_radius + self.retainer_inner_radius) / 2
 
     @property
-    def retainer_glass_gap(self) -> float:
-        """Axial gap from the felt's rear face, on the plate's front face, to the glass edge: the recess."""
+    def front_recess(self) -> float:
+        """Of the glass's front edge behind the plate's front face (its back is flush with the rear face)."""
         return self.mirror_front_y - self.mirror_plate_front_y
+
+    @property
+    def retainer_standoff(self) -> float:
+        """Height of the bosses: from the plate face to the underside of the tab's body, where the felt is."""
+        return self.retainer_felt_clearance + self.retainer_felt_thickness
+
+    @property
+    def retainer_height(self) -> float:
+        """Of the tab's outer face from the plate face."""
+        return self.retainer_standoff + self.retainer_thickness
+
+    @property
+    def retainer_head_counterbore_depth(self) -> float:
+        return MCMASTER_91555A101_HEAD_HEIGHT + self.retainer_head_recess
+
+    @property
+    def retainer_screw_seat(self) -> float:
+        """Of the screw heads' seat, the counterbore floor, from the plate face."""
+        return self.retainer_height - self.retainer_head_counterbore_depth
+
+    @property
+    def retainer_screw_hole_depth(self) -> float:
+        """Pilot depth in the plate: the screw's reach into the wood plus an overrun."""
+        return MCMASTER_91555A101_LENGTH - self.retainer_screw_seat + self.retainer_pilot_overrun
+
+    @property
+    def front_retainer_glass_gap(self) -> float:
+        """Axial gap from a front tab's felt to the glass edge."""
+        return self.retainer_felt_clearance + self.front_recess
+
+    @property
+    def rear_retainer_glass_gap(self) -> float:
+        """Axial gap from a rear tab's felt to the glass's back, flush with the plate's rear face."""
+        return self.retainer_felt_clearance
+
+    @property
+    def retainer_clocking(self) -> float:
+        """Degrees each face's tabs turn off the vertices, opposite ways: a quarter of a tab's screw pitch."""
+        return degrees(self.retainer_screw_spacing / self.retainer_screw_radius) / 4
+
+    @property
+    def front_retainer_angles(self) -> tuple[float, ...]:
+        return tuple(a - self.retainer_clocking for a in self.retainer_vertex_angles)
+
+    @property
+    def rear_retainer_angles(self) -> tuple[float, ...]:
+        return tuple(a + self.retainer_clocking for a in self.retainer_vertex_angles)
+
+    @property
+    def rear_retainer_clearance(self) -> float:
+        """From a rear tab's outer face to the stationary plate, at the neutral mirror position."""
+        return self.plate_gap - self.retainer_height
 
     def retainer_screw_points(self, angle: float) -> list[tuple[float, float]]:
         """(x, z) of a retainer's two screws, relative to the mirror axis, for a tab at angle degrees."""
@@ -382,17 +445,20 @@ class MirrorCellParameters:
                 "The washer socket must leave the stationary plate a floor",
             ),
             (
-                self.retainer_glass_gap > 0,
-                "The retainer felt must stand off the glass: the glass must be recessed below the plate face",
+                min(self.front_retainer_glass_gap, self.rear_retainer_glass_gap) > 0,
+                "The retainer felt must stand off the glass",
+            ),
+            (
+                self.retainer_head_counterbore_depth < self.retainer_thickness + self.retainer_standoff,
+                "The screw-head counterbore must leave the boss a floor",
             ),
             (
                 self.retainer_outer_radius < self.apothem,
                 "The retainers must stay inside the hexagon flats",
             ),
             (
-                self.mirror_plate_thickness + self.retainer_thickness + self.retainer_felt_thickness
-                > MCMASTER_91555A101_LENGTH,
-                "The retainer screws must not break through the rear of the mirror plate",
+                self.retainer_screw_hole_depth < self.mirror_plate_thickness,
+                "The retainer screws must not break through the far face of the mirror plate",
             ),
             (
                 self.mirror_plate_thickness >= KOZAK_TB250_LENGTH,
@@ -461,7 +527,7 @@ def build_mirror_plate(p: MirrorCellParameters | None = None) -> Compound:
             p.mirror_plate_rear_y - p.seat_counterbore_depth,
             p.mirror_plate_rear_y + 1,
         )
-    for angle in p.retainer_angles:
+    for angle in p.front_retainer_angles:
         for x, z in p.retainer_screw_points(angle):
             plate -= y_cylinder(
                 p.retainer_screw_diameter,
@@ -469,6 +535,15 @@ def build_mirror_plate(p: MirrorCellParameters | None = None) -> Compound:
                 z + cz,
                 p.mirror_plate_front_y - CUT_OVERRUN,
                 p.mirror_plate_front_y + p.retainer_screw_hole_depth,
+            )
+    for angle in p.rear_retainer_angles:
+        for x, z in p.retainer_screw_points(angle):
+            plate -= y_cylinder(
+                p.retainer_screw_diameter,
+                x,
+                z + cz,
+                p.mirror_plate_rear_y - p.retainer_screw_hole_depth,
+                p.mirror_plate_rear_y + CUT_OVERRUN,
             )
     return plate
 
@@ -646,24 +721,27 @@ def _retainer_holes(
 
 
 def build_retainer(p: MirrorCellParameters | None = None) -> Compound:
-    """One PLA tab, centered on +x about the mirror axis; its rear face at z=0 faces the felt, +z toward the
-    front of the cell, its front perimeter edge chamfered."""
+    """One PLA tab, centered on +x about the mirror axis, its bosses' feet at z=0 on the plate face and +z away
+    from the plate: the body from the standoff up, its outer perimeter edge chamfered, a counterbore for each
+    screw head in its outer face."""
     p = p or MirrorCellParameters()
-    tab = _retainer_outline(p, p.retainer_thickness, 0.0)
-    front = [e for e in tab.edges() if abs(e.center().Z - p.retainer_thickness) < 1e-6]
-    tab = chamfer(front, p.retainer_chamfer)
-    return _retainer_holes(
-        p, tab, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_thickness + CUT_OVERRUN
-    )
+    body = _retainer_outline(p, p.retainer_thickness, p.retainer_standoff)
+    for x, y in p.retainer_screw_points(0.0):  # The bosses run up into the body, short of its outer face.
+        body = fused(body, z_cylinder(p.retainer_boss_diameter, x, y, 0.0, p.retainer_standoff + CUT_OVERRUN))
+    outer = [e for e in body.edges() if abs(e.center().Z - p.retainer_height) < 1e-6]
+    tab = cast(Compound, chamfer(outer, p.retainer_chamfer))
+    tab = _retainer_holes(p, tab, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_height + CUT_OVERRUN)
+    counterbore = MCMASTER_91555A101_HEAD_DIAMETER + p.retainer_head_counterbore_diametral_clearance
+    return _retainer_holes(p, tab, counterbore, p.retainer_screw_seat, p.retainer_height + CUT_OVERRUN)
 
 
 def build_retainer_felt(p: MirrorCellParameters | None = None) -> Compound:
-    """The adhesive felt under one tab, the tab's outline: rear face at z=0 (on the plate), +z forward."""
+    """The adhesive felt stuck under one tab's body, the tab's outline with holes for the bosses: in the tab's
+    frame, from the felt clearance up to the standoff."""
     p = p or MirrorCellParameters()
-    felt = _retainer_outline(p, p.retainer_felt_thickness, 0.0)
-    return _retainer_holes(
-        p, felt, p.retainer_clearance_hole, -CUT_OVERRUN, p.retainer_felt_thickness + CUT_OVERRUN
-    )
+    felt = _retainer_outline(p, p.retainer_felt_thickness, p.retainer_felt_clearance)
+    hole = p.retainer_boss_diameter + p.retainer_felt_hole_diametral_clearance
+    return _retainer_holes(p, felt, hole, -CUT_OVERRUN, p.retainer_standoff + CUT_OVERRUN)
 
 
 def build_spring(p: MirrorCellParameters, x: float, y0: float, z: float) -> Part:
@@ -731,27 +809,32 @@ def _bracket_fasteners(p: MirrorCellParameters, name: str, side: int) -> list[Pa
     return parts
 
 
-def _retainer_parts(p: MirrorCellParameters) -> list[Part]:
-    """The felt, tab, and two screws of each safety retainer, standing on the front face of the mirror plate.
+RETAINER_FACES = ("front", "rear")
 
-    Built in a frame with +z toward the front of the cell and local (x, y) = cell (x, z) about the mirror
-    axis, then rotated to the tab's angle and stood on the plate.
-    """
+
+def retainer_frame(p: MirrorCellParameters, face: str, angle: float) -> Location:
+    """Placement of a tab built by `build_retainer` (+z away from the plate, centered on +x) on the given face
+    of the mirror plate, centered at angle degrees counterclockwise from +x seen from the front."""
+    center = (0, p.mirror_center_z)
+    if face == "front":  # Local +z -> -y, local y -> +z.
+        return Location((center[0], p.mirror_plate_front_y, center[1])) * Rot(X=90) * Rot(Z=angle)
+    # Local +z -> +y, local y -> -z: the angle runs the other way, and the tab is symmetric about its center
+    # line.
+    return Location((center[0], p.mirror_plate_rear_y, center[1])) * Rot(X=-90) * Rot(Z=-angle)
+
+
+def _retainer_parts(p: MirrorCellParameters) -> list[Part]:
+    """The felt, tab, and two screws of each safety retainer, on both faces of the mirror plate."""
     tab, felt, screw = build_retainer(p), build_retainer_felt(p), mcmaster_91555a101()
-    seat = p.retainer_felt_thickness + p.retainer_thickness  # Of the screw heads, above the plate face.
     parts = []
-    for i, angle in enumerate(p.retainer_angles, 1):
-        frame = Location((0, p.mirror_plate_front_y, p.mirror_center_z)) * Rot(X=90) * Rot(Z=angle)
-        parts.append(labeled(felt, f"Retainer felt {i}", FELT, frame))
-        parts.append(
-            labeled(
-                tab, f"Retainer {i}", PRINTED_BLACK_PLA, frame * Location((0, 0, p.retainer_felt_thickness))
-            )
-        )
-        for j, (x, z) in enumerate(p.retainer_screw_points(0.0), 1):
-            parts.append(
-                labeled(screw, f"Retainer screw {i}.{j}", BLACK_OXIDE, frame * Location((x, z, seat)))
-            )
+    for face, angles in zip(RETAINER_FACES, (p.front_retainer_angles, p.rear_retainer_angles), strict=True):
+        for i, angle in enumerate(angles, 1):
+            frame = retainer_frame(p, face, angle)
+            parts.append(labeled(felt, f"Retainer felt {face} {i}", FELT, frame))
+            parts.append(labeled(tab, f"Retainer {face} {i}", PRINTED_BLACK_PLA, frame))
+            for j, (x, y) in enumerate(p.retainer_screw_points(0.0), 1):
+                seat = frame * Location((x, y, p.retainer_screw_seat))
+                parts.append(labeled(screw, f"Retainer screw {face} {i}.{j}", BLACK_OXIDE, seat))
     return parts
 
 

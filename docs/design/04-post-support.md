@@ -8,7 +8,7 @@ commercial optomechanical and 2020 rail ecosystems. The model is `src/schlieren/
        alt="Common rail shoe on the rail and TR50/M post: saddle body, split clamping collar, and clamp ears
        with the captured-nut pocket">
   <br>
-  <em>Fig. 4. Common rail-mounted post design</em>
+  <em>Fig. 6. Common rail-mounted post design</em>
 </p>
 
 ### 4.1 Post and shim

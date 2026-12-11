@@ -7,17 +7,17 @@ photographic quick-release fixture. The model is `src/schlieren/parts/mirror_cel
 <p align="center">
   <img src="figures/mirror-cell.png" width="500" style="max-width: 90%"
        alt="Mirror cell seen from the front: the base plate, the stationary plate, the mirror plate
-       with its 203 mm mirror, three adjuster tips and three safety retainers, and the two angle brackets
-       with their screws">
+       with its 203 mm mirror, three adjuster tips and three front safety retainers, and the two angle
+       brackets with their screws">
   <br>
-  <em>Fig. 15. Mirror cell</em>
+  <em>Fig. 17. Mirror cell</em>
 </p>
 
 The mirror cell is constructed from three plywood plates:
 
 - base plate: 11-1/2 in wide × 7 in front-to-back × 1/2 in;
 - stationary plate: 11-1/2 in wide × 11 in high × 1/2 in;
-- mirror plate: 3/4 in cut to the truncated-hex geometry below.
+- mirror plate: 3/4 in nominal (0.713 in measured), cut to the truncated-hex geometry below.
 
 The base plate (horizontal) provides structural support for the stationary plate (vertical), and mounting for
 the tripod interface.  The stationary plate is joined to the base plate by angle brackets and carries three
@@ -65,7 +65,7 @@ Hardware:
        screw holes and four bracket-screw holes, dimensioned in decimal inches in x from the plate
        centerline and in y from the front edge, with the front edge at the bottom">
   <br>
-  <em>Fig. 18. Drilling layout of the base plate, seen from above, in cell coordinates (front edge at the
+  <em>Fig. 20. Drilling layout of the base plate, seen from above, in cell coordinates (front edge at the
     bottom)</em>
 </p>
 
@@ -82,7 +82,7 @@ washer pairs set in shallow counterbores.
        alt="Section through one adjuster station: knob, spherical washer pair, stationary plate, spring
        between its seat washers, mirror plate with bushing, and the adjuster screw">
   <br>
-  <em>Fig. 17. Adjuster station, plywood and mirror cut away: knob, spherical washer pair, spring and seat
+  <em>Fig. 19. Adjuster station, plywood and mirror cut away: knob, spherical washer pair, spring and seat
     washers, bushing, and adjuster screw</em>
 </p>
 
@@ -123,7 +123,7 @@ angle bracket hardware and mirror plate adjuster stations.
        with their counterbores and sockets, and two bracket holes at each side, dimensioned in decimal
        inches in x from the plate centerline and in z from the bottom edge">
   <br>
-  <em>Fig. 19. Drilling layout of the stationary plate, seen from the front (mirror side), in cell
+  <em>Fig. 21. Drilling layout of the stationary plate, seen from the front (mirror side), in cell
     coordinates</em>
 </p>
 
@@ -158,7 +158,7 @@ The mirror-plate is a truncated hexagonal ring, 11 in vertex-to-vertex, oriented
        8-1/8 in aperture, and six corner diagonals from the mirror center with radial dimensions to the
        adjuster bores, aperture, corner and trimmed edge">
   <br>
-  <em>Fig. 16. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals
+  <em>Fig. 18. Mirror-plate layout seen from the front, with radial dimensions along the corner diagonals
       (in)</em>
 </p>
 
@@ -185,8 +185,9 @@ for the epoxy bond line.
 
 The mirror is compliantly supported within the mirror plate aperture by six radial DOWSIL 737 RTV silicone
 pads which are cast and cured in place in the gap between the mirror and aperture edge. The back surface of
-the mirror is flush with the rear face of the plate, since both rest on the cure surface during bonding; the
-front surface of the mirror is therefore recessed about 1 mm below the front face of the plate.
+the mirror is flush with the rear face of the plate, since both rest on the cure surface during bonding.  The
+mirror's edge thickness is 0.705 in measured against the plate's 0.713 in, so the front surface of the mirror
+is recessed only about 0.2 mm (0.008 in) below the front face of the plate.
 
 The six pads are at 60° intervals, aligned circumferentially with the flats between the mirror plate vertices.
 Nominal pad geometry is approximately 18 mm circumferential length × 7 mm axial depth × the full 1.7 mm radial
@@ -197,19 +198,34 @@ For mirror-plate glue-up and bench-top cure, maintain centering with temporary 1
 mirror/plate gap. The use of a non-stick polyethylene-family release surface beneath the assembly is also
 recommended to prevent inadvertent bonding with the workbench.
 
-#### Front safety retainers
+#### Safety retainers
 
-Three felt-backed printed PLA tabs (MIR-021) capture the mirror against forward escape from its plate if the
-RTV pads let go. They are intentionally non-stressing, applying no deliberate optical preload. Any surface
-that could touch glass is soft and non-marring.
+Six felt-backed printed PLA tabs (MIR-021), three on each face of the mirror plate, capture the mirror against
+forward or rearward escape from its plate if the RTV pads let go.  They are intentionally non-stressing,
+applying no deliberate optical preload. Any surface that could touch glass is soft and non-marring.
 
-One tab is positioned at each of the three hexagon vertices that carry no adjuster.  The tabs have a kidney
-bean shape, following the circumference of the mirror, and overhang the glass edge by about 3 mm.  They are
-attached to the mirror plate with a pair of #6 x 1/2 pan-head wood screws, allowing for removal if necessary
-for mirror servicing.
+The tabs have a kidney bean shape, following the circumference of the mirror, and overhang the glass edge by
+about 3 mm.  Each is attached to the mirror plate with a pair of #6 × 1/2 in pan-head wood screws (MIR-028),
+allowing for removal if necessary for mirror servicing.  The screws lie on a 111 mm radius from the mirror
+center, 20 mm apart, in 1/16 in pilot holes about 11.5 mm deep.
+
+Each tab stands on two printed Ø10 mm bosses, one around each screw, that bear directly on the plywood.  The
+1/16 in F1 felt (MIR-020) is stuck to the underside of the tab's body, with holes that clear the bosses, so it
+is not in the screw clamp stack: the screws clamp PLA to wood, and the bosses fix the felt 1 mm off the plate
+face.  With the glass flush or recessed, as at the rear and front faces respectively, the felt therefore
+clears the glass by at least 1 mm, which absorbs the plywood's thickness and flatness variation.  The screw
+heads sit in counterbores in the bosses, just below the tab's outer face, so each tab stands about 4.6 mm
+proud of its plate face.
+
+The tabs on each face are 120° apart, near the three hexagon vertices that carry no adjuster.  The front tabs
+are centered 2.6° clockwise of those vertices, and the rear tabs 2.6° counterclockwise (both seen from the
+front), which is a quarter of a tab's screw spacing.  Since the pilot holes from the two faces overlap in
+depth, the offset interleaves the front and rear screws evenly, 10 mm apart around the screw circle.
+
+At the neutral mirror position the rear tabs leave about 8 mm of clearance to the stationary plate.
 
 **Provisional:** Check the overhang and axial clearance on the mounted mirror, since there could be plywood
-dimensional variation in serveral close fit parameters.
+dimensional variation in several close fit parameters.
 
 ### 10.5 Transport covers
 
@@ -217,24 +233,38 @@ For shipping or travel the cell is disassembled and the mirror plate, with its m
 safety retainers is held between two covers.  Each cover is 1/8 in hardboard (masonite or similar) cut to the
 profile of the mirror plate, with a clearance hole at each of the three adjuster-bushing centers.
 
-The front glass is recessed about 1 mm below the plywood face, and the bushing flanges stand 0.254 mm proud of
-it. The front cover carries a full-profile foam gasket with a 206.4 mm opening (the mirror-plate aperture, so
-the glass floating in its radial gap is never overlapped) with a clearance hole at each bushing center, and a
-notch at each safety retainer. The gasket bears on the plywood only and never touches the glass, so the recess
-does not affect its preload and nothing contacts the reflective surface. It also seals the cavity over the
-mirror as a dust gasket.
+The two covers are identical and interchangeable. Seen from inside either cover, the safety retainers on the
+face it closes lie 2.6° clockwise of the vertices without an adjuster, and the bushing centers and the trimmed
+lower edge are symmetric under the same flip, so one cover design serves both faces.
 
-Adhesive-backed F1 felt covers the inside face of the front cover, and the foam gasket is stuck to the felt.
-The felt is a backstop: its surface stands off the glass by the compressed foam thickness plus the 1 mm
-recess, about 3 mm, so a mirror that breaks free of its RTV pads travels only that far before meeting a soft
-surface and not bare hardboard. The standoff must stay at least about 2 mm so that the felt does not touch
-the glass while the sandwich is merely clamped.
+Each cover carries a three-layer gasket of closed-cell foam, each layer about 1/8 in thick, built up from the
+hardboard:
 
-The mirror's back surface is flush with the rear face of the plate, so the rear cover carries a full-profile
-sheet of thin closed-cell foam, which bears evenly on the glass and the plywood.
+1. A full-profile sheet, uncut except for the bushing clearance holes, stuck to the hardboard.
+2. A full-profile ring with a 206.4 mm opening (the mirror-plate aperture), with a clearance hole at each
+   bushing center and a notch at each safety retainer, and a Ø195 mm F1 felt disc (MIR-020) stuck to the
+   first layer within its opening.
+3. A ring identical to the second, without felt, which bears on the plywood.
 
-Closed-cell foam is preferred. Both gaskets are a uniform thickness of about 3 mm, compressed about 25–30%
-against the plywood; the compression sets the preload and the felt standoff.
+The rings bear on the plywood only, so the cover's height above the plate is set by all three layers
+compressed together over the ring, about 25–30%, or roughly 7 mm. The rings never touch the glass, which
+floats in its radial gap untouched on both faces. The notches are closed pockets: each opens toward the aperture,
+with a continuous band of foam outboard of the retainer, so the rings seal the cavity over the mirror as a
+dust gasket on both faces.
+
+Over each retainer only the first, uncut layer remains; the retainer, about 4.6 mm proud of the plate face,
+compresses it by about as much as the ring compresses elsewhere. The retainers stand on their bosses, so this
+load goes into the plywood and not the glass, and the hardboard never reaches them.
+
+Within the opening nothing bears on the first layer, which stays near its full thickness, so the felt hangs
+about 2.1 mm off the plate face plane. The felt is a soft backstop behind the retainers: with the front glass
+recessed about 0.2 mm, it stands about 2.3 mm off the front glass, nearest at the rim of the concave face, and
+about 2.1 mm off the flush back. The retainers catch a mirror that breaks free of its RTV pads first, after
+about 1 mm of travel, so the felt is a second soft surface in place of bare hardboard. Its standoff should
+stay at least about 2 mm so that it does not bear on the glass while the sandwich is merely clamped; the rear
+margin is the tighter, which matters less on the non-optical back. The felt disc stops short of the
+retainers' inner edges, which reach 98.5 mm from the mirror axis inside the opening; felt over a retainer tip
+would compress the first layer far more than elsewhere.
 
 Three through-bolts, one at each bushing center, clamp the sandwich with a nut and washer on each cover. The
 bolts do not engage the bushing's 1/4 in-80 thread. Each passes through the bushing bore inside a snug
@@ -244,7 +274,8 @@ the bolt, so the bolts locate the covers on the plate.
 
 Thumb nuts make the assembly tool-free.
 
-**Provisional:** for the transport sandwich, the foam material and thickness (about 3 mm uniform, holding the
-felt standoff at 2 mm or more); the through-bolt size and length, the sheath material and wall, and the nuts,
-including the felt's 1/16 in in the clamp stack; and the notch clearance around the safety retainers. Measure
-a bushing bore before choosing the bolt and sheath.
+**Provisional:** for the transport sandwich, the layered gasket as a whole: the foam material, the layer
+thicknesses and the compression, which together set the felt standoff (2 mm or more on both faces, tightest at
+the rear) and the compression over the retainers; the bond of the adhesive felt and foam layers to one
+another and to the hardboard; and the through-bolt size and length, the sheath material and wall, and the
+nuts. Measure a bushing bore before choosing the bolt and sheath.

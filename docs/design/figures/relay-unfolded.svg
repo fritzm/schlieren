@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="Schlieren relay unfolded">
+<style>
+rect.bg { fill: #fff; }
+text { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #1b2127; }
+.m { fill: #5a6670; }
+.s { font-size: 10px; fill: #5a6670; }
+.ax { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 6 3; opacity: .55; fill: none; }
+.pl { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; fill: none; }
+.part { stroke: #1b2127; stroke-width: 1.4; fill: none; }
+.stop { stroke: #1b2127; stroke-width: 2.2; fill: none; }
+.mirror { stroke: #1b2127; stroke-width: 3; fill: none; }
+.glass { stroke: #1b2127; stroke-width: 1.4; fill: #cfd5da; fill-opacity: .55; }
+.dim { stroke: #5a6670; stroke-width: 1; fill: none; }
+.lead { stroke: #5a6670; stroke-width: .8; fill: none; }
+.b-axis { fill: #0d7d8c; fill-opacity: .22; stroke: #0d7d8c; stroke-width: .8; }
+.b-edge { fill: #b5651d; fill-opacity: .20; stroke: #b5651d; stroke-width: .8; }
+.f-axis { fill: #0d7d8c; fill-opacity: .10; stroke: #0d7d8c; stroke-width: .8; }
+.f-edge { fill: #b5651d; fill-opacity: .07; stroke: #b5651d; stroke-width: .8; }
+.r-axis { stroke: #0d7d8c; stroke-width: 1.2; fill: none; }
+.chief { stroke: #b5651d; stroke-width: 1.1; stroke-dasharray: 5 3; fill: none; }
+.virt { stroke: #5a6670; stroke-width: .9; stroke-dasharray: 2 2; fill: none; }
+.img { stroke: #b5651d; stroke-width: 3; }
+.shoulder { stroke: #b5651d; stroke-width: 3; opacity: .35; }
+.dev { stroke: #a4262c; stroke-width: 1.5; fill: none; }
+.dev-img { fill: none; stroke: #a4262c; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.test { fill: #8a96a0; fill-opacity: .10; stroke: #8a96a0; stroke-width: .9; stroke-dasharray: 4 3; }
+.blade { fill: #8a96a0; fill-opacity: .55; stroke: #1b2127; stroke-width: 1; }
+.barrel { fill: #8a96a0; fill-opacity: .06; stroke: #8a96a0; stroke-width: 1; }
+.inset { fill: #fff; stroke: #8a96a0; stroke-width: .9; }
+.slitimg { fill: #b5651d; fill-opacity: .55; stroke: #b5651d; stroke-width: .8; }
+</style>
+<rect class="bg" width="1000" height="340"/>
+<line class="ax" x1="36" y1="168" x2="975" y2="168"/>
+<rect class="test" x="428" y="60" width="60" height="216"/>
+<rect class="test" x="512" y="60" width="60" height="216"/>
+<polygon class="b-axis" points="70,168 500,73 930,168 500,263"/>
+<polyline class="r-axis" points="70,168 500,108 930,168"/>
+<polyline class="dev" points="458,113.9 500,107.5 542,113 930,158.7"/>
+<text x="454" y="103.9" text-anchor="end" class="m">ε</text>
+<text x="546" y="103" text-anchor="start" class="m">ε</text>
+<rect class="blade" x="62" y="116" width="8" height="48"/>
+<rect class="blade" x="62" y="172" width="8" height="48"/>
+<path class="glass" d="M80 146 H82 Q86 168 82 190 H80 Z"/>
+<path class="glass" d="M500 73 Q514 168 500 263 Q486 168 500 73 Z"/>
+<line class="img" x1="930" y1="164" x2="930" y2="172"/>
+<rect class="blade" x="931" y="168.5" width="8" height="50"/>
+<g class="dim"><line x1="952" y1="168" x2="952" y2="158.7"/><line x1="948" y1="168" x2="956" y2="168"/><line x1="948" y1="158.7" x2="956" y2="158.7"/></g>
+<text x="960" y="167.3" text-anchor="start">Δ</text>
+<text x="66" y="52" text-anchor="middle">source slit</text>
+<text x="66" y="66" text-anchor="middle" class="s">field; w exaggerated</text>
+<line class="lead" x1="66" y1="72" x2="66" y2="112"/>
+<text x="96" y="208" text-anchor="start" class="s">field lens</text>
+<text x="96" y="220" text-anchor="start" class="s">(slit seen ×1.05)</text>
+<text x="500" y="24" text-anchor="middle">mirror D203F1600, unfolded</text>
+<text x="500" y="38" text-anchor="middle" class="s">as a lens: f 1600, Ø203; aperture stop: pupil</text>
+<line class="lead" x1="500" y1="43" x2="500" y2="69"/>
+<text x="500" y="294" text-anchor="middle" class="m">test region, crossed twice: outgoing and return passes</text>
+<text x="934" y="238" text-anchor="end">cutoff at the slit image: field</text>
+<text x="934" y="252" text-anchor="end" class="m">knife edge, wire, or filter</text>
+<text x="780" y="194" text-anchor="middle" class="m">±1.82°, f/15.8</text>
+<text x="220" y="194" text-anchor="middle" class="m">±1.82°</text>
+<rect class="inset" x="700" y="8" width="290" height="112"/>
+<text x="708" y="24" text-anchor="start" class="s">cutoff plane, face on, enlarged</text>
+<rect class="slitimg" x="740" y="62" width="210" height="24"/>
+<rect class="dev-img" x="740" y="54" width="210" height="24"/>
+<rect class="blade" x="720" y="74" width="250" height="32"/>
+<text x="845" y="48" text-anchor="middle" class="s">slit image ≈ 11 × 1.05 w (lit)</text>
+<text x="845" y="98" text-anchor="middle" class="s">knife edge</text>
+<g class="dim"><line x1="728" y1="74" x2="728" y2="62"/><line x1="724" y1="74" x2="732" y2="74"/><line x1="724" y1="62" x2="732" y2="62"/></g>
+<text x="722" y="73" text-anchor="end" class="m">a</text>
+<g class="dim"><line x1="962" y1="62" x2="962" y2="54"/><line x1="958" y1="62" x2="966" y2="62"/><line x1="958" y1="54" x2="966" y2="54"/></g>
+<text x="968" y="61" text-anchor="start" class="m">Δ</text>
+<g class="dim"><line x1="70" y1="316" x2="500" y2="316" stroke-dasharray="2 4"/><line x1="70" y1="310" x2="70" y2="322"/><line x1="500" y1="310" x2="500" y2="322"/></g>
+<text x="285" y="334" text-anchor="middle">R ≈ 3200</text>
+<g class="dim"><line x1="500" y1="316" x2="930" y2="316" stroke-dasharray="2 4"/><line x1="500" y1="310" x2="500" y2="322"/><line x1="930" y1="310" x2="930" y2="322"/></g>
+<text x="715" y="334" text-anchor="middle">R ≈ 3200, cutoff staggered ±15–20</text>
+</svg>

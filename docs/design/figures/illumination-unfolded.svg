@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="364" viewBox="0 0 1000 364" role="img" aria-label="Source illumination unfolded">
+<style>
+rect.bg { fill: #fff; }
+text { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #1b2127; }
+.m { fill: #5a6670; }
+.s { font-size: 10px; fill: #5a6670; }
+.ax { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 6 3; opacity: .55; fill: none; }
+.pl { stroke: #1b2127; stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; fill: none; }
+.part { stroke: #1b2127; stroke-width: 1.4; fill: none; }
+.stop { stroke: #1b2127; stroke-width: 2.2; fill: none; }
+.mirror { stroke: #1b2127; stroke-width: 3; fill: none; }
+.glass { stroke: #1b2127; stroke-width: 1.4; fill: #cfd5da; fill-opacity: .55; }
+.dim { stroke: #5a6670; stroke-width: 1; fill: none; }
+.lead { stroke: #5a6670; stroke-width: .8; fill: none; }
+.b-axis { fill: #0d7d8c; fill-opacity: .22; stroke: #0d7d8c; stroke-width: .8; }
+.b-edge { fill: #b5651d; fill-opacity: .20; stroke: #b5651d; stroke-width: .8; }
+.f-axis { fill: #0d7d8c; fill-opacity: .10; stroke: #0d7d8c; stroke-width: .8; }
+.f-edge { fill: #b5651d; fill-opacity: .07; stroke: #b5651d; stroke-width: .8; }
+.r-axis { stroke: #0d7d8c; stroke-width: 1.2; fill: none; }
+.chief { stroke: #b5651d; stroke-width: 1.1; stroke-dasharray: 5 3; fill: none; }
+.virt { stroke: #5a6670; stroke-width: .9; stroke-dasharray: 2 2; fill: none; }
+.img { stroke: #b5651d; stroke-width: 3; }
+.shoulder { stroke: #b5651d; stroke-width: 3; opacity: .35; }
+.dev { stroke: #a4262c; stroke-width: 1.5; fill: none; }
+.dev-img { fill: none; stroke: #a4262c; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.test { fill: #8a96a0; fill-opacity: .10; stroke: #8a96a0; stroke-width: .9; stroke-dasharray: 4 3; }
+.blade { fill: #8a96a0; fill-opacity: .55; stroke: #1b2127; stroke-width: 1; }
+.barrel { fill: #8a96a0; fill-opacity: .06; stroke: #8a96a0; stroke-width: 1; }
+.inset { fill: #fff; stroke: #8a96a0; stroke-width: .9; }
+.slitimg { fill: #b5651d; fill-opacity: .55; stroke: #b5651d; stroke-width: .8; }
+</style>
+<rect class="bg" width="1000" height="364"/>
+<line class="ax" x1="36" y1="150" x2="965" y2="150"/>
+<polygon class="b-edge" points="73.9,148.1 132.6,135.6 142.6,135.6 548,163.2 142.6,162.7 132.6,162.7"/>
+<polygon class="b-edge" points="73.9,151.9 132.6,137.3 142.6,137.3 548,136.8 142.6,164.4 132.6,164.4"/>
+<polygon class="b-axis" points="73.9,150 132.6,136.4 142.6,136.4 548,150 142.6,163.6 132.6,163.6"/>
+<polygon class="f-edge" points="548,136.8 569.4,135.3 945,64 945,236 569.4,136.8"/>
+<polygon class="f-edge" points="548,163.2 569.4,163.2 945,64 945,236 569.4,164.7"/>
+<polygon class="f-axis" points="548,150 569.4,149.3 945,64 945,236 569.4,150.7"/>
+<line class="chief" x1="166.6" y1="150" x2="548" y2="163.2"/>
+<line class="chief" x1="548" y1="163.2" x2="569.4" y2="164"/>
+<line class="chief" x1="569.4" y1="164" x2="945" y2="150"/>
+<line class="virt" x1="569.4" y1="164" x2="945" y2="246.6"/>
+<line class="dim" x1="939" y1="246.6" x2="951" y2="246.6"/>
+<rect class="part" x="60.9" y="124" width="10" height="52"/>
+<path class="part" d="M70.9 145 Q76.9 150 70.9 155"/>
+<line class="img" x1="73.9" y1="147.5" x2="73.9" y2="152.5"/>
+<path class="glass" d="M112 118.1 H116 Q169.1 150 116 181.9 H112 Z"/>
+<line class="pl" x1="132.6" y1="110" x2="132.6" y2="190"/>
+<line class="pl" x1="142.6" y1="110" x2="142.6" y2="190"/>
+<line class="stop" x1="166.6" y1="137.2" x2="166.6" y2="119.4"/>
+<line class="part" x1="162.6" y1="119.4" x2="170.6" y2="119.4"/>
+<line class="stop" x1="166.6" y1="162.8" x2="166.6" y2="180.6"/>
+<line class="part" x1="162.6" y1="180.6" x2="170.6" y2="180.6"/>
+<line class="pl" x1="548" y1="106" x2="548" y2="194"/>
+<line class="shoulder" x1="548" y1="130" x2="548" y2="170"/>
+<line class="img" x1="548" y1="136.8" x2="548" y2="163.2"/>
+<path class="glass" d="M561.6 117.6 H566.7 Q572 150 566.7 182.4 H561.6 Z"/>
+<line class="mirror" x1="945" y1="64" x2="945" y2="236"/>
+<text x="65.9" y="114" text-anchor="middle">LED</text>
+<text x="124" y="70" text-anchor="middle">ACL2520U-A condenser</text>
+<text x="124" y="84" text-anchor="middle" class="m">EFL 20.1</text>
+<line class="lead" x1="124" y1="89" x2="124" y2="116"/>
+<text x="164.6" y="30" text-anchor="start">SM1D12 iris</text>
+<text x="164.6" y="44" text-anchor="start" class="m">set Ø10.0 (1–12)</text>
+<line class="lead" x1="166.6" y1="49" x2="166.6" y2="116.4"/>
+<text x="542" y="70" text-anchor="end">source slit</text>
+<text x="542" y="84" text-anchor="end" class="m">lit 10.4, shoulder ±7.8</text>
+<line class="lead" x1="548" y1="62" x2="548" y2="104"/>
+<text x="569.6" y="30" text-anchor="start">LA1433-A field lens</text>
+<text x="569.6" y="44" text-anchor="start" class="m">f 149.5, ≈ 5 past the slit</text>
+<line class="lead" x1="563.6" y1="36" x2="563.6" y2="115"/>
+<text x="957" y="30" text-anchor="end">mirror Ø203</text>
+<text x="957" y="44" text-anchor="end" class="s">pupil: the iris image, ×20.3</text>
+<line class="lead" x1="945" y1="49" x2="945" y2="60"/>
+<text x="130.6" y="202" text-anchor="middle" class="m">H</text>
+<text x="146.6" y="202" text-anchor="middle" class="m">H′</text>
+<text x="65.9" y="218" text-anchor="middle" class="s">field</text>
+<text x="166.6" y="218" text-anchor="middle" class="s">pupil</text>
+<text x="548" y="218" text-anchor="middle" class="s">field</text>
+<text x="96" y="176" text-anchor="middle" class="m">±13°</text>
+<text x="350" y="184" text-anchor="middle" class="m">±1.91° at each slit point</text>
+<text x="760" y="76" text-anchor="middle" class="m">every cone fills the same disk</text>
+<text x="690" y="232" text-anchor="middle" class="m">chief rays meet at its center</text>
+<text x="935" y="262.6" text-anchor="end" class="m">without the field lens: 22 h off center</text>
+<g class="dim"><line x1="73.9" y1="276" x2="132.6" y2="276"/><line x1="73.9" y1="270" x2="73.9" y2="282"/><line x1="132.6" y1="270" x2="132.6" y2="282"/></g>
+<text x="103.3" y="294" text-anchor="middle">23.01</text>
+<g class="dim"><line x1="142.6" y1="276" x2="548" y2="276"/><line x1="142.6" y1="270" x2="142.6" y2="282"/><line x1="548" y1="270" x2="548" y2="282"/></g>
+<text x="345.3" y="294" text-anchor="middle">159, H′ (convex vertex) to slit</text>
+<g class="dim"><line x1="548" y1="276" x2="945" y2="276" stroke-dasharray="2 4"/><line x1="548" y1="270" x2="548" y2="282"/><line x1="945" y1="270" x2="945" y2="282"/></g>
+<text x="756" y="294" text-anchor="middle">3200, not to scale; cones exaggerated</text>
+<g class="dim"><line x1="73.9" y1="316" x2="112" y2="316"/><line x1="73.9" y1="310" x2="73.9" y2="322"/><line x1="112" y1="310" x2="112" y2="322"/></g>
+<text x="92.9" y="334" text-anchor="middle">14.91</text>
+<text x="92.9" y="348" text-anchor="middle">LED to plano face</text>
+<g class="dim"><line x1="166.6" y1="316" x2="548" y2="316"/><line x1="166.6" y1="310" x2="166.6" y2="322"/><line x1="548" y1="310" x2="548" y2="322"/></g>
+<text x="357.3" y="334" text-anchor="middle">149.6, iris leaves to slit</text>
+</svg>

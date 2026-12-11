@@ -14,7 +14,7 @@ assembly), and `uv run optical-head --no-field-lens` shows the head without it.
        alt="Slit head and baffle with the field lens station on its own post ahead of the blades: the
        LA1433-A in its SM1L10 tube, clamped in an SM1RC/M ring, seen through the ring from the mirror side">
   <br>
-  <em>Fig. 11. Field lens station ahead of the slit head, with the head's post, seen from the mirror side</em>
+  <em>Fig. 13. Field lens station ahead of the slit head, with the head's post, seen from the mirror side</em>
 </p>
 
 **Stack.** The lens sits with its plano face on the internal lip of a Thorlabs SM1L10 lens tube, 3.81 mm from
@@ -22,7 +22,7 @@ the tube's thread end, and its convex face toward the mirror. The SM1RR retainin
 holds it from the open end; seat the ring with the optical spanner wrench. The tube is clamped by its
 full-diameter section in a Thorlabs SM1RC/M split ring on a TR50/M post on the common shoe, the same stack as
 every other station, so the lens is at the 22.1 mm post-top to axis dimension of the common post stack. The
-lens's optical properties, and its position relative to the slit and the iris, are in the slit and field lens
+lens's optical properties, and its position relative to the slit and the iris, are in the source illumination
 section of the optical layout.
 
 **Position.** The tube's thread end stands 0.5 mm above the tops of the blades' folds, between the toe
